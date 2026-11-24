@@ -91,7 +91,7 @@ public struct OUDSCard<Content: View>: View {
 
     public var body: some View {
         content
-            .modifier(CardBackgroundModifier(style: style, interactionState: interactionState))
+            .modifier(CardStyleModifier(style: style, interactionState: interactionState))
     }
 
     // MARK: Helpers

@@ -121,7 +121,7 @@ public struct OUDSActionCard<Content: View>: View {
     public var body: some View {
         OUDSInteractionButton(action: action) { interactionState in
             content(interactionState)
-                .modifier(CardBackgroundModifier(style: style, interactionState: interactionState))
+                .modifier(CardStyleModifier(style: style, interactionState: interactionState))
         }
     }
 }

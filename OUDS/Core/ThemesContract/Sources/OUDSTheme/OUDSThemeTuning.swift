@@ -75,7 +75,6 @@ public struct OUDSThemeTuning: @unchecked Sendable {
     /// - Parameters:
     ///    - hasRoundedButtons: If button component must have rounded corners or not (default set to *false*)
     ///    - hasRoundedChatInputs: If chat input component must have rounded corners or not (default set to *false*)
-    ///    - hasRoundedCard: If card components must have rounded corners or not (default set to *false*)
     ///    - hasRoundedTextInputs: If text-based inputs component must have rounded corners or not (default set to *false*)
     ///    - hasRoundedAlertMessages: If alert components must have rounded corners or not (default set to *false*)
     ///    - hasRoundedModals: If modal-based components must have rounded corners or not (default set to *false*)
@@ -84,19 +83,19 @@ public struct OUDSThemeTuning: @unchecked Sendable {
     ///    - hasRoundedCard: If card components must have rounded corners or not (default set to *false*)
     public init(hasRoundedButtons: Bool = false,
                 hasRoundedChatInputs: Bool = false,
-                hasRoundedCard: Bool = false,
                 hasRoundedTextInputs: Bool = false, // TODO: v4 - Rename to hasRoundedInputs
                 hasRoundedAlertMessages: Bool = false, // TODO: v4 - Rename to hasRoundedAlerts, and sort alphabetically
                 hasRoundedModals: Bool = false,
                 hasRoundedProgressIndicators: Bool = false,
-                hasRoundedListItems: Bool = false) // TODO: v4 - Rename to hasRoundedCardItems, and sort alphabetically
+                hasRoundedListItems: Bool = false, // TODO: v4 - Rename to hasRoundedCardItems, and sort alphabetically
+                hasRoundedCard: Bool = false)
     {
         self.hasRoundedAlertMessages = hasRoundedAlertMessages
         hasRoundedAlerts = hasRoundedAlertMessages
         self.hasRoundedButtons = hasRoundedButtons
         self.hasRoundedListItems = hasRoundedListItems
         hasRoundedCardItems = hasRoundedListItems
-        self.hasRoundedCard = hasRoundedCard        
+        self.hasRoundedCard = hasRoundedCard
         self.hasRoundedChatInputs = hasRoundedChatInputs
         self.hasRoundedTextInputs = hasRoundedTextInputs
         hasRoundedInputs = hasRoundedTextInputs
@@ -119,7 +118,7 @@ extension Tuning: Equatable {
             && (lhs.hasRoundedAlerts == rhs.hasRoundedAlerts)
             && (lhs.hasRoundedButtons == rhs.hasRoundedButtons)
             && (lhs.hasRoundedListItems == rhs.hasRoundedListItems)
-            && (lhs.hasRoundedCard == rhs.hasRoundedCard)            
+            && (lhs.hasRoundedCard == rhs.hasRoundedCard)
             && (lhs.hasRoundedCardItems == rhs.hasRoundedCardItems)
             && (lhs.hasRoundedChatInputs == rhs.hasRoundedChatInputs)
             && (lhs.hasRoundedTextInputs == rhs.hasRoundedTextInputs)
