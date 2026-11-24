@@ -94,6 +94,8 @@ extension Tuning: Equatable {
     public static func == (lhs: Tuning, rhs: Tuning) -> Bool {
         (lhs.hasRoundedAlerts == rhs.hasRoundedAlerts)
             && (lhs.hasRoundedButtons == rhs.hasRoundedButtons)
+            && (lhs.hasRoundedListItems == rhs.hasRoundedListItems)
+            && (lhs.hasRoundedCard == rhs.hasRoundedCard)
             && (lhs.hasRoundedCardItems == rhs.hasRoundedCardItems)
             && (lhs.hasRoundedChatInputs == rhs.hasRoundedChatInputs)
             && (lhs.hasRoundedInputs == rhs.hasRoundedInputs)
