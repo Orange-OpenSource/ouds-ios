@@ -20,7 +20,23 @@ import OUDSTokensSemantic
 
 extension SoshThemeCardComponentTokensProvider: CardComponentTokens {
     /// Has for value token borders.radiusDefault (= 4)
-    @objc public final var borderRadiusDefault: BorderRadiusSemanticToken { borders.radiusDefault }
+    @objc public final var borderRadiusDefault: BorderRadiusSemanticToken {
+        borders.radiusDefault
+    }
+
     /// Has for value token borders.radiusDefault (= 4)
-    @objc public final var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusDefault }
+    @objc public final var borderRadiusRounded: BorderRadiusSemanticToken {
+        borders.radiusDefault
+    }
+
+    /// Added manually: should be replaced by next token delivery
+    /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLigh, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#FFFFFF0A")
+    @objc public final var colorElevatedBackgroundEnabled: MultipleColorSemanticToken {
+        MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark)
+    }
+
+    /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLigh, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#FFFFFF0A")
+    @objc public final var colorElevatedBackgroundDisabled: MultipleColorSemanticToken {
+        MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark)
+    }
 }

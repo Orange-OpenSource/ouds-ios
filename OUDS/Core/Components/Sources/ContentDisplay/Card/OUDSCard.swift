@@ -25,7 +25,7 @@ import SwiftUI
 /// ## Code samples
 ///
 /// ```swift
-/// OUDSCard(style: .elevated()) {
+/// OUDSCard(style: .outlined) {
 ///     VStack(alignment: .leading) {
 ///         OUDSHeading("Title")
 ///         OUDBddy("Some description text")

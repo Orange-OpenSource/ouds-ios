@@ -33,7 +33,21 @@ import SwiftUI
 
     /// A card with an elevation (shadow) effect, with no visible border.
     ///
-    /// - Parameter useDefaultBackground: If `true` (default), the card uses the default themed background color.
-    ///   If `false`, the card does not apply any background, letting the content define its own background.
-    case elevated(useDefaultBackground: Bool = true)
+    /// - Parameters
+    ///     - useAlternativeBackground: Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
+    ///     - onBackground: The background color on which the card is displayed.
+    case elevated(useAlternativeBackground: Bool = false,
+                  onBackground: OOUDSElevatedCardOnBackgroundColor)
+}
+
+/// MARK: TODO
+/// - Since: 3.4.0
+@available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
+@frozen public enum OOUDSElevatedCardOnBackgroundColor {
+    case primary
+    case secondary
+    case tertiary
+    case inverseLow
+    case inverseHigh
+    case modalSheet
 }
