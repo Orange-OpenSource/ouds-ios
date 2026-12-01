@@ -13,7 +13,7 @@
 
 import SwiftUI
 
-/// Describes the visual style of an ``OUDSCard``, defining how its background, borders
+/// Describes the visual style of an ``OUDSCard`` and ``OUDSActionCard``, defining how its background, borders
 /// and elevation are rendered.
 ///
 /// - Since: 3.4.0
@@ -23,10 +23,10 @@ import SwiftUI
     /// A card with a filled background, with no border and no elevation.
     ///
     /// - Parameters:
-    ///    - divider: If `true`, a divider is displayed inside the card to visually separate its content.
+    ///    - hasDivider: If `true`, a divider is displayed inside the card to visually separate its content.  Default `true`
     ///    - useDefaultBackground: If `true` (default), the card uses the default themed background color.
     ///      If `false`, the card does not apply any background, letting the content define its own background.
-    case filled(divider: Bool, useDefaultBackground: Bool = true)
+    case filled(hasDivider: Bool = true, useDefaultBackground: Bool = true)
 
     /// A card with no background fill, but with a visible border around its content.
     case outlined
@@ -35,19 +35,34 @@ import SwiftUI
     ///
     /// - Parameters
     ///     - useAlternativeBackground: Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
-    ///     - onBackground: The background color on which the card is displayed.
+    ///     - onBackground: The background color on which the card is displayed. `primary` by default.
     case elevated(useAlternativeBackground: Bool = false,
-                  onBackground: OOUDSElevatedCardOnBackgroundColor)
+                  onBackground: OUDSElevatedCardOnBackgroundColor = .primary)
 }
 
-/// MARK: TODO
+/// Represents the possible background colors on which an ``OUDSCard`` or  an ``OUDSActionCard``in elevated style can be displayed.
+///
 /// - Since: 3.4.0
 @available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
-@frozen public enum OOUDSElevatedCardOnBackgroundColor {
+@frozen public enum OUDSElevatedCardOnBackgroundColor {
+    /// Card is on surface with `primary` color
     case primary
+
+    /// Card is on surface with `secondary` color
     case secondary
+
+    /// Card is on surface with `tertiary` color
     case tertiary
+
+    /// Card is on surface with `inverseLow` color
     case inverseLow
+
+    /// Card is on surface with `inverseHigh` color
     case inverseHigh
+
+    /// Card is displayed in a modal sheet
     case modalSheet
+
+    /// Card is displayed in `OUDSColoredSurface`
+    case coloredSurface
 }

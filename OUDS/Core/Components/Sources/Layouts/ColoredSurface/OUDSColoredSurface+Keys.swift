@@ -14,62 +14,27 @@
 import OUDSTokensSemantic
 import SwiftUI
 
-// MARK: - Environment values for oudsUseMonochrome
+extension EnvironmentValues {
 
-private struct ColoredSurfaceUseMonochromeKey: EnvironmentKey {
-
-    static let defaultValue = false
+    // Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) needs to switch to monochrome.
+    @Entry public var oudsUseMonochrome: Bool = false
 }
 
 extension EnvironmentValues {
 
-    /// Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) needs to switch to monochrome.
-    public var oudsUseMonochrome: Bool { // TODO: v4 - Rename to useMonochrome
-        get {
-            self[ColoredSurfaceUseMonochromeKey.self]
-        }
-        set {
-            self[ColoredSurfaceUseMonochromeKey.self] = newValue
-        }
-    }
-}
-
-// MARK: - Environment values for oudsSurfaceColor
-
-private struct SurfaceColor: EnvironmentKey {
-
-    static let defaultValue = MultipleColorSemanticToken("")
+    // Updated by the ``OUDSColoredSurface``, the value tells the color token of the surface
+    @Entry public var oudsSurfaceColor: MultipleColorSemanticToken = .init("")
 }
 
 extension EnvironmentValues {
 
-    /// Updated by the ``OUDSColoredSurface``, the value tells the color token of the surface
-    public var oudsSurfaceColor: MultipleColorSemanticToken {
-        get {
-            self[SurfaceColor.self]
-        }
-        set {
-            self[SurfaceColor.self] = newValue
-        }
-    }
-}
-
-// MARK: - Environment values for oudsOnColoredSurface
-
-private struct OnColoredSurfaceKey: EnvironmentKey {
-
-    static let defaultValue = false
+    // Updated by the ``OUDSColoredSurface``, the value tells the component (or `View`)  is on a colored surface or not.
+    @Entry public var oudsOnColoredSurface: Bool = false
 }
 
 extension EnvironmentValues {
 
-    /// Updated by the ``OUDSColoredSurface``, the value tells the component (or `View`)  is on a colored surface or not.
-    public var oudsOnColoredSurface: Bool {
-        get {
-            self[OnColoredSurfaceKey.self]
-        }
-        set {
-            self[OnColoredSurfaceKey.self] = newValue
-        }
-    }
+    /// The original `SwifTUI.ColorScheme`if modified by the ``OUDSColoredSurface``
+    @Entry var oudsOnColoredSurfaceOriginalColorScheme: ColorScheme? = nil
+    @Entry var oudsColoredSurfaceParentBackground: Color = .clear
 }

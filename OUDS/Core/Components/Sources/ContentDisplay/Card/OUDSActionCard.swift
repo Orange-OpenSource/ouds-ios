@@ -32,15 +32,15 @@ import SwiftUI
 /// ## Code samples
 ///
 /// ```swift
-///    // Build a basic Acrion card with content and action
-///    OUDSActionCard(style: .elevated()) {
+///    // Build a basic action card with content and action in filed style
+///    OUDSActionCard(style: .filled()) {
 ///        // Do some staff here
 ///    } content: { interactionState in
 ///        CardContent()
 ///    }
 ///
 ///    // Disable the intaction
-///    OUDSActionCard(style: .elevated()) {
+///    OUDSActionCard(style: .filled()) {
 ///        // Do some staff here
 ///    } content: { interactionState in
 ///         CardContent()
@@ -48,7 +48,7 @@ import SwiftUI
 ///    .disabled(true)
 ///
 ///    // Set the card as skeleon
-///    OUDSActionCard(style: .elevated()) {
+///    OUDSActionCard(style: .filled()) {
 ///        // Do some staff here
 ///    } content: { interactionState in
 ///         CardContent()
@@ -106,7 +106,9 @@ public struct OUDSActionCard<Content: View>: View {
     ///
     /// - Parameters:
     ///    - style: The ``OUDSCardStyle`` applied to the card, defining its background, borders and elevation.
-    ///    - content: A view builder that produces the content to display inside the card.
+    ///    - action: The action called when card is clicked.
+    ///    - content: A view builder that produces the content to display inside the card. The ``OUDSButtonInteractionState``
+    ///    can be used by builder to adjust its content according to state value.
     public init(style: OUDSCardStyle,
                 action: @escaping () -> Void,
                 @ViewBuilder content: @escaping (_ interactionState: OUDSButtonInteractionState) -> Content)

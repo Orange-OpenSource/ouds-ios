@@ -27,3 +27,29 @@ OUDSBulletList {
     OUDSBulletList.Item(.rich(AttributedString(…)))
 }
 ```
+
+## OUDSCard
+
+```
+// Oulined Card style
+OUDSCard(style: .oulined) {
+    CardContent()
+}
+
+// Filled card with divider and backgroud
+OUDSCard(style: .filled(divider: true, useBackground: true)){
+    CardContent()
+}
+ 
+// Elevated card with aleternative background
+OUDSCard(style: .elevated(useAleternativeBackground: true)){
+    CardContent()
+}
+
+// Card with action when clicked
+OUDSActionCard(style: .filled()) {
+    // Do your staff here
+} content: {
+    CardContent()
+}
+```
