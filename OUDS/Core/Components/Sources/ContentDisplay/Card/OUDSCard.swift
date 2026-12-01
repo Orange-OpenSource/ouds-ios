@@ -25,6 +25,7 @@ import SwiftUI
 /// ## Code samples
 ///
 /// ```swift
+/// // An outlied card
 /// OUDSCard(style: .outlined) {
 ///     VStack(alignment: .leading) {
 ///         OUDSHeading("Title")
@@ -34,7 +35,40 @@ import SwiftUI
 /// }
 /// ```
 ///
-/// The card automatically reacts to the `isEnabled` environment value to adjust its background
+/// ## Background support
+///
+/// For elevated style, the card need to know the color of surface where it is placed to adjust its background to apply elevation effect.
+///
+/// Two solution are proposed:
+///
+/// 1. Wrapping the card in the `OUDSColoredSurface` with the desired color. In that case the 6 following colors
+/// are supported: (onBgPrimary, onBgSecondary, onBgTertiary, onBgInverseHigh,, onBgInverseLow, onOverModal). The other colors has same behavior as the `onBgPrimary`.
+///
+/// ```
+/// OUDSColoresdSurface(.bgPrimary) {
+///    OUDSCard(style: .elevated) {
+///       CardContent()
+///    }
+/// }
+/// ```
+///
+/// 2. Applying background on background
+///
+/// In that case the color is applyed to the background of the parent view and the same color is provided to the elevated
+/// style as parmater.
+///
+/// ```
+/// VStack {
+///    OUDSCard(style: .elevated(onBackground: .primary)) {
+///       CardContent()
+///    }
+/// }
+/// .backgrtound(.bgPrimary)
+/// ```
+///
+/// ## Spoecial states
+///
+/// The card automatically reacts to the`View/disabled(_:)` method to adjust its background
 /// and borders rendering (e.g. for a disabled interaction state), and supports skeleton loading
 /// through the ``showSkeleton(isVisible:)`` modifier applied around its clipped shape.
 ///
@@ -79,6 +113,8 @@ public struct OUDSCard<Content: View>: View {
 
     /// Creates a card with the given style and content.
     ///
+    /// Use the `View/disabled(_:)` method to have component in disabled state.
+    ///
     /// - Parameters:
     ///    - style: The ``OUDSCardStyle`` applied to the card, defining its background, borders and elevation.
     ///    - content: A view builder that produces the content to display inside the card.
@@ -90,8 +126,7 @@ public struct OUDSCard<Content: View>: View {
     // MARK: Body
 
     public var body: some View {
-        content
-            .modifier(CardStyleModifier(style: style, interactionState: interactionState))
+        content.modifier(CardStyleModifier(style: style, interactionState: interactionState))
     }
 
     // MARK: Helpers

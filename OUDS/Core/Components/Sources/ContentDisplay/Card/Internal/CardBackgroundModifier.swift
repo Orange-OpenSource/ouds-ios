@@ -12,6 +12,7 @@
 //
 
 import OUDSThemesContract
+import OUDSTokensRaw
 import OUDSTokensSemantic
 import SwiftUI
 
@@ -22,7 +23,10 @@ struct CardBackgroundModifier: ViewModifier {
     let style: OUDSCardStyle
     let interactionState: OUDSButtonInteractionState
     @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorScheme) private var currentColorScheme
+    @Environment(\.oudsOnColoredSurfaceOriginalColorScheme) private var originalColorScheme
+    @Environment(\.oudsSurfaceColor) private var oudsSurfaceColor
+    @Environment(\.oudsColoredSurfaceParentBackground) private var oudsColoredSurfaceParentBackground
 
     // MARK: Body
 
@@ -65,21 +69,28 @@ struct CardBackgroundModifier: ViewModifier {
     @ViewBuilder
     private func elevatedColor(content: Content,
                                _ useAlternativeBackground: Bool,
-                               _ onBackground: OOUDSElevatedCardOnBackgroundColor) -> some View
+                               _ onBackground: OUDSElevatedCardOnBackgroundColor) -> some View
     {
-        let onBackgroundColor = switch onBackground {
+        let onBackgroundColor: Color = switch onBackground {
         case .primary:
-            theme.colors.bgPrimary
+            theme.colors.bgPrimary.color(for: currentColorScheme)
         case .secondary:
-            theme.colors.bgSecondary
+            theme.colors.bgSecondary.color(for: currentColorScheme)
         case .tertiary:
-            theme.colors.bgTertiary
+            theme.colors.bgTertiary.color(for: currentColorScheme)
         case .inverseLow:
-            theme.colors.bgInverseLow
+            theme.colors.bgInverseLow.color(for: currentColorScheme)
         case .inverseHigh:
-            theme.colors.bgInverseHigh
+            theme.colors.bgInverseHigh.color(for: currentColorScheme)
         case .modalSheet:
-            theme.colors.overlayModalSheet
+            theme.colors.overlayModalSheet.color(for: currentColorScheme)
+        case .coloredSurface:
+            oudsColoredSurfaceParentBackground
+//            if let originalColorScheme {
+//                oudsSurfaceColor.color(for: originalColorScheme)
+//            } else {
+//                theme.colors.bgPrimary.color(for: currentColorScheme)
+//            }
         }
 
         let color = switch interactionState {
@@ -98,9 +109,16 @@ struct CardBackgroundModifier: ViewModifier {
 
         content.background {
             ZStack {
-                onBackgroundColor.color(for: colorScheme)
-                color.color(for: colorScheme)
+                // If card is on ``OUDSColoredSurface``, use the original `SwiftUI.ColorScheme` because
+                // it could be inversed according to the color applyed to the surface
+                onBackgroundColor
+                color.color(for: currentColorScheme)
             }
         }
+    }
+
+    var schemes: ColorScheme {
+        print("o:\(String(describing: originalColorScheme)), c:\(currentColorScheme)")
+        return currentColorScheme
     }
 }
