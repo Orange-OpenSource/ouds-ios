@@ -95,6 +95,7 @@ public struct OUDSActionCard<Content: View>: View {
     // MARK: Stored properties
 
     private let style: OUDSCardStyle
+    private let loader: OUDSActionCardLoader?
     private let content: (_ interactionState: OUDSButtonInteractionState) -> Content
     private let action: () -> Void
 
@@ -104,16 +105,21 @@ public struct OUDSActionCard<Content: View>: View {
 
     /// Creates a card with the given style and content.
     ///
+    /// Use the `View/disabled(_:)` method to have component in disabled state.
+    ///
     /// - Parameters:
     ///    - style: The ``OUDSCardStyle`` applied to the card, defining its background, borders and elevation.
+    ///    - loader: A lodaer description if card is in loading state, Ignored if card is disabled.  Default `nil`.
     ///    - action: The action called when card is clicked.
     ///    - content: A view builder that produces the content to display inside the card. The ``OUDSButtonInteractionState``
     ///    can be used by builder to adjust its content according to state value.
     public init(style: OUDSCardStyle,
+                loader: OUDSActionCardLoader? = nil,
                 action: @escaping () -> Void,
                 @ViewBuilder content: @escaping (_ interactionState: OUDSButtonInteractionState) -> Content)
     {
         self.style = style
+        self.loader = loader
         self.action = action
         self.content = content
     }
@@ -123,7 +129,9 @@ public struct OUDSActionCard<Content: View>: View {
     public var body: some View {
         OUDSInteractionButton(action: action) { interactionState in
             content(interactionState)
-                .modifier(CardStyleModifier(style: style, interactionState: interactionState))
+                .modifier(CardStyleModifier(style: style,
+                                            loader: loader,
+                                            interactionState: interactionState))
         }
     }
 }
