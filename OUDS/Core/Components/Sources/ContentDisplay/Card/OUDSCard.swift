@@ -118,7 +118,9 @@ public struct OUDSCard<Content: View>: View {
     /// - Parameters:
     ///    - style: The ``OUDSCardStyle`` applied to the card, defining its background, borders and elevation.
     ///    - content: A view builder that produces the content to display inside the card.
-    public init(style: OUDSCardStyle, @ViewBuilder content: @escaping () -> Content) {
+    public init(style: OUDSCardStyle,
+                @ViewBuilder content: @escaping () -> Content)
+    {
         self.content = content()
         self.style = style
     }
@@ -126,7 +128,7 @@ public struct OUDSCard<Content: View>: View {
     // MARK: Body
 
     public var body: some View {
-        content.modifier(CardStyleModifier(style: style, interactionState: interactionState))
+        content.modifier(CardStyleModifier(style: style, loader: nil, interactionState: interactionState))
     }
 
     // MARK: Helpers

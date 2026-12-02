@@ -21,6 +21,7 @@ struct CardStyleModifier: ViewModifier {
     // MARK: Properties
 
     let style: OUDSCardStyle
+    let loader: OUDSActionCardLoader?
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
@@ -28,10 +29,17 @@ struct CardStyleModifier: ViewModifier {
     // MARK: Body
 
     func body(content: Content) -> some View {
-        content
-            .modifier(CardBackgroundModifier(style: style, interactionState: interactionState))
-            .clipShape(RoundedRectangle(cornerRadius: theme.cardRadius))
-            .modifier(CardBordersModifier(style: style, interactionState: interactionState))
-            .skeleton(shape: RoundedRectangle(cornerRadius: theme.cardRadius))
+        ZStack {
+            if let loader {
+                loader
+                content.hidden()
+            } else {
+                content
+            }
+        }
+        .modifier(CardBackgroundModifier(style: style, interactionState: interactionState))
+        .clipShape(RoundedRectangle(cornerRadius: theme.cardRadius))
+        .modifier(CardBordersModifier(style: style, interactionState: interactionState))
+        .skeleton(shape: RoundedRectangle(cornerRadius: theme.cardRadius))
     }
 }
