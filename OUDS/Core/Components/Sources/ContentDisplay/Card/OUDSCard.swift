@@ -15,7 +15,7 @@ import OUDSThemesContract
 import OUDSTokensSemantic
 import SwiftUI
 
-/// A `OUDSCard` is a container component used to group related content (text, images, buttons,  etc.)
+/// A ``OUDSCard`` is a container component used to group related content (text, images, buttons,  etc.)
 /// inside a styled surface with a background, optional borders and optional elevation.
 ///
 /// The card does not impose any particular content layout: you provide the content yourself
@@ -27,12 +27,9 @@ import SwiftUI
 /// ```swift
 /// // An outlied card
 /// OUDSCard(style: .outlined) {
-///     VStack(alignment: .leading) {
-///         OUDSHeading("Title")
-///         OUDBddy("Some description text")
-///         OUDSButton("Order", apperance: .strong)
-///     }
+///     CardContent()
 /// }
+///
 /// ```
 ///
 /// ## Background support
@@ -41,12 +38,12 @@ import SwiftUI
 ///
 /// Two solution are proposed:
 ///
-/// 1. Wrapping the card in the `OUDSColoredSurface` with the desired color. In that case the 6 following colors
+/// 1. Wrapping the card in the ``OUDSColoredSurface`` with the desired color. In that case the 6 following colors
 /// are supported: (onBgPrimary, onBgSecondary, onBgTertiary, onBgInverseHigh,, onBgInverseLow, onOverModal). The other colors has same behavior as the `onBgPrimary`.
 ///
 /// ```
 /// OUDSColoresdSurface(.bgPrimary) {
-///    OUDSCard(style: .elevated) {
+///    OUDSCard(style: .elevated()) {
 ///       CardContent()
 ///    }
 /// }
@@ -66,11 +63,11 @@ import SwiftUI
 /// .backgrtound(.bgPrimary)
 /// ```
 ///
-/// ## Spoecial states
+/// ## Special states
 ///
-/// The card automatically reacts to the`View/disabled(_:)` method to adjust its background
+/// The card automatically reacts to the `View/disabled(_:)` method to adjust its background
 /// and borders rendering (e.g. for a disabled interaction state), and supports skeleton loading
-/// through the ``showSkeleton(isVisible:)`` modifier applied around its clipped shape.
+/// through the `View/showSkeleton(isVisible:isAnimated:)` modifier applied around its clipped shape.
 ///
 /// ## Accessibility considerations
 ///
