@@ -33,11 +33,11 @@ public struct OUDSColoredSurfaceModifier: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .background(useColorToken.color(for: colorScheme))
+            .environment(\.oudsOnColoredSurfaceOriginalColorScheme, colorScheme)
             .environment(\.oudsColoredSurfaceParentBackground, useColorToken.color(for: colorScheme))
             .environment(\.oudsUseMonochrome, useMonochrome)
             .environment(\.oudsOnColoredSurface, true)
             .environment(\.oudsSurfaceColor, useColorToken)
-            .environment(\.oudsOnColoredSurfaceOriginalColorScheme, colorScheme)
             .environment(\.colorScheme, useColorScheme)
     }
 
@@ -49,8 +49,6 @@ public struct OUDSColoredSurfaceModifier: ViewModifier {
 
     private var useColorScheme: ColorScheme {
         theme.colorModes.useColorScheme(for: backgroundSurfaceColor, colorScheme)
-
-//        print("\(backgroundSurfaceColor.name): current(\(colorScheme)), new(\(res))")
     }
 
     private var useMonochrome: Bool {
