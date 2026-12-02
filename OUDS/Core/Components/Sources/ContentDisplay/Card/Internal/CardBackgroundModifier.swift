@@ -24,8 +24,10 @@ struct CardBackgroundModifier: ViewModifier {
     let interactionState: OUDSButtonInteractionState
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var currentColorScheme
+
     @Environment(\.oudsOnColoredSurfaceOriginalColorScheme) private var originalColorScheme
     @Environment(\.oudsSurfaceColor) private var oudsSurfaceColor
+
     @Environment(\.oudsColoredSurfaceParentBackground) private var oudsColoredSurfaceParentBackground
 
     // MARK: Body
@@ -115,10 +117,5 @@ struct CardBackgroundModifier: ViewModifier {
                 color.color(for: currentColorScheme)
             }
         }
-    }
-
-    var schemes: ColorScheme {
-        print("o:\(String(describing: originalColorScheme)), c:\(currentColorScheme)")
-        return currentColorScheme
     }
 }
