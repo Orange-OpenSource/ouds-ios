@@ -35,9 +35,9 @@ import SwiftUI
     ///
     /// - Parameters
     ///     - useAlternativeBackground: Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
-    ///     - onBackground: The background color on which the card is displayed. `primary` by default.
+    ///     - onBackground: The background color on which the card is displayed. `coloredSurface` by default.
     case elevated(useAlternativeBackground: Bool = false,
-                  onBackground: OUDSElevatedCardOnBackgroundColor = .primary)
+                  onBackground: OUDSElevatedCardOnBackgroundColor = .coloredSurface)
 }
 
 /// Represents the possible background colors on which an ``OUDSCard`` or  an ``OUDSActionCard``in elevated style can be displayed.
@@ -63,6 +63,6 @@ import SwiftUI
     /// Card is displayed in a modal sheet
     case modalSheet
 
-    /// Card is displayed in `OUDSColoredSurface`
+    /// Card is displayed in ``OUDSColoredSurface``
     case coloredSurface
 }

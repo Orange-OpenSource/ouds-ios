@@ -80,7 +80,7 @@ OUDSBulletList {
 
 ### Card
 
-The ``OUDSCard`` and ``OUDSActionCard` are UI elements that group related content (text, images, buttons,  etc.)
+The ``OUDSCard`` and ``OUDSActionCard`` are UI elements that group related content (text, images, buttons,  etc.)
 inside a styled surface with a background, optional borders and optional elevation. 
 
 @TabNavigator {
@@ -105,19 +105,36 @@ OUDSCard(style: .outlined) {
 }
 
 // An filled (static) card with a divider and ussing the default background
-OUDSCard(style: .filled(hadDivider: true, useDefaultBackground: true) {
+OUDSCard(style: .filled(hadDivider: true, useDefaultBackground: true)) {
     CardContent()
 }
 
-// An elevated (static) card displayed on `promary` background.
-OUDSCard(style: .elevated(onBackground: .primary) {
-    CardContent()
+// An elevated (static) card displayed on `primary` background.
+VStack {
+   OUDSCard(style: .elevated(onBackground: .primary)) {
+       CardContent()
+   }
+}
+.background(theme.color.bgPrimary)
+
+// An elevated (static) card displayed on `primary` background using OUDSColoredSurface
+OUDSColoredSurface(color: theme.colorModes.onBgPrimary) {
+   OUDSCard(style: .elevated(onBackground: .coloredSurface)) {
+       CardContent()
+   }
 }
 
 // An outlined action card
 OUDSActionCard(style: .outlined) {
-    // Do some stagg
+    // Do some staff
 } content: { interactionState in
     CardContent(for: interactionState)
 }
- 
+
+// An outlined action card in loading state whith progress
+OUDSActionCard(style: .outlined, loader: .init(progress: 0.75)) {
+    // Do some staff
+} content: { interactionState in
+    CardContent(for: interactionState)
+}
+

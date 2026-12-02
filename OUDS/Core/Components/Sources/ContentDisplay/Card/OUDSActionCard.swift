@@ -15,7 +15,7 @@ import OUDSThemesContract
 import OUDSTokensSemantic
 import SwiftUI
 
-/// A `OUDSActionCard` is a container component used to group related content (text, images, actions, etc.)
+/// A ``OUDSActionCard`` is a container component used to group related content (text, images, actions, etc.)
 /// inside a styled surface with a background, optional borders and optional elevation. It also handle and interaction
 /// and prose to make some staff when clicked.
 ///
@@ -26,7 +26,7 @@ import SwiftUI
 /// ## Handle action on card
 ///
 /// An action can be provided to make some staff when card is clicked.
-/// Introduce by this interaction, the `@ViewBuilder` propose to the `OUDSButtonInteractionState` to adjust card
+/// Introduce by this interaction, the `@ViewBuilder` propose to the ``OUDSButtonInteractionState`` to adjust card
 /// content according to its value.
 ///
 /// ## Code samples
@@ -55,11 +55,18 @@ import SwiftUI
 ///    }
 ///    .showSkeleton(isVisible: true)
 ///
+///
+///    // Set the card in loading state with progress
+///    OUDSActionCard(style: .filled(), lodader: .init(progress: 0,75)) {
+///        // Do some staff here
+///    } content: { interactionState in
+///         CardContent()
+///    }
 /// ```
 ///
-/// The card automatically reacts to the `isEnabled` environment value to adjust its background
+/// The card automatically reacts to the `View/disabled(_:)` method to adjust its background
 /// and borders rendering (e.g. for a disabled interaction state), and supports skeleton loading
-/// through the ``showSkeleton(isVisible:)`` modifier applied around its clipped shape.
+/// through the `View/showSkeleton(isVisible:isAnimated:)` modifier applied around its clipped shape.
 ///
 /// ## Accessibility considerations
 ///
