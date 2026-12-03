@@ -41,7 +41,7 @@ import SwiftUI
 ///         // A banner with center layout in a negative status with action (i.e Link)
 ///         OUDSAlertBanner(layout: .center(label: "Label",
 ///                                         status: .negative,
-///                                         action: (label: "Action", onClick: { // do something }))
+///                                         action: (label: "Action", onClick: { /* Do something */ })))
 ///
 ///         // A more complex alert banner for warning status with a description and a close action
 ///         // to dismiss the banner.
@@ -50,7 +50,7 @@ import SwiftUI
 ///                                        description: "Some details about the warning",
 ///                                        onClose: {
 ///                                           // Do some stuff here to dismiss the alert banner when clicked
-///                                        })
+///                                        }))
 ///
 ///         // Add a custom action (i.e Link) at bottom (could also at top trailing position)
 ///         @Environment(\.openURL) private var openUrl
@@ -66,12 +66,9 @@ import SwiftUI
 /// ## Rich text
 ///
 /// All texts in the alert banner (label and description) can use rich text.
-/// They are ``OUDSTextualContent`` values: a raw `String` (a string literal is enough), a localized string
-/// with `.localized(_:tableName:bundle:)` or a rich text with `.rich(_:)` and an `AttributedString`.
-///
 /// Strong text can be used sparingly within alert banner to highlight key information.
 /// Underlined text must not be used for emphasis, as it is commonly associated with links.
-/// If a hyperlink is needed within the content, the underlined style should be used.
+/// If an hyperlink is needed within the content, the underlined style should be used.
 /// Italic should be used with care, some brands do not allow it like Orange brand.
 /// No other text styles should be used.
 ///
@@ -108,7 +105,7 @@ public struct OUDSAlertBanner: View {
 
     // MARK: - Properties
 
-    private let isCenterLayout: Bool
+    private let hasCenteredLayout: Bool
     private let label: OUDSTextualContent
     private let status: OUDSAlertStatus
     private let description: OUDSTextualContent?
@@ -234,7 +231,7 @@ public struct OUDSAlertBanner: View {
     ///    - layout: The `OUDSAlertBanner.Layout` describing the content of the banner.
     ///    - disableVoiceOverAnnouncement: Disables the automatic VoiceOver announcement of the alert message when it appears. Default is `false`.
     public init(layout: OUDSAlertBanner.Layout, disableVoiceOverAnnouncement: Bool = false) {
-        isCenterLayout = layout.isCentered
+        hasCenteredLayout = layout.isCentered
         label = layout.label
         status = layout.status
         description = layout.description
@@ -254,7 +251,7 @@ public struct OUDSAlertBanner: View {
         HStack(alignment: verticalAlignment, spacing: theme.alert.spaceColumnGap) {
             AlertBannerLeadingIcon(status: status)
 
-            AlertBannerContent(isCenterLayout: isCenterLayout,
+            AlertBannerContent(hasCenteredLayout: hasCenteredLayout,
                                label: label,
                                status: status,
                                description: description,
@@ -278,7 +275,7 @@ public struct OUDSAlertBanner: View {
     }
 
     private var horizontaAlignment: SwiftUI.Alignment {
-        isCenterLayout ? .center : .leading
+        hasCenteredLayout ? .center : .leading
     }
 
     private var verticalAlignment: VerticalAlignment {

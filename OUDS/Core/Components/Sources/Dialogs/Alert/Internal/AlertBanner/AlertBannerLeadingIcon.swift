@@ -15,7 +15,8 @@ import OUDSThemesContract
 import OUDSTokensSemantic
 import SwiftUI
 
-// MARK: - Alert Leading Icon
+// MARK: - Alert Banner Leading Icon
+
 struct AlertBannerLeadingIcon: View {
 
     // MARK: Properties

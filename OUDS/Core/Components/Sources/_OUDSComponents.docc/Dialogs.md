@@ -125,7 +125,7 @@ Both propose a status to enforce information displayed in the banner by applying
     // A banner with center layout in a negative status with action (i.e Link)
     OUDSAlertBanner(layout: .center(label: "Label",
                                     status: .negative,
-                                    action: (label: "Action", onClick: { // do something }))
+                                    action: (label: "Action", onClick: { /* Do something */ })))
         
 
     // A more complex alert banner for warning status with a description and a close action
@@ -135,9 +135,9 @@ Both propose a status to enforce information displayed in the banner by applying
                                    description: "Some details about the warning",
                                    onClose: {
                                       // Do some stuff here to dismiss the alert banner when clicked
-                                    })
+                                    }))
 
-    // Add a custom action (i.e Link) at bottom (could also at top trailing position)
+    // Add a custom action (i.e Link) at bottom (could be also at top trailing position)
     @Environment(\.openURL) private var openUrl
     let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) {
        openUrl.callAsFunction(url)

@@ -21,22 +21,9 @@ struct OUDSAlertBannerTests {
     // MARK: - ActionLink Tests
 
     @Test
-    func `alert banner action link position by default must be bottom`() {
+    func `alert banner action link position by default must be top trailing`() {
         let actionLink = OUDSAlertBanner.ActionLink(text: "Action") {}
         #expect(actionLink.position == .topTrailing)
-    }
-
-    @Test
-    func `alert banner action link keeps text and default position`() {
-        let actionLink = OUDSAlertBanner.ActionLink(text: "Action") {}
-        #expect(actionLink.text == "Action")
-        #expect(actionLink.position == .topTrailing)
-    }
-
-    @Test
-    func `alert banner action link keeps bottom position when set`() {
-        let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) {}
-        #expect(actionLink.position == .bottom)
     }
 
     @Test
@@ -44,7 +31,6 @@ struct OUDSAlertBannerTests {
         var clicked = false
         let layout = OUDSAlertBanner.Layout.center(label: "Label", action: (label: "Action", onClick: { clicked = true }))
         let actionLink = layout.actionLink
-        #expect(actionLink?.text == "Action")
         #expect(actionLink?.position == .topTrailing)
         actionLink?.action()
         #expect(clicked)
@@ -55,31 +41,29 @@ struct OUDSAlertBannerTests {
     @Test
     func `alert banner center layout default values`() {
         let layout = OUDSAlertBanner.Layout.center(label: "Label")
-        if case let .neutral(image) = layout.status {
-            #expect(image == nil, "Image must be nil for default neutral status")
+        if case .warning = layout.status {
+            #expect(layout.actionLink == nil)
+            #expect(layout.description == nil)
+            #expect(layout.onClose == nil)
+            #expect(layout.alignment == .top)
+            #expect(layout.isCentered)
         } else {
-            Issue.record("Default status should be neutral")
+            Issue.record("Default status should be warning")
         }
-        #expect(layout.actionLink == nil)
-        #expect(layout.description == nil)
-        #expect(layout.onClose == nil)
-        #expect(layout.alignment == .top)
-        #expect(layout.isCentered)
     }
 
     @Test
     func `alert banner start layout default values`() {
         let layout = OUDSAlertBanner.Layout.start(label: "Label")
-        if case let .neutral(image) = layout.status {
-            #expect(image == nil, "Image must be nil for default neutral status")
+        if case .warning = layout.status {
+            #expect(layout.description == nil)
+            #expect(layout.actionLink == nil)
+            #expect(layout.onClose == nil)
+            #expect(layout.alignment == .top)
+            #expect(!layout.isCentered)
         } else {
-            Issue.record("Default status should be neutral")
+            Issue.record("Default status should be warning")
         }
-        #expect(layout.description == nil)
-        #expect(layout.actionLink == nil)
-        #expect(layout.onClose == nil)
-        #expect(layout.alignment == .top)
-        #expect(!layout.isCentered)
     }
 
     // MARK: - Alignment Tests

@@ -21,7 +21,7 @@ struct AlertBannerContent: View {
 
     // MARK: Properties
 
-    let isCenterLayout: Bool
+    let hasCenteredLayout: Bool
     let label: OUDSTextualContent
     let status: OUDSAlertStatus
     let description: OUDSTextualContent?
@@ -36,7 +36,7 @@ struct AlertBannerContent: View {
 
     var body: some View {
         VStack(alignment: horizontalAlignment, spacing: theme.spaces.fixedNone) {
-            if isCenterLayout {
+            if hasCenteredLayout {
                 if #available(iOS 16.0, *) {
                     texts.limitedWidth(minWidth: 0, maxWidth: maxWidthText, minHeight: 0)
                 } else {
@@ -82,7 +82,7 @@ struct AlertBannerContent: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilitySortPriority(OUDSAlertBanner.textsAccessibilityPriority)
         #if canImport(UIKit)
-        .modifier(AlertBannerFKACustomActionsModifier(actionLink: actionLink, onClose: onClose))
+            .modifier(AlertBannerFKACustomActionsModifier(actionLink: actionLink, onClose: onClose))
         #endif
     }
 
@@ -130,7 +130,7 @@ struct AlertBannerContent: View {
     }
 
     private var horizontalAlignment: HorizontalAlignment {
-        isCenterLayout ? .center : .leading
+        hasCenteredLayout ? .center : .leading
     }
 
     private var descriptionBottomPadding: CGFloat {
