@@ -20,7 +20,7 @@ import OUDSThemesContract
 /// Contains a reference to a semantic tokens provider to define the component tokens.
 /// This provider implements `AllCardComponentTokensProvider` and `CardComponentTokens` to expose card tokens through `OUDSTheme`.
 /// Card component tokens are defined with border semantic tokens from `AllBorderSemanticTokensProvider` and
-/// color  semantic tokens from `AllColorSemanticTokensProvider`.
+/// color semantic tokens from `AllColorSemanticTokensProvider`.
 ///
 /// - Since: 3.3.0
 final class OrangeCompactThemeCardComponentTokensProvider: AllCardComponentTokensProvider {

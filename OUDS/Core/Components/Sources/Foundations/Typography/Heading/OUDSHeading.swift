@@ -105,7 +105,6 @@ public struct OUDSHeading: View {
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @Environment(\.isEnabled) private var isEnabled
 
     // MARK: - Size
 

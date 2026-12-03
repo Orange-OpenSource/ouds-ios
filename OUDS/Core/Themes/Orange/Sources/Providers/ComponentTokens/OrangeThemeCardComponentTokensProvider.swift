@@ -19,7 +19,7 @@ import OUDSThemesContract
 /// This provider implements `AllCardComponentTokensProvider` and `CardComponentTokens` to expose card tokens through `OUDSTheme`.
 /// Custom themes can subclass ``OrangeThemeCardComponentTokensProvider`` to override individual tokens.
 /// Card component tokens are defined with border semantic tokens from `AllBorderSemanticTokensProvider` and
-/// color  semantic tokens from `AllColorSemanticTokensProvider`.
+/// color semantic tokens from `AllColorSemanticTokensProvider`.
 ///
 /// ```swift
 /// class CustomCardComponentTokensProvider: OrangeThemeCardComponentTokensProvider {
