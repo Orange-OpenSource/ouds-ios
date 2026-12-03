@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `action card` component (Orange-OpenSource/ouds-ios#1868)
 - `card` component (Orange-OpenSource/ouds-ios#553)
 - `alert banner` component (Orange-OpenSource/ouds-ios#1665)
 - `accessibilityLabel` parameter for `top toolbar` component for `iOS / iPadOS` without large title nor principal item (Orange-OpenSourcer/ouds-ios#1900)
