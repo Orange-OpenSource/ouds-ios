@@ -35,7 +35,7 @@ extension EnvironmentValues {
 extension EnvironmentValues {
 
     /// The original `SwifTUI.ColorScheme`before to be modified by the ``OUDSColoredSurface`` if needed.
-    @Entry var oudsOnColoredSurfaceOriginalColorScheme: ColorScheme? = nil
+    @Entry var oudsOnColoredSurfaceOriginalColorScheme: ColorScheme?
 
     /// The color applied on the surface before color scheme is inversed
     @Entry var oudsColoredSurfaceParentBackground: Color = .clear

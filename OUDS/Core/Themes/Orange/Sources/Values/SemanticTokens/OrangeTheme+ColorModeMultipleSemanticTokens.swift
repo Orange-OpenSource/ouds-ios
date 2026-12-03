@@ -135,7 +135,7 @@ extension OrangeThemeColorModeSemanticTokensProvider: ColorModeMultipleSemanticT
         return lightIsMonochrome == true && darkIsMonochrome == true
     }
 
-    // swiftlint:disable cyclomatic_complexity
+    // swiftlint:disable cyclomatic_complexity function_body_length
     /// Returns the colors semantic token depending to the given color mode.
     /// If the given color mode has undefined value, or is not managed, triggers a fatal error as not expected situation.
     ///
@@ -176,7 +176,7 @@ extension OrangeThemeColorModeSemanticTokensProvider: ColorModeMultipleSemanticT
         // NOTE: navigationBar is a specific case for which we do not have values
         OL.fatal("The color mode '\(mode.name)' for Orange theme is not managed and must be.")
     }
-    // swiftlint:enable cyclomatic_complexity
+    // swiftlint:enable cyclomatic_complexity function_body_length
 }
 
 // swiftlint:enable line_length
