@@ -37,9 +37,13 @@ struct CardStyleModifier: ViewModifier {
                 content
             }
         }
-        .modifier(CardBackgroundModifier(style: style, interactionState: interactionState))
+        .modifier(CardBackgroundModifier(style: style,
+                                         isLoading: loader != nil,
+                                         interactionState: interactionState))
         .clipShape(RoundedRectangle(cornerRadius: theme.cardRadius))
-        .modifier(CardBordersModifier(style: style, interactionState: interactionState))
+        .modifier(CardBordersModifier(style: style,
+                                      isLoading: loader != nil,
+                                      interactionState: interactionState))
         .skeleton(shape: RoundedRectangle(cornerRadius: theme.cardRadius))
     }
 }

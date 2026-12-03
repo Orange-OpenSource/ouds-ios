@@ -23,6 +23,7 @@ struct CardBordersModifier: ViewModifier {
     // MARK: Properties
 
     let style: OUDSCardStyle
+    let isLoading: Bool
     let interactionState: OUDSButtonInteractionState
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -62,11 +63,13 @@ struct CardBordersModifier: ViewModifier {
             theme.colors.actionDisabled
         }
 
+        let borderColor = isLoading ? theme.colors.actionLoading : color
+
         content
             .border(style: theme.borders.styleDefault,
                     width: theme.borders.widthDefault,
                     radius: theme.cardRadius,
-                    color: color)
+                    color: borderColor)
     }
 
     @ViewBuilder
