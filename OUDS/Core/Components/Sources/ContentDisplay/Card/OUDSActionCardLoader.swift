@@ -41,6 +41,7 @@ import SwiftUI
             OUDSCircularProgressIndicator(progress: progress,
                                           status: .accent,
                                           track: false,
+//                                          animated: false,
                                           size: 40)
         } else {
             OUDSCircularProgressIndicator(status: .accent,
