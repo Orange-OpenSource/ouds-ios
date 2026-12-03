@@ -21,13 +21,14 @@ struct CardBackgroundModifier: ViewModifier {
     // MARK: Stored properties
 
     let style: OUDSCardStyle
+    let isLoading: Bool
     let interactionState: OUDSButtonInteractionState
+
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var currentColorScheme
 
     @Environment(\.oudsOnColoredSurfaceOriginalColorScheme) private var originalColorScheme
     @Environment(\.oudsSurfaceColor) private var oudsSurfaceColor
-
     @Environment(\.oudsColoredSurfaceParentBackground) private var oudsColoredSurfaceParentBackground
 
     // MARK: Body
@@ -35,7 +36,7 @@ struct CardBackgroundModifier: ViewModifier {
     func body(content: Content) -> some View {
         switch style {
         case let .filled(_, useDefaultBackground):
-            if useDefaultBackground {
+            if useDefaultBackground || isLoading {
                 filledColor(content: content)
             } else {
                 content
@@ -65,7 +66,9 @@ struct CardBackgroundModifier: ViewModifier {
             theme.colors.actionSupportDisabled
         }
 
-        content.background(color)
+        let backgroundColor = isLoading ? theme.colors.actionSupportLoading : color
+
+        content.background(backgroundColor)
     }
 
     @ViewBuilder
@@ -109,12 +112,12 @@ struct CardBackgroundModifier: ViewModifier {
             theme.colors.actionSupportDisabled
         }
 
+        let backgroundColor = (isLoading ? theme.colors.actionSupportLoading : color).color(for: currentColorScheme)
+
         content.background {
             ZStack {
-                // If card is on ``OUDSColoredSurface``, use the original `SwiftUI.ColorScheme` because
-                // it could be inversed according to the color applyed to the surface
                 onBackgroundColor
-                color.color(for: currentColorScheme)
+                backgroundColor
             }
         }
     }
