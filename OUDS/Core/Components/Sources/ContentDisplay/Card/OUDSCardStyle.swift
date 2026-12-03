@@ -23,10 +23,10 @@ import SwiftUI
     /// A card with a filled background, with no border and no elevation.
     ///
     /// - Parameters:
-    ///    - hasDivider: If `true`, a divider is displayed inside the card to visually separate its content.  Default `true`
+    ///    - hasDivider: If `true`, a divider is displayed inside the card to visually separate its content.  Default `false`
     ///    - useDefaultBackground: If `true` (default), the card uses the default themed background color.
     ///      If `false`, the card does not apply any background, letting the content define its own background.
-    case filled(hasDivider: Bool = true, useDefaultBackground: Bool = true)
+    case filled(hasDivider: Bool = false, useDefaultBackground: Bool = true)
 
     /// A card with no background fill, but with a visible border around its content.
     case outlined
