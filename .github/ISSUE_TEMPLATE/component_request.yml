@@ -42,7 +42,7 @@ body:
         - label: Tokens to use are available (i.e. integrated in the code base)
   - type: checkboxes
     attributes:
-      label: Core Tea only - Definition of Done (Swift Package)
+      label: Core Team only - Definition of Done (Swift Package)
       description: For core team only, elements to fill for the Swift Package product to be able to ship the evolutions
       options:
         - label: Component is implemented / updated
