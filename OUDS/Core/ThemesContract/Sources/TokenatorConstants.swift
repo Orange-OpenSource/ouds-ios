@@ -159,8 +159,8 @@ public enum OUDSVersions {
 
     // MARK: - Components versions - Navigation
 
-    /// Version of the Figma specifications for the component link (2.3.0)
-    public static let componentLinkVersion = "2.3.0"
+    /// Version of the Figma specifications for the component link (2.4.0)
+    public static let componentLinkVersion = "2.4.0"
     /// Version of the Figma specifications for the component expand link (2.5.0)
     public static let componentExpandLinkVersion = "2.5.0"
 
