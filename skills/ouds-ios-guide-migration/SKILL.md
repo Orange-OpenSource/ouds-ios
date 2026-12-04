@@ -1120,3 +1120,47 @@ let tuning = Tuning(hasRoundedButtons: true, hasRoundedChatInputs: true, hasRoun
 
 Predefined tunings: `OrangeFrance` = nothing rounded but chat input (no longer equal to `default`); `OrangeBusiness`, `Sosh` and `Wireframe` = `allRounded`; `MaxIt`, `allRounded`, `nothingRounded`, `default` unchanged.
 `OrangeTheme` and `OrangeCompactTheme` default to `Tuning.OrangeFrance` (was `Tuning.default`); pass `tuning: Tuning.default` to keep the old behavior.
+
+### OUDSColoredSurface — consolidated environment values
+
+Several separate SwiftUI environment values previously exposed by `OUDSColoredSurface` (a flag telling the view is on a colored surface, the surface color token itself, and a monochrome flag) are consolidated into a single `oudsColoredSurfaceMode: OUDSColoredSurface.SurfaceColor?` environment value (`nil` when not on a colored surface).
+
+A second environment value, `oudsColoredSurfaceOriginalColorScheme: ColorScheme?`, carries the `ColorScheme` as it was **before** `OUDSColoredSurface` possibly inverted it; use it to resolve a `MultipleColorSemanticToken` consistently with the color actually applied on the surface (e.g. in a card background that must visually match the enclosing colored surface).
+
+> **⚠ Public API**: `OUDSColoredSurface.SurfaceColor` has internal-only convenience methods (`colorToken(in:)`, `useMonochrome(in:)`) used by OUDS components themselves. From outside the OUDS module, resolve the mode through `theme.colorModes` (conforms to `ColorModeMultipleSemanticTokens`) instead:
+> - `theme.colorModes.toColor(from: mode)` → `MultipleColorSemanticToken`
+> - `theme.colorModes.isMonochrome(mode: mode)` → `Bool`
+>
+> Calling the internal-only names from application code produces `error: Value of type 'OUDSColoredSurface.SurfaceColor' has no member '...'`, which can also surface as a misleading `error: Cannot infer key path type from context` on the same expression.
+
+| Old separate environment values (removed) | New |
+|---|---|
+| `oudsOnColoredSurface: Bool` | `oudsColoredSurfaceMode != nil` |
+| `oudsSurfaceColor: MultipleColorSemanticToken` | `theme.colorModes.toColor(from: mode)` |
+| `oudsUseMonochrome: Bool` | `theme.colorModes.isMonochrome(mode: mode) ?? false` |
+| — (new) | `oudsColoredSurfaceOriginalColorScheme: ColorScheme?` |
+
+```swift
+// Before
+@Environment(\.oudsOnColoredSurface) private var onColoredSurface: Bool
+@Environment(\.oudsSurfaceColor) private var surfaceColor: MultipleColorSemanticToken
+@Environment(\.oudsUseMonochrome) private var useMonochrome: Bool
+
+var body: some View {
+    if onColoredSurface {
+        // use surfaceColor, useMonochrome, ...
+    }
+}
+
+// After
+@Environment(\.theme) private var theme
+@Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?
+@Environment(\.oudsColoredSurfaceOriginalColorScheme) private var originalColorScheme: ColorScheme?
+
+var body: some View {
+    if let coloredSurfaceMode {
+        let surfaceColor = coloredSurfaceMode.colorToken(in: theme)
+        let useMonochrome = coloredSurfaceMode.useMonochrome(int: theme)
+        // ...
+    }
+}

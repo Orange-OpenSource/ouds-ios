@@ -26,7 +26,7 @@ struct LinkTextAndIconView: View {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: - Body
 
@@ -53,7 +53,7 @@ struct LinkTextAndIconView: View {
             }
             .multilineTextAlignment(.leading)
         }
-        .foregroundStyle(LinkColorProvider.colorContent(from: theme, with: interactionState, useMonochrome: useMonochrome))
+        .foregroundStyle(LinkColorProvider.colorContent(from: theme, with: interactionState, on: coloredSurfaceMode))
     }
 
     // MARK: - Helpers

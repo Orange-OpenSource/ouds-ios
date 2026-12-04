@@ -26,10 +26,8 @@ struct CardBackgroundModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var currentColorScheme
-
-    @Environment(\.oudsOnColoredSurfaceOriginalColorScheme) private var originalColorScheme
-    @Environment(\.oudsSurfaceColor) private var oudsSurfaceColor
-    @Environment(\.oudsColoredSurfaceParentBackground) private var oudsColoredSurfaceParentBackground
+    @Environment(\.oudsColoredSurfaceOriginalColorScheme) private var originalColorScheme
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Body
 
@@ -90,12 +88,15 @@ struct CardBackgroundModifier: ViewModifier {
         case .modalSheet:
             theme.colors.overlayModalSheet.color(for: currentColorScheme)
         case .coloredSurface:
-            oudsColoredSurfaceParentBackground
-//            if let originalColorScheme {
-//                oudsSurfaceColor.color(for: originalColorScheme)
-//            } else {
-//                theme.colors.bgPrimary.color(for: currentColorScheme)
-//            }
+            // If not on colored surface or on unvalid color
+            // use the default bg color
+            if let originalColorScheme, let coloredSurfaceMode,
+               isValideColorMode(coloredSurfaceMode)
+            {
+                theme.colorToken(from: coloredSurfaceMode).color(for: originalColorScheme)
+            } else {
+                theme.colors.bgPrimary.color(for: currentColorScheme)
+            }
         }
 
         let color = switch interactionState {
@@ -119,6 +120,23 @@ struct CardBackgroundModifier: ViewModifier {
                 onBackgroundColor
                 backgroundColor
             }
+        }
+    }
+
+    // MARK: - Private helper
+
+    /// The supported color of backgroud
+    func isValideColorMode(_ color: MultipleColorModeSemanticToken) -> Bool {
+        if color == theme.colorModes.onBgPrimary ||
+            color == theme.colorModes.onBgSecondary ||
+            color == theme.colorModes.onBgTertiary ||
+            color == theme.colorModes.onBgInverseLow ||
+            color == theme.colorModes.onBgInverseHigh ||
+            color == theme.colorModes.onOverlayModal
+        {
+            true
+        } else {
+            false
         }
     }
 }

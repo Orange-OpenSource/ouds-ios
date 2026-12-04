@@ -15,28 +15,13 @@ import OUDSTokensSemantic
 import SwiftUI
 
 extension EnvironmentValues {
-
-    /// Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) needs to switch to monochrome.
-    @Entry public var oudsUseMonochrome: Bool = false
-}
-
-extension EnvironmentValues {
-
-    /// Updated by the ``OUDSColoredSurface``, the value tells the color token of the surface
-    @Entry public var oudsSurfaceColor: MultipleColorSemanticToken = .init("")
-}
-
-extension EnvironmentValues {
-
-    /// Updated by the ``OUDSColoredSurface``, the value tells the component (or `View`)  is on a colored surface or not.
-    @Entry public var oudsOnColoredSurface: Bool = false
-}
-
-extension EnvironmentValues {
+    /// Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) is on colored surface and
+    /// which mode is applied.
+    /// From this mode it is possible to get some properties to let component adjust its content.
+    /// - the color applied on surface from token : See `OUDSColoredSurface.SurfaceColor/colorToken(in:)` or `OUDSThme/colorToken(from:)`
+    /// - the use monochrome flag : See `OUDSColoredSurface.SurfaceColor/useMonochrome(in:)` or `OUDSThme/useMonochrome(from:)
+    @Entry public var oudsColoredSurfaceMode: OUDSColoredSurface.SurfaceColor?
 
     /// The original `SwifTUI.ColorScheme`before to be modified by the ``OUDSColoredSurface`` if needed.
-    @Entry var oudsOnColoredSurfaceOriginalColorScheme: ColorScheme?
-
-    /// The color applied on the surface before color scheme is inversed
-    @Entry var oudsColoredSurfaceParentBackground: Color = .clear
+    @Entry public var oudsColoredSurfaceOriginalColorScheme: ColorScheme?
 }

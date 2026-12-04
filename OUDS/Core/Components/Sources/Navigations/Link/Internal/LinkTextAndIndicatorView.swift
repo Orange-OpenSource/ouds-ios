@@ -36,7 +36,7 @@ struct LinkTextAndIndicatorView: View {
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.layoutDirection) private var layoutDirection
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -174,11 +174,12 @@ struct LinkTextAndIndicatorView: View {
     }
 
     private var contentColor: MultipleColorSemanticToken {
-        LinkColorProvider.colorContent(from: theme, with: interactionState, useMonochrome: useMonochrome)
+        LinkColorProvider.colorContent(from: theme, with: interactionState, on: coloredSurfaceMode)
     }
 
     private var indicatorColor: MultipleColorSemanticToken {
-        switch interactionState {
+        let useMonochrome = coloredSurfaceMode?.useMonochrome(in: theme) == true
+        return switch interactionState {
         case .enabled:
             useMonochrome ? theme.link.monoColorContentEnabled : theme.link.colorChevronEnabled
         case .hover:
