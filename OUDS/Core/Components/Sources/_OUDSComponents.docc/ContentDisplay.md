@@ -77,3 +77,64 @@ OUDSBulletList {
     OUDSBulletList.Item(.rich(AttributedString(markdown: "A **rich** text"))) // Manage in your side errors for init
 }
 ```
+
+### Card
+
+The ``OUDSCard`` and ``OUDSActionCard`` are UI elements that group related content (text, images, buttons,  etc.)
+inside a styled surface with a background, optional borders and optional elevation. 
+
+@TabNavigator {
+    @Tab("Orange") {
+        ![A card in light and dark modes with Orange theme](component_card_Orange)
+    }
+    @Tab("Orange Compact") {
+        ![A card in light and dark modes with Orange Compact theme](component_card_OrangeCompact)
+    }
+    @Tab("Sosh") {
+        ![A card in light and dark modes with Sosh theme](component_card_Sosh)
+    }
+    @Tab("Wireframe") {
+        ![A card in light and dark modes with Wireframe theme](component_card_Wireframe)
+    }
+}
+
+```swift
+// An outlined card (static)
+OUDSCard(style: .outlined) {
+    CardContent()
+}
+
+// An filled (static) card with a divider and ussing the default background
+OUDSCard(style: .filled(hadDivider: true, useDefaultBackground: true)) {
+    CardContent()
+}
+
+// An elevated (static) card displayed on `primary` background.
+VStack {
+   OUDSCard(style: .elevated(onBackground: .primary)) {
+       CardContent()
+   }
+}
+.background(theme.color.bgPrimary)
+
+// An elevated (static) card displayed on `primary` background using OUDSColoredSurface
+OUDSColoredSurface(color: theme.colorModes.onBgPrimary) {
+   OUDSCard(style: .elevated(onBackground: .coloredSurface)) {
+       CardContent()
+   }
+}
+
+// An outlined action card
+OUDSActionCard(style: .outlined) {
+    // Do some staff
+} content: { interactionState in
+    CardContent(for: interactionState)
+}
+
+// An outlined action card in loading state whith progress
+OUDSActionCard(style: .outlined, loader: .init(progress: 0.75)) {
+    // Do some staff
+} content: { interactionState in
+    CardContent(for: interactionState)
+}
+

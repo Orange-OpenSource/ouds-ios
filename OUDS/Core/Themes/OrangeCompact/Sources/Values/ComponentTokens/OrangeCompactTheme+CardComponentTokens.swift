@@ -20,7 +20,23 @@ import OUDSTokensSemantic
 
 extension OrangeCompactThemeCardComponentTokensProvider: CardComponentTokens {
     /// Has for value token borders.radiusDefault (= 0)
-    @objc public final var borderRadiusDefault: BorderRadiusSemanticToken { borders.radiusDefault }
+    @objc public final var borderRadiusDefault: BorderRadiusSemanticToken {
+        borders.radiusDefault
+    }
+
     /// Has for value token borders.radiusLarge (= 12)
-    @objc public final var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusLarge }
+    @objc public final var borderRadiusRounded: BorderRadiusSemanticToken {
+        borders.radiusLarge
+    }
+
+    /// Added manually: should be replaced by next token delivery
+    /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLigh, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#FFFFFF0A")
+    @objc public final var colorElevatedBackgroundEnabled: MultipleColorSemanticToken {
+        MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark)
+    }
+
+    /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLigh, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#FFFFFF0A")
+    @objc public final var colorElevatedBackgroundDisabled: MultipleColorSemanticToken {
+        MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark)
+    }
 }

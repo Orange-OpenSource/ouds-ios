@@ -22,8 +22,7 @@ struct ButtonForegroundModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
-    @Environment(\.oudsSurfaceColor) private var surfaceColor
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Stored Properties
 
@@ -37,6 +36,10 @@ struct ButtonForegroundModifier: ViewModifier {
     }
 
     // MARK: Private helpers
+
+    private var useMonochrome: Bool {
+        coloredSurfaceMode?.useMonochrome(in: theme) == true
+    }
 
     private func appliedColor() -> Color {
         let colorToApply: MultipleColorSemanticToken
@@ -54,7 +57,11 @@ struct ButtonForegroundModifier: ViewModifier {
         case .disabled:
             colorToApply = disabledColor
         }
-        OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor)
+
+        if let coloredSurfaceMode {
+            OUDSWCAG21Ratio.debugContrastRatio(colorToApply, coloredSurfaceMode.colorToken(in: theme))
+        }
+
         return colorToApply.color(for: colorScheme)
     }
 

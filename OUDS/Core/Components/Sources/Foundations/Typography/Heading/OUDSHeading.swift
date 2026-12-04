@@ -229,7 +229,7 @@ public struct OUDSHeading: View {
         if mustDisplayMarker {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
                 styledText
-                    .foregroundColor(theme.colors.contentDefault)
+                    .modifier(TypographyColorModifier())
                     .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
                 HeadingMarker()
             }
@@ -237,7 +237,7 @@ public struct OUDSHeading: View {
             .accessibilityAddTraits(.isHeader)
         } else {
             styledText
-                .foregroundColor(theme.colors.contentDefault)
+                .modifier(TypographyColorModifier())
                 .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
         }

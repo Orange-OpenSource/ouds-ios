@@ -27,3 +27,42 @@ OUDSBulletList {
     OUDSBulletList.Item(.rich(AttributedString(…)))
 }
 ```
+
+## OUDSCard
+
+```
+// Outlined Card style
+OUDSCard(style: .outlined) {
+    CardContent()
+}
+
+// Filled card with divider and backgroud
+OUDSCard(style: .filled(divider: true, useBackground: true)) {
+    CardContent()
+}
+ 
+// Elevated card with aleternative background onBgPrimary color using OUDSColoredSurface
+OUDSColoredSurface(color: theme.colorModes.onBgPrimary) {
+   OUDSCard(style: .elevated(useAleternativeBackground: true)) {
+      CardContent()
+   }
+}
+
+// Elevated card with aleternative background onBgPrimary color on parent view
+VStack {
+   OUDSCard(style: .elevated(useAleternativeBackground: true, onBackground: .primary)) {
+      CardContent()
+   }
+}
+.background(theme.colors.bgPrimary)
+```
+
+## OUDSActionCard
+
+// ActionCard with filled style (action  called when clicked)
+OUDSActionCard(style: .filled()) {
+    // Do your staff here
+} content: {
+    CardContent()
+}
+```

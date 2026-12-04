@@ -19,7 +19,8 @@ import OUDSThemesContract
 /// A class which wraps all **component tokens of card** for card components.
 /// Contains a reference to a semantic tokens provider to define the component tokens.
 /// This provider implements `AllCardComponentTokensProvider` and `CardComponentTokens` to expose card tokens through `OUDSTheme`.
-/// Card component tokens are defined with border semantic tokens from `AllBorderSemanticTokensProvider`.
+/// Card component tokens are defined with border semantic tokens from `AllBorderSemanticTokensProvider` and
+/// color semantic tokens from `AllColorSemanticTokensProvider`.
 ///
 /// - Since: 3.3.0
 final class OrangeCompactThemeCardComponentTokensProvider: AllCardComponentTokensProvider {
@@ -27,15 +28,23 @@ final class OrangeCompactThemeCardComponentTokensProvider: AllCardComponentToken
     /// Provider of border semantic tokens to use for card borders
     let borders: AllBorderSemanticTokensProvider
 
+    /// Provider of colors semantic tokens to use for background colors
+    let colors: AllColorSemanticTokensProvider
+
     #if DEBUG
     nonisolated(unsafe) private static var instanceCount: Int = 0
     #endif
 
     /// Defines a provider of component tokens dedicated to card components.
-    /// - Parameter borders: Provider for border semantic tokens. If nil, a default one will be used (``OrangeCompactThemeBorderSemanticTokensProvider``).
-    init(borders: AllBorderSemanticTokensProvider? = nil) {
+    /// - Parameters:
+    ///     - borders: Provider for border semantic tokens. If nil, a default one will be used (``OrangeCompactThemeBorderSemanticTokensProvider``).
+    ///     - colors:  Provider for colors semantic tokens. If nil, a default one will be used (``OrangeCompactThemeColorSemanticTokensProvider``).
+    init(borders: AllBorderSemanticTokensProvider? = nil,
+         colors: AllColorSemanticTokensProvider? = nil)
+    {
         OL.debug("Init of OrangeCompactThemeCardComponentTokensProvider")
         self.borders = (borders ?? OrangeCompactThemeBorderSemanticTokensProvider())
+        self.colors = (colors ?? OrangeCompactThemeColorSemanticTokensProvider())
         #if DEBUG
         Self.instanceCount++
         checkInstances(count: Self.instanceCount, for: "OrangeCompactThemeCardComponentTokensProvider")

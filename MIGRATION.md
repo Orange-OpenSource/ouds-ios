@@ -20,6 +20,8 @@
 The version 3.4.0 renames the `Tuning` properties in preparation for v4, adds new ones and changes the predefined tunings.
 Nothing is removed: old properties are deprecated (warning) and will be removed in v4.
 
+It also consolidates the SwiftUI environment values exposed by `OUDSColoredSurface` into a single mode-based value.
+
 ### `Tuning` — renamed properties
 
 Read tuning values with the new names. `hasRoundedButtons` and `hasRoundedProgressIndicators` are **unchanged**. The `Tuning.init` parameter labels are **unchanged** until v4.
@@ -63,6 +65,50 @@ let tuning = Tuning(hasRoundedButtons: true, hasRoundedChatInputs: true, hasRoun
 
 `OrangeTheme` and `OrangeCompactTheme` now use `Tuning.OrangeFrance` by default instead of `Tuning.default`.
 Pass `tuning: Tuning.default` explicitly to keep the previous behavior.
+
+
+### `OUDSColoredSurface` — consolidated environment values
+
+Instead of exposing several separate environment values (a flag telling if the view is on a colored surface, the
+surface color token, and a flag telling if monochrome must be used), `OUDSColoredSurface` now exposes a single
+`oudsColoredSurfaceMode` environment value holding the `OUDSColoredSurface.SurfaceColor?` mode currently applied
+(`nil` when not on a colored surface). All the previously separate information (surface color token, monochrome flag)
+can be derived from this single mode.
+
+A second environment value, `oudsColoredSurfaceOriginalColorScheme`, is also exposed: it carries the `ColorScheme`
+as it was *before* `OUDSColoredSurface` possibly inverted it, which is useful to resolve a `MultipleColorSemanticToken`
+consistently with the color actually applied on the surface (see `OUDSCard` for an example of use).
+
+**Impact**: Low — this only affects custom components reading the internal colored surface environment values directly;
+it does not impact simple usages of `OUDSColoredSurface(color:content:)` or `.coloredSurface(_:)`.
+
+**Before**:
+```swift
+@Environment(\.oudsOnColoredSurface) private var onColoredSurface: Bool
+@Environment(\.oudsSurfaceColor) private var surfaceColor: MultipleColorSemanticToken
+@Environment(\.oudsUseMonochrome) private var useMonochrome: Bool
+
+var body: some View {
+    if onColoredSurface {
+        // use surfaceColor, useMonochrome, ...
+    }
+}
+```
+
+**After**:
+```swift
+@Environment(\.theme) private var theme
+@Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?
+@Environment(\.oudsColoredSurfaceOriginalColorScheme) private var originalColorScheme: ColorScheme?
+
+var body: some View {
+    if let coloredSurfaceMode {
+        let surfaceColor = coloredSurfaceMode.colorToken(in: theme)
+        let useMonochrome = coloredSurfaceMode.useMonochrome(in: theme)
+        // ...
+    }
+}
+```
 
 ## v3.2.0 → v3.3.0
 

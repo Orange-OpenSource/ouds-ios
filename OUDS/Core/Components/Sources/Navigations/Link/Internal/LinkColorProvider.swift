@@ -16,8 +16,13 @@ import OUDSTokensSemantic
 
 enum LinkColorProvider {
 
-    static func colorContent(from theme: OUDSTheme, with interactionState: OUDSButtonInteractionState, useMonochrome: Bool) -> MultipleColorSemanticToken {
-        switch interactionState {
+    static func colorContent(from theme: OUDSTheme,
+                             with interactionState: OUDSButtonInteractionState,
+                             on coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?) -> MultipleColorSemanticToken
+    {
+        let useMonochrome = coloredSurfaceMode?.useMonochrome(in: theme) == true
+
+        return switch interactionState {
         case .enabled:
             useMonochrome ? theme.link.monoColorContentEnabled : theme.link.colorContentEnabled
         case .hover:
