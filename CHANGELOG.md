@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `excon` transitive RubyGem from v1.12.0 to v1.13.0
 - `Ruby` version from v4.0.9 to v4.0.10 for `build-and-test` and `build-xcframework` workflows
 - GitHub Actions `github/codeql-action/upload-sarif` action from v4.39.3 to v4.39.6 for `scorecard` workflow
 - GitHub Actions `ossf/scorecard-action` from v2.5.0 to v2.6.0 for `scorecard` workflow
