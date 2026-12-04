@@ -32,9 +32,19 @@ public struct OUDSColoredSurfaceModifier: ViewModifier {
 
     public func body(content: Content) -> some View {
         content
-            .background(theme.colorToken(from: backgroundSurfaceColor))
+            .background(color)
             .environment(\.oudsColoredSurfaceMode, backgroundSurfaceColor)
             .environment(\.oudsColoredSurfaceOriginalColorScheme, colorScheme)
-            .environment(\.colorScheme, theme.colorModes.useColorScheme(for: backgroundSurfaceColor, current: colorScheme))
+            .environment(\.colorScheme, newColorScheme)
+    }
+
+    // /!\: Do not call .background with token, because the body of this modifier is not called
+    // before the colorScheme is changed here by the newColorScheme variable.
+    private var color: Color {
+        theme.colorToken(from: backgroundSurfaceColor).color(for: colorScheme)
+    }
+
+    private var newColorScheme: ColorScheme {
+        theme.colorModes.useColorScheme(for: backgroundSurfaceColor, colorScheme)
     }
 }
