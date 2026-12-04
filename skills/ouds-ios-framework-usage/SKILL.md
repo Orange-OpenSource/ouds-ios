@@ -476,3 +476,61 @@ Load the matching skill for the component family you need. Each family skill mir
 | Navigations | `ouds-ios-components-navigations` | OUDSLink, list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSTabBar, OUDSToolBarItem / `toolBarTop` / `toolBarBottom` |
 
 ---
+=======
+## Detection grep commands
+
+```bash
+# Token rename and removals (v3.3.0 — upcoming).
+# Search consuming application sources, not the OUDS library's deprecated alias declarations.
+grep -rnE \
+  'colorBgBadgeSafetyArea|colorContentStatusWarningInverseInternalShape|colorContentStatusWarningInverseExternalShape' \
+  --include="*.swift" .
+
+# PIN code input width renames (v3.3.0) — exclude the new names and other components.
+grep -rnE \
+  'pinCodeInput[.]size(Min|Max)Width([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+# Also review custom PIN code token providers for declarations/overrides of the old names.
+
+# Text input spacing renames (v3.3.0) — exclude similarly named tokens of other components.
+grep -rnE \
+  'textInput[.](spacePaddingBlockTopHelperText|spacePaddingInlineTrailingAction)([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+# Also review custom text input token providers for declarations/overrides of the old names.
+
+# Semantic color removals and overlay renames (v3.3.0).
+# This deliberately excludes opacityTransparent / opacityTransparentLight / opacityTransparentDark.
+grep -rnE \
+  'contentStatusInverse|opacityTransparentInverse|overlayFloating' \
+  --include="*.swift" .
+
+# Removed raw font token (v3.3.0).
+grep -rnF 'familyMonospaceMonaco' --include="*.swift" .
+
+# Deprecated OUDSNavigationLink initializers (v3.3.0) — title: or LocalizedStringKey as first argument.
+grep -rnE 'OUDSNavigationLink[(](title:|"|_ )' --include="*.swift" .
+
+# Deprecated Tuning properties (v3.4.0) — read access; Tuning.init labels are unchanged.
+grep -rnE '[.]hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_:]|$)' \
+  --include="*.swift" .
+
+# Deprecated OUDSColoredSurface separate environment values (v3.4.0) — replaced by oudsColoredSurfaceMode.
+grep -rnE \
+  'oudsOnColoredSurface|oudsSurfaceColor|oudsUseMonochrome' \
+  --include="*.swift" .
+
+# Breaking changes (v3.0.0)
+grep -rn \
+  "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
+  --include="*.swift" .
+
+# Active deprecations (v2.x)
+grep -rn \
+  "OUDSBadge\b\|OUDSIcon\b\|icon: Image\|flipIcon\|renderingMode:\|spacePaddingBlockDensityCompactTopAlignmentTopText_container" \
+  --include="*.swift" .
+
+# Removed symbols (v1.x era)
+grep -rn \
+  "oudsVerticalSizeClass\|UnorderedIcon\|\.free(\|OUDSTabBar(selected:\|\.ouds[A-Z]\|Multiple.*Tokens\b\|OrangeBusinessTools\|buttonBorderRadius\|buttonBorderWidth" \
+  --include="*.swift" .
+>>>>>>> 6a4eef783c (feat: update environemnt variable of OUDSColoredSurface)

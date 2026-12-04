@@ -163,10 +163,15 @@ extension OUDSWCAG21Ratio {
     /// // Assuming you use a color from a theme
     /// @Environment(\.theme) var theme
     /// // Assuming a component is used on a colored surface, get the surface color
-    /// @Environment(\.oudsSurfaceColor) var surfaceColor
+    /// @Environment(\.oudsColoredSurfaceMode) var surfaceColorMode
     ///
-    /// // Supposing tou want to apply "someColor" on a component on the colored surface
+    /// // Supposing you want to apply "someColor" on a component on the colored surface
     /// let colorToApply = theme.colors.someColor
+    ///
+    /// // Assuming a component is used on a colored surface, get the surface color
+    /// var surfaceColor:  MultipleColorSemanticToken? {
+    ///    surfaceColorMode?.colorToken(in: theme)
+    /// }
     ///
     /// // If you want to check for textual component
     /// OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor)

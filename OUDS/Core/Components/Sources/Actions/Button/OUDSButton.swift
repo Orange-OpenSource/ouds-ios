@@ -12,6 +12,7 @@
 //
 
 import OUDSFoundations
+import OUDSTokensSemantic
 import SwiftUI
 
 // MARK: - OUDS Button
@@ -154,6 +155,7 @@ public struct OUDSButton: View {
     let isFullWidth: Bool
 
     @Environment(\.skeletonState) private var skeletonState
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
 
     private enum `Type` {
         case text(String)
@@ -380,6 +382,15 @@ public struct OUDSButton: View {
     // MARK: Body
 
     public var body: some View {
+        // A button with negative or brand appearance is not allowed on a colored surface.
+        // Test is done here because coloredSurfaceMode is environment variable which is not accessible in init,
+        // and not nil means button is on colored surface.
+        if coloredSurfaceMode != nil,
+           appearance == .negative || appearance == .brand
+        {
+            OL.fatal("An OUDSButton with OUDSButton.Appearance.{Negative | Brand} appearance has been detected as a direct or indirect child of an OUDSColoredSurface, which is not allowed.")
+        }
+
         Button {
             if skeletonState == nil {
                 action()
@@ -387,7 +398,10 @@ public struct OUDSButton: View {
         } label: {
             buttonLabel
         }
-        .modifier(ButtonPresentation(appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, accessibilityLabel: Text(verbatim: accessibilityLabel)))
+        .modifier(ButtonPresentation(appearance: appearance,
+                                     style: style, size: size,
+                                     isFullWidth: isFullWidth,
+                                     accessibilityLabel: Text(verbatim: accessibilityLabel)))
     }
 
     @ViewBuilder private var buttonLabel: some View {

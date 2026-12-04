@@ -32,7 +32,7 @@ struct ButtonLoadingContentModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     @Environment(\.skeletonState) private var skeletonState
 
@@ -68,6 +68,10 @@ struct ButtonLoadingContentModifier: ViewModifier {
     }
 
     // MARK: Private helpers
+
+    private var useMonochrome: Bool {
+        coloredSurfaceMode?.useMonochrome(in: theme) == true
+    }
 
     private var colorToken: MultipleColorSemanticToken {
         switch appearance {

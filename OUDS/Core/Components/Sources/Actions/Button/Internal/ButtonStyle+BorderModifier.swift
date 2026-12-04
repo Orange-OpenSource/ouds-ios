@@ -20,10 +20,10 @@ import SwiftUI
 struct ButtonBorderModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
+    
     // MARK: Stored Properties
 
     let appearance: OUDSButton.Appearance
@@ -43,6 +43,11 @@ struct ButtonBorderModifier: ViewModifier {
         case .strong, .brand, .minimal, .negative:
             content.clipShape(RoundedRectangle(cornerRadius: radius))
         }
+    }
+
+    // MARK: Colored surface
+    private var useMonochrome: Bool {
+        coloredSurfaceMode?.useMonochrome(in: theme) == true
     }
 
     // MARK: Radius

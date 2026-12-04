@@ -27,14 +27,16 @@ Some components can be used for **layouts**.
 }
 
 Colored backgrounds use surface colors to maximize the contrast with content. 
-The colors of several OUDS components (for instance ``OUDSButton`` or ``OUDSLink``) are automatically adjusted if they are placed on ``OUDSColoredSurface``.
+The colors of several OUDS components (for instance ``OUDSButton``, ``OUDSLink``, ``OUDSLinearProgressIndicator``,
+``OUDSCircularProgressIndicator``, ``OUDSCard``) are automatically adjusted if they are placed on ``OUDSColoredSurface``.
 To do so, some tokens associated with these specific colors can be customized and are identified with the *Mono* suffix (for instance *colorBgDefaultEnabledMono* of *OrangeThemeButtonComponentTokensProvider*).
 
 #### How it works
 
-According to the color, the `OUDSColoredSurface` component adds in SwiftUI environment two flags:
-- `oudsUseMonochrome`: to inform a component that needs to use mono version of tokens 
-- `oudsOnColoredSurface`: to inform a component it is placed on colored surface even if the mono is off 
+The `OUDSColoredSurface` component adds in SwiftUI environment the actual `oudsColoredSurfaceMode`. From its value two properties are available:
+- `useMonochrome`: to inform a component that needs to use mono version of tokens 
+- `colorToken`: to inform a component it is placed on surface colored with colored find in the token according to current color scheme 
+As some modes can inverse the color shceme, the original one is added in the SwiftUI environement. It could be usefull to get the color applied to the surface from token.   
 
 #### How to use
 
@@ -88,17 +90,17 @@ OUDSWCAG21Ratios.oudsDebugWCAG21Colors = true
 
 // Supposing we are in your component View / ViewModifer struct
 
-// Get the applied surface color
-@Environment(\.oudsSurfaceColor) var surfaceColor
+// Get the applied surface color mode
+@Environment(\.oudsColoredSurfaceMode) var surfaceColorMode
 
 // In the function defining the color to apply, add the line below
 // where colorTokenToApply is the color to apply from a theme:
 
 // Non-textual components, in AA
-OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor, .nonTextual)
+OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColorMode.colorToken(in: theme), .nonTextual)
 
 // Textual components and AAA to check
-OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor, .AAA)
+OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColorMode.colorToken(in: theme), .AAA)
 ```
 
 ### Divider

@@ -20,7 +20,7 @@ import SwiftUI
 struct ButtonBackgroundModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
+    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Stored Properties
 
@@ -38,6 +38,10 @@ struct ButtonBackgroundModifier: ViewModifier {
     }
 
     // MARK: Private helpers
+
+    private var useMonochrome: Bool {
+        coloredSurfaceMode?.useMonochrome(in: theme) == true
+    }
 
     private var appliedColor: MultipleColorSemanticToken? {
         switch state {
