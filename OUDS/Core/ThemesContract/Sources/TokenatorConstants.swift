@@ -26,21 +26,21 @@ public enum OUDSVersions {
 
     /// Version of the Orange core tokens library (1.2.0)
     public static let themeOrangeCoreVersion = "1.2.0"
-    /// Version of the Orange brand tokens library (2.9.0)
-    public static let themeOrangeBrandVersion = "2.9.0"
+    /// Version of the Orange brand tokens library (2.10.0)
+    public static let themeOrangeBrandVersion = "2.10.0"
 
     /// Version of the Sosh core tokens library (1.4.0)
     public static let themeSoshCoreVersion = "1.4.0"
-    /// Version of the Sosh brand tokens library (2.9.0)
-    public static let themeSoshBrandVersion = "2.9.0"
+    /// Version of the Sosh brand tokens library (2.10.0)
+    public static let themeSoshBrandVersion = "2.10.0"
 
-    /// Version of the Orange Compact brand tokens library (2.9.0)
-    public static let themeOrangeCompactBrandVersion = "2.9.0"
+    /// Version of the Orange Compact brand tokens library (2.10.0)
+    public static let themeOrangeCompactBrandVersion = "2.10.0"
 
     /// Version of the Wireframe core tokens library (1.5.0)
     public static let themeWireframeCoreVersion = "1.5.0"
-    /// Version of the Wireframe brand tokens library (2.9.0)
-    public static let themeWireframeBrandVersion = "2.9.0"
+    /// Version of the Wireframe brand tokens library (2.10.0)
+    public static let themeWireframeBrandVersion = "2.10.0"
 
     // MARK: - Components versions - Actions
 
@@ -60,23 +60,23 @@ public enum OUDSVersions {
 
     // MARK: - Components versions - Content display
 
-    /// Version of the Figma specifications for the component accordion (list item) (1.1.0)
-    public static let componentAccordionListItem = "1.1.0"
-    /// Version of the Figma specifications for the component accordion (card item) (1.1.0)
-    public static let componentAccordionCardItem = "1.1.0"
-    /// Version of the Figma specifications for the component accordion (FAQ) (1.0.0)
-    public static let componentAccordionFaq = "1.0.0"
-    /// Version of the Figma specifications for the component bullet list (1.1.0)
-    public static let componentBulletListVersion = "1.1.0"
+    /// Version of the Figma specifications for the component accordion (list item) (1.1.1)
+    public static let componentAccordionListItem = "1.1.1"
+    /// Version of the Figma specifications for the component accordion (card item) (1.1.1)
+    public static let componentAccordionCardItem = "1.1.1"
+    /// Version of the Figma specifications for the component accordion (FAQ) (1.0.1)
+    public static let componentAccordionFaq = "1.0.1"
+    /// Version of the Figma specifications for the component bullet list (1.2.0)
+    public static let componentBulletListVersion = "1.2.0"
 
     // MARK: - Components versions - Control
 
-    /// Version of the Figma specifications for the component checkbox (2.4.0)
-    public static let componentCheckboxVersion = "2.4.0"
-    /// Version of the Figma specifications for the component radio button (1.4.0)
-    public static let componentRadioButtonVersion = "1.4.0"
-    /// Version of the Figma specifications for the component switch (1.5.0)
-    public static let componentSwitchVersion = "1.5.0"
+    /// Version of the Figma specifications for the component checkbox (2.5.0)
+    public static let componentCheckboxVersion = "2.5.0"
+    /// Version of the Figma specifications for the component radio button (1.5.0)
+    public static let componentRadioButtonVersion = "1.5.0"
+    /// Version of the Figma specifications for the component switch (1.6.0)
+    public static let componentSwitchVersion = "1.6.0"
 
     /// Version of the Figma specifications for the component filter chip (1.5.0)
     public static let componentFilterChipVersion = "1.5.0"
@@ -94,14 +94,14 @@ public enum OUDSVersions {
     /// Version of the Figma specifications for the component quantity input (1.3.1)
     public static let componentQuantityInputVersion = "1.3.1"
 
-    /// Version of the Figma specifications for the component static list item input (1.2.0)
-    public static let componentStaticListItemVersion = "1.2.0"
-    /// Version of the Figma specifications for the component static card item (1.2.0)
-    public static let componentStaticCardItemVersion = "1.2.0"
-    /// Version of the Figma specifications for the component navigation list item (1.2.0)
-    public static let componentNavigationListItemVersion = "1.2.0"
-    /// Version of the Figma specifications for the component naivgation card item (1.2.0)
-    public static let componentNavigationCardItemVersion = "1.2.0"
+    /// Version of the Figma specifications for the component static list item input (1.3.1)
+    public static let componentStaticListItemVersion = "1.3.1"
+    /// Version of the Figma specifications for the component static card item (1.3.1)
+    public static let componentStaticCardItemVersion = "1.3.1"
+    /// Version of the Figma specifications for the component navigation list item (1.3.1)
+    public static let componentNavigationListItemVersion = "1.3.1"
+    /// Version of the Figma specifications for the component naivgation card item (1.3.1)
+    public static let componentNavigationCardItemVersion = "1.3.1"
 
     /// Version of the Figma specifications for the component select input (1.3.1)
     public static let componentSelectInputVersion = "1.3.1"
@@ -117,13 +117,13 @@ public enum OUDSVersions {
 
     /// Version of the Figma specifications for the component alert (alert bannet) (1.0.0)
     public static let componentAlertBannerVersion = "1.0.0"
-    /// Version of the Figma specifications for the component alert (alert message) (1.2.0)
-    public static let componentAlertMessageVersion = "1.2.0"
+    /// Version of the Figma specifications for the component alert (alert message) (1.3.0)
+    public static let componentAlertMessageVersion = "1.3.0"
     /// Version of the Figma specifications for the component alert (inline alert) (1.0.0)
     public static let componentInlineAlertVersion = "1.0.0"
 
-    /// Version of the Figma specifications for the component toast (1.0.0)
-    public static let componentToastVersion = "1.0.0"
+    /// Version of the Figma specifications for the component toast (1.1.0)
+    public static let componentToastVersion = "1.1.0"
 
     // MARK: - Components versions - Foundations
 
