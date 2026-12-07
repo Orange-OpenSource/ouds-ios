@@ -137,8 +137,8 @@ public struct OUDSHeading: View {
     ///    - text: The text of the heading.
     ///    - size: The heading size, default set to `.large`.
     ///    - hasMarker: Whether to draw the brand marker below the text. Only honored when `size == .large`
-    ///     **and** the current theme supports it. Default set to `false`.
-    public init(text: String, size: Size = .large, hasMarker: Bool = false) { // TODO: v4 - hasMarker must be true if .large size (#1881)
+    ///     **and** the current theme supports it. Default set to `true`.
+    public init(text: String, size: Size = .large, hasMarker: Bool = true) {
         self.text = text
         coloredText = nil
         self.size = size
@@ -160,12 +160,12 @@ public struct OUDSHeading: View {
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
     ///    - size: The heading size, default set to `.large`.
     ///    - hasMarker: Whether to draw the brand marker below the text. Only honored when `size == .large`
-    ///     **and** the current theme supports it. Default set to `false`.
+    ///     **and** the current theme supports it. Default set to `true`.
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
                 size: Size = .large,
-                hasMarker: Bool = false)
+                hasMarker: Bool = true)
     {
         self.init(text: key.resolved(tableName: tableName, bundle: bundle),
                   size: size,

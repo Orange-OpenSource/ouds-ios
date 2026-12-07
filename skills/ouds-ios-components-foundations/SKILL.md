@@ -14,8 +14,8 @@ license: MIT
 
 Three sizes for `OUDSDisplay`: `.large` (default), `.medium`, `.small`.
 Four sizes for `OUDSHeading`: `.xLarge`, `.large` (default), `.medium`, `.small`.
-Three sizes for `OUDSBody`: `.large`, `.medium` (default), `.small`.
-Four sizes for `OUDSLabel`: `.xLarge`, `.large`, `.medium` (default), `.small`
+Three sizes for `OUDSBody`: `.large` (default), `.medium`, `.small`.
+Four sizes for `OUDSLabel`: `.xLarge` (default), `.large`, `.medium`, `.small`.
 Three weights for `OUDSBody` and `OUDSLabel`: `.default` (default), `.moderate`, `.strong`.
 
 ```swift
@@ -39,9 +39,11 @@ OUDSCode(text: "let x = 42")
 OUDSCode(LocalizedStringKey("code_sample"), bundle: .module)
 ```
 
-`OUDSHeading` can have *marker*. `hasMarker: true` draws a small brand-coloured marker below the text — only when:
+`hasMarker` defaults to `true` in the plain and localized `OUDSHeading` initializers. It draws a small brand-coloured marker below the text only when:
 - `size == .large`, AND
 - the current theme supports it (`theme.typography.headingLargeMarker == true`, e.g. Orange, Orange Compact, Wireframe).
+
+Pass `hasMarker: false` to opt out. The `coloredText:` initializers do not display a marker.
 
 A dedicated initializer takes a `coloredText: String` sub-string rendered with `theme.colors.contentBrandSecondary`. 
 Useful to emphasise a specific word (typically a brand name). Works on themes that do not support the marker.

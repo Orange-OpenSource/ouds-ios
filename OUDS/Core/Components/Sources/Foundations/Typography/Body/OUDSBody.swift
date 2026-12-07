@@ -113,9 +113,9 @@ public struct OUDSBody: View {
     ///
     /// - Parameters:
     ///    - text: The text to display.
-    ///    - size: The body size, default set to `.medium`.
+    ///    - size: The body size, default set to `.large`.
     ///    - weight: The body weight, default set to `.default`.
-    public init(text: String, size: Size = .medium, weight: Weight = .default) { // TODO: v4 - Must be .large size instead of .medium (#1881)
+    public init(text: String, size: Size = .large, weight: Weight = .default) {
         self.text = text
         self.size = size
         self.weight = weight
@@ -127,12 +127,12 @@ public struct OUDSBody: View {
     ///    - key: A `LocalizedStringKey` used to look up the text in the given bundle.
     ///    - tableName: The name of the `.strings` file, or `nil` for the default.
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
-    ///    - size: The body size, default set to `.medium`.
+    ///    - size: The body size, default set to `.large`.
     ///    - weight: The body weight, default set to `.default`.
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
-                size: Size = .medium, // TODO: v4 - Must be .large size instead of .medium (#1881)
+                size: Size = .large,
                 weight: Weight = .default)
     {
         self.init(text: key.resolved(tableName: tableName, bundle: bundle), size: size, weight: weight)

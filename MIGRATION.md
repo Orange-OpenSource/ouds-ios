@@ -17,7 +17,33 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens and changes `Tuning`
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes `Tuning` and typography defaults.
+
+### Typography — new default values
+
+These defaults apply to both the `String` and `LocalizedStringKey` initializers:
+
+| Component | Parameter | Default in v3.3.0 | Default in v4.0.0 |
+|---|---|---|---|
+| `OUDSHeading` | `hasMarker` | `false` | `true` |
+| `OUDSLabel` | `size` | `.medium` | `.xLarge` |
+| `OUDSBody` | `size` | `.medium` | `.large` |
+
+Existing calls still compile, but their appearance may change if they omit these arguments. The heading size still defaults to `.large`, and the marker only appears for `.large` headings in themes that support it. The `OUDSHeading` initializers that take `coloredText:` remain unchanged.
+
+To keep the v3.3 appearance, pass the previous defaults explicitly:
+
+```swift
+// v3.3 — implicit defaults
+OUDSHeading(text: "Title")
+OUDSLabel(text: "Label")
+OUDSBody(text: "Body text")
+
+// v4 — preserve the v3.3 appearance
+OUDSHeading(text: "Title", hasMarker: false)
+OUDSLabel(text: "Label", size: .medium)
+OUDSBody(text: "Body text", size: .medium)
+```
 
 ### List item and PIN code input tokens — deprecated aliases removed
 
