@@ -761,6 +761,8 @@ OUDSStaticListItem(
 
 ### OUDSBulletList.Item — unified initializer with `OUDSTextualContent`
 
+> The deprecated overloads described below were removed in v4.0.0.
+
 The three initializers of `OUDSBulletList.Item` (`String`, `AttributedString`, `LocalizedStringKey` + `tableName:` / `bundle:`) are deprecated and replaced by a single one:
 - `init(_ text: OUDSTextualContent, subListType:, subListTextStyle:, subListHasBoldText:, subItems:)`
 
@@ -1162,6 +1164,16 @@ In v4.0.0, both `OUDSSkeleton` initializers default to `securityMargin: true` in
 ### Bullet list — brand-colored bullets by default
 
 In v4.0.0, `OUDSBulletList` defaults to branded unordered bullets when `type:` is omitted, and `.unordered` defaults to `isBranded: true` instead of `false`. Calls still compile. To preserve the v3.3 appearance, use `type: .unordered(isBranded: false)` or `subListType: .unordered(isBranded: false)` for an explicit nested override. Ordered lists are unaffected.
+
+### Bullet list item — deprecated initializers removed
+
+v4.0.0 removes the three `OUDSBulletList.Item` overloads deprecated in v3.2.0. Use the unified `OUDSTextualContent` initializer:
+
+- `String` variable → `OUDSBulletList.Item(.raw(text))`.
+- `AttributedString` → `OUDSBulletList.Item(.rich(attributedText))`.
+- `LocalizedStringKey` → `OUDSBulletList.Item(.localized(key, tableName: table, bundle: bundle))`; move any `tableName:` and `bundle:` arguments into `.localized(...)`.
+
+String literals and sublist arguments (including the trailing builder) are unchanged. Review build errors at `OUDSBulletList.Item` call sites; the old overloads no longer emit deprecation warnings because they are gone.
 
 ### List item and PIN code input — deprecated aliases removed
 

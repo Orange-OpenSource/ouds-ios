@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated `OUDSBulletList.Item` initializers and deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -132,6 +132,18 @@ OUDSBulletList(type: .unordered(isBranded: false)) {
 ```
 
 For an explicit nested override, use `subListType: .unordered(isBranded: false)`. Ordered lists are unaffected.
+
+### Bullet list item — deprecated initializers removed
+
+v4.0.0 removes the three `OUDSBulletList.Item` initializers that took a `String`, an `AttributedString`, or a `LocalizedStringKey` directly. They were deprecated in [v3.2.0](#v300--v320), which introduced the unified initializer taking `OUDSTextualContent`.
+
+| v3 call | v4 replacement |
+|---|---|
+| `OUDSBulletList.Item(text)` (`text: String`) | `OUDSBulletList.Item(.raw(text))` |
+| `OUDSBulletList.Item(attributedText)` (`attributedText: AttributedString`) | `OUDSBulletList.Item(.rich(attributedText))` |
+| `OUDSBulletList.Item(key, tableName: table, bundle: bundle)` (`key: LocalizedStringKey`) | `OUDSBulletList.Item(.localized(key, tableName: table, bundle: bundle))` |
+
+String literals such as `OUDSBulletList.Item("Label")` still work unchanged. The sublist arguments and trailing builder are unchanged; move only `tableName:` and `bundle:` into `.localized(...)` when migrating a localized item.
 
 ### List item and PIN code input tokens — deprecated aliases removed
 
@@ -522,6 +534,8 @@ OUDSListItemData(
 rich text, not only the overline, without multiplying initializer overloads.
 
 ### `OUDSBulletList.Item` — unified initializer
+
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
 
 The three initializers of `OUDSBulletList.Item` (`String`, `AttributedString` and `LocalizedStringKey`)
 are deprecated and replaced by a single one taking an ``OUDSTextualContent``:
