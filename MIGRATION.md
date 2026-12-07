@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated `OUDSBulletList.Item` initializers and deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated `OUDSBulletList.Item` and `OUDSCheckboxItem` initializers and deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -144,6 +144,19 @@ v4.0.0 removes the three `OUDSBulletList.Item` initializers that took a `String`
 | `OUDSBulletList.Item(key, tableName: table, bundle: bundle)` (`key: LocalizedStringKey`) | `OUDSBulletList.Item(.localized(key, tableName: table, bundle: bundle))` |
 
 String literals such as `OUDSBulletList.Item("Label")` still work unchanged. The sublist arguments and trailing builder are unchanged; move only `tableName:` and `bundle:` into `.localized(...)` when migrating a localized item.
+
+### Checkbox item — deprecated error text initializers removed
+
+v4.0.0 removes the four `OUDSCheckboxItem` initializers deprecated in [v3.2.0](#v300--v320) that accepted `String?` or `AttributedString` as `errorText:`. Both remaining initializers (plain and localized labels) take `errorText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `errorText: message` (`message: String`) | `errorText: .raw(message)` |
+| `errorText: message` (`message: String?`) | `errorText: message.map(OUDSTextualContent.raw)` |
+| `errorText: message` (`message: AttributedString`) | `errorText: .rich(message)` |
+| A string literal, `nil`, or omitted `errorText:` | Unchanged |
+
+This removal applies to `OUDSCheckboxItem`, not `OUDSCheckboxItemIndeterminate`.
 
 ### List item and PIN code input tokens — deprecated aliases removed
 
@@ -635,6 +648,8 @@ are deprecated and replaced by two unified ones taking `errorText: OUDSTextualCo
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads.
 
 ### `OUDSCheckboxItem` — unified initializers
+
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
 
 The four initializers of `OUDSCheckboxItem` (label as `String` or `LocalizedStringKey` × `errorText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `errorText: OUDSTextualContent? = nil`.

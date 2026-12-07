@@ -41,7 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **BREAKING**: old initializers of `bullet list` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `checkbox item` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `bullet list` component without `OUDSTextualContent` parameter
 - **BREAKING**: `overlayFloating` `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
 - **BREAKING**: `size*CursorSelected` and `size*CursorUnselected` `switch` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
 - **BREAKING**: `spacePaddingBlockTopHelperText` and `spacePaddingInlineTrailingAction` `text input` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)

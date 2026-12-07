@@ -821,6 +821,8 @@ The four initializers of `OUDSSwitchItem` (label `String` / `LocalizedStringKey`
 
 ### OUDSCheckboxItem — unified initializers with `OUDSTextualContent`
 
+> The deprecated overloads described below were removed in v4.0.0.
+
 The four initializers of `OUDSCheckboxItem` (label `String` / `LocalizedStringKey` × `errorText` `String?` / `AttributedString`) are deprecated and replaced by two taking `errorText: OUDSTextualContent? = nil`.
 
 | Old (deprecated) | New (v3.2) |
@@ -1174,6 +1176,16 @@ v4.0.0 removes the three `OUDSBulletList.Item` overloads deprecated in v3.2.0. U
 - `LocalizedStringKey` → `OUDSBulletList.Item(.localized(key, tableName: table, bundle: bundle))`; move any `tableName:` and `bundle:` arguments into `.localized(...)`.
 
 String literals and sublist arguments (including the trailing builder) are unchanged. Review build errors at `OUDSBulletList.Item` call sites; the old overloads no longer emit deprecation warnings because they are gone.
+
+### Checkbox item — deprecated error text initializers removed
+
+v4.0.0 removes the four `OUDSCheckboxItem` overloads deprecated in v3.2.0 that took `String?` or `AttributedString` as `errorText:`. Both plain and localized labels now use the initializers taking `errorText: OUDSTextualContent?`.
+
+- `String` variable → `errorText: .raw(message)`.
+- `String?` variable → `errorText: message.map(OUDSTextualContent.raw)` to preserve `nil`.
+- `AttributedString` → `errorText: .rich(message)`.
+
+String literals, `nil`, and omitted error text still work unchanged. This removal does not apply to `OUDSCheckboxItemIndeterminate`.
 
 ### List item and PIN code input — deprecated aliases removed
 
