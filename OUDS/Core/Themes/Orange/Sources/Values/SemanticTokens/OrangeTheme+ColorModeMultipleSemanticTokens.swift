@@ -155,7 +155,7 @@ extension OrangeThemeColorModeSemanticTokensProvider: ColorModeMultipleSemanticT
         if mode.isEqual(onBrandPrimary) { return colors.surfaceBrandPrimary }
         if mode.isEqual(onBrandSecondary) { return colors.surfaceBrandSecondary }
         if mode.isEqual(onBrandTertiary) { return colors.surfaceBrandTertiary }
-        if mode.isEqual(onOverlaySurface) { return colors.overlayModalSheet }
+        if mode.isEqual(onOverlaySurface) { return colors.overlaySurface }
         if mode.isEqual(onStatusAccentEmphasized) { return colors.surfaceStatusAccentEmphasized }
         if mode.isEqual(onStatusAccentMuted) { return colors.surfaceStatusAccentMuted }
         if mode.isEqual(onStatusInfoEmphasized) { return colors.surfaceStatusInfoEmphasized }
@@ -171,8 +171,8 @@ extension OrangeThemeColorModeSemanticTokensProvider: ColorModeMultipleSemanticT
         if mode.isEqual(onSurfaceTertiary) { return colors.surfaceTertiary }
         if mode.isEqual(onSurfaceInverseHigh) { return colors.surfaceInverseHigh }
         if mode.isEqual(onSurfaceInverseLow) { return colors.surfaceInverseLow }
-        if mode.isEqual(onOverlayDropdown) { return colors.overlayDropdown } // FIXME: Not sure of this value
-        if mode.isEqual(onOverlayTooltip) { return colors.overlayModalSheet } // FIXME: Not sure of this value
+        if mode.isEqual(onOverlayDropdown) { return colors.overlayDropdown }
+        if mode.isEqual(onOverlayTooltip) { return colors.overlayTooltip }
         if mode.isEqual(navigationBar) { return colors.overlayModalSheet } // FIXME: Not sure of this value
         OL.fatal("The color mode '\(mode.name)' for Orange theme is not managed and must be.")
     }

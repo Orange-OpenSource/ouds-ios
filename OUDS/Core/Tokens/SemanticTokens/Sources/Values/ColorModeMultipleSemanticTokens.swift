@@ -65,7 +65,7 @@ public protocol ColorModeMultipleSemanticTokens {
     var onStatusAccentMuted: MultipleColorModeSemanticToken { get }
     var onStatusAccentEmphasized: MultipleColorModeSemanticToken { get }
 
-    // MARK: - On Overlay Modal
+    // MARK: - On Overlay
 
     var onOverlaySurface: MultipleColorModeSemanticToken { get }
     var onOverlayDropdown: MultipleColorModeSemanticToken { get }

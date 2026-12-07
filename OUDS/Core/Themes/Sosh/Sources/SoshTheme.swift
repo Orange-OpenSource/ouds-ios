@@ -16,6 +16,7 @@ import OUDSThemesContract
 import SwiftUI
 
 // swiftlint:disable function_body_length
+// swiftlint:disable line_length
 
 /// This is the theme for Sosh brand.
 /// This is an override of the default basic `OUDSTheme` for the **Sosh brand theme**
@@ -94,7 +95,7 @@ public final class SoshTheme: OUDSTheme, @unchecked Sendable {
         let categoricalTag = SoshThemeCategoricalTagComponentTokensProvider(colors: colors)
         let checkbox = SoshThemeCheckboxComponentTokensProvider(sizes: sizes, borders: borders)
         let chip = SoshThemeChipComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces, dimensions: dimensions)
-        let containedTabs = SoshThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
+        let containedTabs = SoshThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, elevations: elevations, spaces: spaces)
         let divider = SoshThemeDividerComponentTokensProvider(borders: borders)
         let icon = SoshThemeIconComponentTokensProvider(colors: colors)
         let lineTabs = SoshThemeLineTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
@@ -185,3 +186,4 @@ extension Tuning {
 }
 
 // swiftlint:enable function_body_length
+// swiftlint:enable line_length
