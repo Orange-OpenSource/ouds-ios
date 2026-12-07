@@ -23,8 +23,11 @@ OUDSBadgeIcon(status: .neutral(image: OUDSImage(asset: Image("ic"))), accessibil
 
 ## Tag
 
+Since v4.0.0, `OUDSTag` defaults to `appearance: .muted` for both plain and localized labels. Use `appearance: .emphasized` to opt in to the previous default. Loading tags always use `.emphasized`.
+
 ```swift
 OUDSTag(label: "Label")
+OUDSTag(label: "Label", appearance: .emphasized)
 OUDSTag(label: "Label", status: .neutral(image: OUDSImage(asset: Image("ic"))))
 OUDSTag(label: "Label", status: .neutral(image: OUDSImage(asset: Image("ic"), renderingMode: .original))) // raw image (not tinted)
 OUDSTag(label: "Label", status: .neutral(image: OUDSImage(asset: Image("ic"), flipped: true))) // flipped for RTL

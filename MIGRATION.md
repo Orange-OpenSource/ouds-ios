@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes `Tuning` and typography defaults.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes `Tuning`, typography, and tag defaults.
 
 ### Typography — new default values
 
@@ -44,6 +44,20 @@ OUDSHeading(text: "Title", hasMarker: false)
 OUDSLabel(text: "Label", size: .medium)
 OUDSBody(text: "Body text", size: .medium)
 ```
+
+### Tag — muted appearance by default
+
+`OUDSTag` now defaults to `appearance: .muted` instead of `.emphasized` for both `String` and `LocalizedStringKey` labels. Existing calls that omit `appearance:` still compile, but their appearance changes. Pass `.emphasized` explicitly to keep the v3.3 appearance:
+
+```swift
+// v3.3 — implicit .emphasized
+OUDSTag(label: "Label")
+
+// v4 — preserve the v3.3 appearance
+OUDSTag(label: "Label", appearance: .emphasized)
+```
+
+Loading tags (`loadingLabel:` and `loadingKey:`) are unchanged and still use `.emphasized`.
 
 ### List item and PIN code input tokens — deprecated aliases removed
 

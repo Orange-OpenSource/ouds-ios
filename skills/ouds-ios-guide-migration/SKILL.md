@@ -93,6 +93,9 @@ grep -rnE '[.]hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_:]|$)' 
 # Typography defaults (v4.0.0) — review matches for omitted hasMarker: or size: arguments.
 grep -rnE 'OUDS(Heading|Label|Body)[[:space:]]*\(' --include="*.swift" .
 
+# Tag appearance default (v4.0.0) — review non-loading tags that omit appearance:.
+grep -rnE 'OUDSTag[[:space:]]*\(' --include="*.swift" .
+
 # Breaking changes (v3.0.0)
 grep -rn \
   "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
@@ -1119,6 +1122,10 @@ swift test
 In both the `String` and `LocalizedStringKey` initializers, `OUDSHeading`'s `hasMarker` argument defaults to `true` (was `false`), `OUDSLabel` size defaults to `.xLarge` (was `.medium`), and `OUDSBody` size defaults to `.large` (was `.medium`). Existing calls still compile, but review calls that omit these arguments for visual changes.
 
 To preserve the v3.3 appearance, pass `hasMarker: false` to `OUDSHeading` and `size: .medium` to `OUDSLabel` and `OUDSBody`. The marker only appears for `.large` headings in themes that support it. The `OUDSHeading` initializers with `coloredText:` are unchanged.
+
+### Tag — muted appearance by default
+
+In v4.0.0, `OUDSTag` defaults to `.muted` instead of `.emphasized` for both `String` and `LocalizedStringKey` labels. Calls that omit `appearance:` still compile. To preserve the v3.3 appearance, pass `appearance: .emphasized` explicitly. Loading tags (`loadingLabel:` and `loadingKey:`) still use `.emphasized` and need no changes.
 
 ### List item and PIN code input — deprecated aliases removed
 
