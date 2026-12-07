@@ -855,6 +855,8 @@ The four initializers of `OUDSRadioItem` (label `String` / `LocalizedStringKey` 
 
 ### OUDSCheckboxItemIndeterminate — `errorText` as `OUDSTextualContent`
 
+> The deprecated overloads described below were removed in v4.0.0.
+
 The two initializers of `OUDSCheckboxItemIndeterminate` (label `String` / `LocalizedStringKey`) now take `errorText: OUDSTextualContent? = nil` instead of `errorText: String? = nil`; the former ones are deprecated. The error can now also be localized or rich.
 
 | Old (deprecated) | New (v3.2) |
@@ -1177,15 +1179,15 @@ v4.0.0 removes the three `OUDSBulletList.Item` overloads deprecated in v3.2.0. U
 
 String literals and sublist arguments (including the trailing builder) are unchanged. Review build errors at `OUDSBulletList.Item` call sites; the old overloads no longer emit deprecation warnings because they are gone.
 
-### Checkbox item — deprecated error text initializers removed
+### Checkbox items — deprecated error text initializers removed
 
-v4.0.0 removes the four `OUDSCheckboxItem` overloads deprecated in v3.2.0 that took `String?` or `AttributedString` as `errorText:`. Both plain and localized labels now use the initializers taking `errorText: OUDSTextualContent?`.
+v4.0.0 removes the error-text overloads deprecated in v3.2.0: four on `OUDSCheckboxItem` (`String?` or `AttributedString` error text) and two on `OUDSCheckboxItemIndeterminate` (`String?` only). For both components, plain and localized labels use the initializers taking `errorText: OUDSTextualContent?`.
 
 - `String` variable → `errorText: .raw(message)`.
 - `String?` variable → `errorText: message.map(OUDSTextualContent.raw)` to preserve `nil`.
-- `AttributedString` → `errorText: .rich(message)`.
+- `AttributedString` (`OUDSCheckboxItem` only) → `errorText: .rich(message)`.
 
-String literals, `nil`, and omitted error text still work unchanged. This removal does not apply to `OUDSCheckboxItemIndeterminate`.
+String literals, `nil`, and omitted error text still work unchanged.
 
 ### List item and PIN code input — deprecated aliases removed
 
