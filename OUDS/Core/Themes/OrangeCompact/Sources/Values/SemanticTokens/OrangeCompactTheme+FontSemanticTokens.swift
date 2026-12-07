@@ -44,7 +44,7 @@ extension OrangeCompactThemeFontSemanticTokensProvider: FontSemanticTokens {
     /// Has for value token familySystem (= "Helvetica Neue")
     @objc public final var familyLabel: FontFamilySemanticToken { familySystem }
     /// Internal token used as a centralization layer.
-    /// This token is not public.
+    /// This token should not be used as is.
     /// It constitutes the first level of centralization for iOS font family tokens and serves for the automatic pre-configuration of the typeface used to render text in iOS typographic references.
     /// Has for value token OrangeBrandFontRawTokens.familyBrandDefault (= "Helvetica Neue")
     @objc public final var familySystem: FontFamilySemanticToken { OrangeBrandFontRawTokens.familyBrandDefault }
@@ -310,15 +310,15 @@ extension OrangeCompactThemeFontSemanticTokensProvider: FontSemanticTokens {
     /// Has for value token weightSystemStrong (= "Bold")
     @objc public final var weightLabelStrong: FontWeightSemanticToken { weightSystemStrong }
     /// Internal token used as a centralization layer for iOS font weight.
-    /// This token is not public and serves for the automatic pre-configuration of the default font weight, defining the thickness of text characters in default iOS typographic references.
+    /// This token should not be used as is and serves for the automatic pre-configuration of the default font weight, defining the thickness of text characters in default iOS typographic references.
     /// Has for value token FontRawTokens.weight400 (= "Regular")
     @objc public final var weightSystemDefault: FontWeightSemanticToken { FontRawTokens.weight400 }
     /// Internal token used as a centralization layer for iOS font weight.
-    /// This token is not public and serves for the automatic pre-configuration of the moderate font weight, defining the thickness of text characters in moderate iOS typographic references.
+    /// This token should not be used as is and serves for the automatic pre-configuration of the moderate font weight, defining the thickness of text characters in moderate iOS typographic references.
     /// Has for value token FontRawTokens.weight500 (= "Medium")
     @objc public final var weightSystemModerate: FontWeightSemanticToken { FontRawTokens.weight500 }
     /// Internal token used as a centralization layer for iOS font weight.
-    /// This token is not public and serves for the automatic pre-configuration of the strong font weight, defining the thickness of text characters in strong iOS typographic references.
+    /// This token should not be used as is and serves for the automatic pre-configuration of the strong font weight, defining the thickness of text characters in strong iOS typographic references.
     /// Has for value token FontRawTokens.weight700 (= "Bold")
     @objc public final var weightSystemStrong: FontWeightSemanticToken { FontRawTokens.weight700 }
 }
