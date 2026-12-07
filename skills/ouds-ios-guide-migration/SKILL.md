@@ -105,6 +105,9 @@ grep -rnE 'OUDSBadge(Standard|Icon)[[:space:]]*\(' --include="*.swift" .
 # Alert message status default (v4.0.0) — review calls that omit status:.
 grep -rnE 'OUDSAlertMessage[[:space:]]*\(' --include="*.swift" .
 
+# Skeleton vertical padding default (v4.0.0) — review initializer calls that omit securityMargin:.
+grep -rnE 'OUDSSkeleton[[:space:]]*\(' --include="*.swift" .
+
 # Breaking changes (v3.0.0)
 grep -rn \
   "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
@@ -1147,6 +1150,10 @@ In v4.0.0, `OUDSBadgeStandard` and `OUDSBadgeIcon` default to `size: .extraSmall
 ### Alert message — neutral status by default
 
 In v4.0.0, `OUDSAlertMessage` defaults to `status: .neutral(image: nil)` instead of `.positive`, for both plain and localized labels. Calls that omit `status:` still compile but display a neutral alert without an icon. Pass `status: .positive` explicitly to preserve the v3.3 appearance.
+
+### Skeleton — vertical padding by default
+
+In v4.0.0, both `OUDSSkeleton` initializers default to `securityMargin: true` instead of `false`. Calls that omit `securityMargin:` still compile, but add vertical padding when the skeleton is visible. Pass `securityMargin: false` explicitly to preserve the v3.3 layout. The `.skeleton(...)` view modifiers still default to `false`.
 
 ### List item and PIN code input — deprecated aliases removed
 

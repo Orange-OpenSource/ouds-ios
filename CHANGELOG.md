@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Enable security margin by default for `skeleton` component (Orange-OpenSource/ouds-ios#1879)
 - Fix layout of disabled `Button` with strong appearance when on `OUDSColoredSurface` (Orange-OpenSource/ouds-ios#1914)
 
 ### Deprecated

@@ -198,13 +198,13 @@ It is possible to define a skeleton using ``OUDSSkeleton`` and a frame.
 ```swift
     VStack {
         // Heading skeleton
-        OUDSSkeleton(securityMargin: true).frame(width: 180, height: 48)
+        OUDSSkeleton().frame(width: 180, height: 48)
 
         // Body skeleton
-        OUDSSkeleton(securityMargin: true).frame(width: 300, height: 150)
+        OUDSSkeleton().frame(width: 300, height: 150)
 
         // Footer skeleton
-        OUDSSkeleton(securityMargin: true).frame(width: 180, height: 54)
+        OUDSSkeleton().frame(width: 180, height: 54)
     }
 ```
 

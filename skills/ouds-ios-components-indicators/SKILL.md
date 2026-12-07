@@ -73,6 +73,24 @@ Notes:
 
 ---
 
+## Skeleton
+
+Since v4.0.0, both `OUDSSkeleton` initializers default to `securityMargin: true`, which adds vertical padding. Pass `securityMargin: false` to omit the padding. The `.skeleton(...)` modifiers on existing views still default to `false`.
+
+Set `.showSkeleton(isVisible:)` on the view or an ancestor to display the skeleton.
+
+```swift
+OUDSSkeleton()
+    .frame(width: 180, height: 48)
+    .showSkeleton(isVisible: isLoading)
+
+OUDSSkeleton(securityMargin: false, cornerRadius: 8)
+    .frame(width: 180, height: 48)
+    .showSkeleton(isVisible: isLoading)
+```
+
+---
+
 ## Circular Progress Indicator
 
 Statuses: `neutral`, `accent`, `positive`, `info`, `warning`, `negative` — Gap sizes: `default`, `small`

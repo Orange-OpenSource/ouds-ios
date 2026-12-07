@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, and alert messages.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, and skeletons.
 
 ### Typography — new default values
 
@@ -98,6 +98,22 @@ OUDSAlertMessage(label: "Changes saved")
 // v4 — keep the positive status
 OUDSAlertMessage(label: "Changes saved", status: .positive)
 ```
+
+### Skeleton — vertical padding by default
+
+Both `OUDSSkeleton` initializers now default to `securityMargin: true` instead of `false`. Calls that omit `securityMargin:` still compile, but add vertical padding when the skeleton is visible. Pass `securityMargin: false` explicitly to keep the v3.3 layout:
+
+```swift
+// v3.3 — implicit false
+OUDSSkeleton()
+OUDSSkeleton(cornerRadius: 8)
+
+// v4 — keep the layout without vertical padding
+OUDSSkeleton(securityMargin: false)
+OUDSSkeleton(securityMargin: false, cornerRadius: 8)
+```
+
+The `.skeleton(...)` view modifiers are unchanged and still default to `securityMargin: false`.
 
 ### List item and PIN code input tokens — deprecated aliases removed
 

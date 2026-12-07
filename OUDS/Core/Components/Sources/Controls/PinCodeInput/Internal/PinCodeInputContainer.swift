@@ -97,7 +97,7 @@ struct PinCodeInputContainer: View {
     private var skeletonRow: some View {
         HStack(spacing: theme.pinCodeInput.spaceColumnGapDigitInput) {
             ForEach(0 ..< length.rawValue, id: \.self) { _ in
-                OUDSSkeleton(shape: RoundedRectangle(cornerRadius: borderRadius))
+                OUDSSkeleton(securityMargin: false, shape: RoundedRectangle(cornerRadius: borderRadius))
                     .frame(
                         minWidth: theme.pinCodeInput.sizeMinWidthDigitInput,
                         maxWidth: theme.pinCodeInput.sizeMaxWidthDigitInput,

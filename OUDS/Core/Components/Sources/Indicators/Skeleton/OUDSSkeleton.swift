@@ -31,9 +31,9 @@ import SwiftUI
 ///
 /// ```swift
 ///     HStack {
-///         OUDSSkeleton(securityMargin: true).frame(width: 180, height: 48)
+///         OUDSSkeleton().frame(width: 180, height: 48)
 ///
-///         OUDSSkeleton(securityMargin: true).frame(width: 300, height: 150)
+///         OUDSSkeleton().frame(width: 300, height: 150)
 ///     }
 /// ```
 ///
@@ -108,9 +108,9 @@ public struct OUDSSkeleton<Shape: SwiftUI.Shape>: View {
     /// Create a skeleton  with the default `Rectangle` shape.
     ///
     /// - Parameters:
-    ///    - securityMargin: Whether to apply vertical padding to the skeleton. Defaults to `false`.
+    ///    - securityMargin: Whether to apply vertical padding to the skeleton. Defaults to `true`.
     ///    - shape: The shape to apply on the skeleton, `Rectangle()` by default.
-    public init(securityMargin: Bool = false, shape: Shape = Rectangle()) {
+    public init(securityMargin: Bool = true, shape: Shape = Rectangle()) {
         self.securityMargin = securityMargin
         self.shape = shape
     }
@@ -119,9 +119,9 @@ public struct OUDSSkeleton<Shape: SwiftUI.Shape>: View {
     /// Create a skeleton  with the default `RoundedRectangle` shape according to the `cornerRadius`
     ///
     /// - Parameters:
-    ///    - securityMargin: Whether to apply vertical padding to the skeleton. Defaults to `false`.
+    ///    - securityMargin: Whether to apply vertical padding to the skeleton. Defaults to `true`.
     ///    - cornerRadius: The radius used by `RoundedRectagle` shape to apply the skeleton.
-    public init(securityMargin: Bool = false, cornerRadius: CGFloat) where Shape == RoundedRectangle {
+    public init(securityMargin: Bool = true, cornerRadius: CGFloat) where Shape == RoundedRectangle {
         self.init(securityMargin: securityMargin, shape: RoundedRectangle(cornerRadius: cornerRadius))
     }
 
