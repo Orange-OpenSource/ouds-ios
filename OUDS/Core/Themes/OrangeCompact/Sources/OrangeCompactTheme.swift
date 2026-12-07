@@ -151,7 +151,7 @@ public final class OrangeCompactTheme: OUDSTheme, @unchecked Sendable {
         let bar = OrangeCompactThemeBarComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, opacities: opacities, effects: effects)
         let button = OrangeCompactThemeButtonComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces)
         let bulletList = OrangeCompactThemeBulletListComponentTokensProvider(spaces: spaces)
-        let card = OrangeCompactThemeCardComponentTokensProvider(borders: borders)
+        let card = OrangeCompactThemeCardComponentTokensProvider(borders: borders, colors: colors)
         let categoricalTag = OrangeCompactThemeCategoricalTagComponentTokensProvider(colors: colors)
         let checkbox = OrangeCompactThemeCheckboxComponentTokensProvider(sizes: sizes, borders: borders)
         let chip = OrangeCompactThemeChipComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces, dimensions: dimensions)

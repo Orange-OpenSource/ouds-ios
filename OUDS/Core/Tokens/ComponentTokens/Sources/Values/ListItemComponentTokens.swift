@@ -97,11 +97,6 @@ public protocol ListItemComponentTokens {
     var sizeAssetXlarge: SizeSemanticToken { get }
     var sizeCurrentIndicatorWidth: SizeSemanticToken { get }
 
-    // MARK: - Deprecated (since tokens library v2.8)
-
-    @available(*, deprecated, renamed: "colorBadgeSafetyArea", message: "See MIGRATION.md v3.3.0.")
-    var colorBgBadgeSafetyArea: MultipleColorSemanticToken { get }
-
     // MARK: - Deprecated (since tokens library v2.9 maybe, not spotted before)
 
     @available(*, deprecated, message: "This token should not be used anymore")

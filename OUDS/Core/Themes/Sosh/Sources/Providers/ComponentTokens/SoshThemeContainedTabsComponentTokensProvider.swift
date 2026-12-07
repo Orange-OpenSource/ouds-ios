@@ -36,6 +36,9 @@ final class SoshThemeContainedTabsComponentTokensProvider: AllContainedTabsCompo
     /// Provider of dimension semantic tokens to use for contained tabs dimensions
     let dimensions: AllDimensionSemanticTokensProvider
 
+    /// Provider of elevation semantic tokens to use for contained tabs dimensions
+    let elevations: AllElevationSemanticTokensProvider
+
     /// Provider of space semantic tokens to use for contained tabs spaces
     let spaces: AllSpaceSemanticTokensProvider
 
@@ -49,11 +52,13 @@ final class SoshThemeContainedTabsComponentTokensProvider: AllContainedTabsCompo
     ///    - colors: Provider for color semantic tokens. If nil, uses ``SoshThemeColorSemanticTokensProvider``.
     ///    - opacities: Provider for opacity semantic tokens. If nil, uses ``SoshThemeOpacitySemanticTokensProvider``.
     ///    - dimensions: Provider for dimension semantic tokens. If nil, uses ``SoshThemeDimensionSemanticTokensProvider``.
+    ///    - elevations: Provider for elevation semantic tokens. If nil, uses ``SoshThemeElevationSemanticTokensProvider``.
     ///    - spaces: Provider for space semantic tokens. If nil, uses ``SoshThemeSpaceSemanticTokensProvider``.
     init(borders: AllBorderSemanticTokensProvider? = nil,
          colors: AllColorSemanticTokensProvider? = nil,
          opacities: AllOpacitySemanticTokensProvider? = nil,
          dimensions: AllDimensionSemanticTokensProvider? = nil,
+         elevations: AllElevationSemanticTokensProvider? = nil,
          spaces: AllSpaceSemanticTokensProvider? = nil)
     {
         OL.debug("Init of SoshThemeContainedTabsComponentTokensProvider")
@@ -61,6 +66,7 @@ final class SoshThemeContainedTabsComponentTokensProvider: AllContainedTabsCompo
         self.colors = (colors ?? SoshThemeColorSemanticTokensProvider())
         self.opacities = (opacities ?? SoshThemeOpacitySemanticTokensProvider())
         self.dimensions = (dimensions ?? SoshThemeDimensionSemanticTokensProvider())
+        self.elevations = (elevations ?? SoshThemeElevationSemanticTokensProvider())
         self.spaces = (spaces ?? SoshThemeSpaceSemanticTokensProvider(dimensions: self.dimensions))
         #if DEBUG
         Self.instanceCount++

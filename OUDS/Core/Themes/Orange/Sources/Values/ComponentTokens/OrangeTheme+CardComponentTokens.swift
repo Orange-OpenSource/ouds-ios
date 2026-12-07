@@ -24,7 +24,7 @@ extension OrangeThemeCardComponentTokensProvider: CardComponentTokens {
     /// Has for value token borders.radiusLarge (= 12)
     @objc open var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusLarge }
     /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) (= light: "#FFFFFFFF" / dark: "#FFFFFF0A")
-    @objc open var ouds1f4a0CardColorBgElevatedDisabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) }
+    @objc open var colorBgElevatedDisabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) }
     /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#FFFFFF0A")
-    @objc open var ouds1f4a0CardColorBgElevatedEnabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) }
+    @objc open var colorBgElevatedEnabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) }
 }

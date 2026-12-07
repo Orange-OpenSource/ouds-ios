@@ -44,7 +44,7 @@ extension OrangeCompactThemeColorModeSemanticTokensProvider: ColorModeMultipleSe
 
     @objc public final var onBrandTertiary: MultipleColorModeSemanticToken { MultipleColorModeSemanticToken("onBrandTertiary", light: onBrandTertiaryLight, dark: onBrandTertiaryDark) }
 
-    @objc public final var onOverlayModal: MultipleColorModeSemanticToken { MultipleColorModeSemanticToken("onOverlayModal", light: onOverlayModalLight, dark: onOverlayModalDark) }
+    @objc public final var onOverlaySurface: MultipleColorModeSemanticToken { MultipleColorModeSemanticToken("onOverlaySurface", light: onOverlaySurfaceLight, dark: onOverlaySurfaceDark) }
 
     @objc public final var onOverlayDropdown: MultipleColorModeSemanticToken { MultipleColorModeSemanticToken("onOverlayDropdown", light: onOverlayDropdownLight, dark: onOverlayDropdownDark) }
 
@@ -155,7 +155,7 @@ extension OrangeCompactThemeColorModeSemanticTokensProvider: ColorModeMultipleSe
         if mode.isEqual(onBrandPrimary) { return colors.surfaceBrandPrimary }
         if mode.isEqual(onBrandSecondary) { return colors.surfaceBrandSecondary }
         if mode.isEqual(onBrandTertiary) { return colors.surfaceBrandTertiary }
-        if mode.isEqual(onOverlayModal) { return colors.overlayModalSheet }
+        if mode.isEqual(onOverlaySurface) { return colors.overlayModalSheet }
         if mode.isEqual(onStatusAccentEmphasized) { return colors.surfaceStatusAccentEmphasized }
         if mode.isEqual(onStatusAccentMuted) { return colors.surfaceStatusAccentMuted }
         if mode.isEqual(onStatusInfoEmphasized) { return colors.surfaceStatusInfoEmphasized }

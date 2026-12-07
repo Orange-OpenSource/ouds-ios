@@ -24,7 +24,7 @@ extension WireframeThemeCardComponentTokensProvider: CardComponentTokens {
     /// Has for value token borders.radiusLarge (= 12)
     @objc public final var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusLarge }
     /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) (= light: "#FFFFFFFF" / dark: "#EFF5FF0A")
-    @objc public final var ouds1f4a0CardColorBgElevatedDisabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) }
+    @objc public final var colorBgElevatedDisabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) }
     /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#EFF5FF0A")
-    @objc public final var ouds1f4a0CardColorBgElevatedEnabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) }
+    @objc public final var colorBgElevatedEnabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) }
 }

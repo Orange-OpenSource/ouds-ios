@@ -24,7 +24,7 @@ extension SoshThemeCardComponentTokensProvider: CardComponentTokens {
     /// Has for value token borders.radiusDefault (= 4)
     @objc public final var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusDefault }
     /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) (= light: "#FFFFFFFF" / dark: "#EDF6FC0A")
-    @objc public final var ouds1f4a0CardColorBgElevatedDisabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) }
+    @objc public final var colorBgElevatedDisabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportDisabledDark) }
     /// Has for value token MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) (= light: "#FFFFFFFF" / dark: "#EDF6FC0A")
-    @objc public final var ouds1f4a0CardColorBgElevatedEnabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) }
+    @objc public final var colorBgElevatedEnabled: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colors.surfacePrimaryLight, dark: colors.actionSupportEnabledDark) }
 }

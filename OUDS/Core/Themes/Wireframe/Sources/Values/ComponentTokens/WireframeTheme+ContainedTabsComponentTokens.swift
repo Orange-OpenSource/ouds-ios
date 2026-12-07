@@ -116,12 +116,12 @@ extension WireframeThemeContainedTabsComponentTokensProvider: ContainedTabsCompo
     @objc public final var colorContentUnselectedPressed: MultipleColorSemanticToken { colors.actionPressed }
     /// Has for value token false
     @objc public final var divider: Bool { false }
-    /// Has for value token elevations.{oudsElevationBlurSticky (= 4)
-    @objc public final var containedTabsElevationBlur: ElevationBlurSemanticToken { elevations.{oudsElevationBlurSticky }
-    /// Has for value token elevations.{oudsElevationXSticky (= 0)
-    @objc public final var containedTabsElevationX: ElevationXSemanticToken { elevations.{oudsElevationXSticky }
-    /// Has for value token elevations.{oudsElevationYSticky (= 4)
-    @objc public final var containedTabsElevationY: ElevationYSemanticToken { elevations.{oudsElevationYSticky }
+    /// Has for value token elevations.blurNone (= 0)
+    @objc public final var elevationBlur: ElevationBlurSemanticToken { elevations.blurNone }
+    /// Has for value token elevations.xNone (= 0)
+    @objc public final var elevationX: ElevationXSemanticToken { elevations.xNone }
+    /// Has for value token elevations.yNone (= 0)
+    @objc public final var elevationY: ElevationYSemanticToken { elevations.yNone }
     /// Has for value token opacities.invisible (= 0)
     @objc public final var opacityCurrentIndicatorSelected: OpacitySemanticToken { opacities.invisible }
     /// Has for value token opacities.invisible (= 0)

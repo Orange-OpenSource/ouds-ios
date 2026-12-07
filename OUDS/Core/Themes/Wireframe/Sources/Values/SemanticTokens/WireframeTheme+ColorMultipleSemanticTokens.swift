@@ -196,17 +196,21 @@ extension WireframeThemeColorSemanticTokensProvider: ColorMultipleSemanticTokens
 
     // MARK: - Color - Overlay
 
-    @objc open var overlayDropdown: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayDropdownLight, dark: overlayDropdownDark) }
+    @objc public final var overlayDropdown: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayDropdownLight, dark: overlayDropdownDark) }
 
-    @objc open var overlayTooltip: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayTooltipLight, dark: overlayTooltipDark) }
+    @objc public final var overlayTooltip: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayTooltipLight, dark: overlayTooltipDark) }
 
-    @objc open var overlayDrag: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayDragLight, dark: overlayDragDark) }
+    @objc public final var overlayDrag: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayDragLight, dark: overlayDragDark) }
 
-    @objc open var overlayModalSheet: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayModalSheetLight, dark: overlayModalSheetDark) }
+    @objc public final var overlayBackdrop: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayBackdropLight, dark: overlayBackdropDark) }
 
-    @objc open var overlayBackdrop: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayBackdropLight, dark: overlayBackdropDark) }
+    @objc public final var overlaySurface: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlaySurfaceLight, dark: overlaySurfaceDark) }
 
-    @objc open var overlaySticky: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayStickyLight, dark: overlayStickyDark) }
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
+    @objc public final var overlayModalSheet: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayModalSheetLight, dark: overlayModalSheetDark) }
+
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
+    @objc public final var overlaySticky: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayStickyLight, dark: overlayStickyDark) }
 
     // MARK: - Color - Surface
 
@@ -255,12 +259,6 @@ extension WireframeThemeColorSemanticTokensProvider: ColorMultipleSemanticTokens
     @objc open var colorAiTertiary: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colorAiTertiaryLight, dark: colorAiTertiaryDark) }
 
     @objc open var colorAiQuaternary: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colorAiQuaternaryLight, dark: colorAiQuaternaryDark) }
-
-    // MARK: - Deprecated
-
-    // TODO: v4 - Remove these tokens
-
-    @objc open var overlayFloating: MultipleColorSemanticToken { overlaySticky }
 }
 
 // swiftlint:enable line_length

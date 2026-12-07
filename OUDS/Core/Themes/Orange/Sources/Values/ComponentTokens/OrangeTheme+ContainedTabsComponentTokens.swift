@@ -118,11 +118,11 @@ extension OrangeThemeContainedTabsComponentTokensProvider: ContainedTabsComponen
     /// Has for value token true
     @objc open var divider: Bool { true }
     /// Has for value token elevations.{oudsElevationBlurNone (= 0)
-    @objc open var containedTabsElevationBlur: ElevationBlurSemanticToken { elevations.{oudsElevationBlurNone }
+    @objc open var elevationBlur: ElevationBlurSemanticToken { elevations.blurNone }
     /// Has for value token elevations.{oudsElevationXNone (= 0)
-    @objc open var containedTabsElevationX: ElevationXSemanticToken { elevations.{oudsElevationXNone }
+    @objc open var elevationX: ElevationXSemanticToken { elevations.xNone }
     /// Has for value token elevations.{oudsElevationYNone (= 0)
-    @objc open var containedTabsElevationY: ElevationYSemanticToken { elevations.{oudsElevationYNone }
+    @objc open var elevationY: ElevationYSemanticToken { elevations.yNone }
     /// Has for value token opacities.opaque (= 1)
     @objc open var opacityCurrentIndicatorSelected: OpacitySemanticToken { opacities.opaque }
     /// Has for value token opacities.opaque (= 1)

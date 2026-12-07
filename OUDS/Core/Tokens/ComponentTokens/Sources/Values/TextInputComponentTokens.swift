@@ -64,14 +64,6 @@ public protocol TextInputComponentTokens {
     var spaceColumnGapLabelAsterisk: SpaceSemanticToken { get }
     var spaceColumnGapLabelSmallAsterisk: SpaceSemanticToken { get }
     var spaceRowGapLabelInput: SpaceSemanticToken { get }
-
-    // MARK: - Deprecated (since tokens library v2.8)
-
-    // TODO: v4 - Remove these tokens
-    @available(*, deprecated, renamed: "spacePaddingBlockHelperText", message: "See MIGRATION.md v3.3.0.")
-    var spacePaddingBlockTopHelperText: SpaceSemanticToken { get }
-    @available(*, deprecated, renamed: "spacePaddingInlineLeadingTrailingAction", message: "See MIGRATION.md v3.3.0.")
-    var spacePaddingInlineTrailingAction: SpaceSemanticToken { get }
 }
 
 // swiftlint:enable missing_docs

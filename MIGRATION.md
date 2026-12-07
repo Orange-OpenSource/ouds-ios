@@ -1,6 +1,6 @@
 # Migration Guide
 
-- [v3.3.0 → v3.4.0](#v330--v340)
+- [v3.3.0 → v4.0.0](#v330--v400)
 - [v3.2.0 → v3.3.0](#v320--v330)
 - [v3.0.0 → v3.2.0](#v300--v320)
 - [v2.3.0 → v3.0.0](#v230--v300)
@@ -13,18 +13,60 @@
 - [v1.0.0 → v1.1.0](#v100--v110)
 - [Support](#support)
 
-## v3.3.0 → v3.4.0
+## v3.3.0 → v4.0.0
 
 ### Overview
 
-The version 3.4.0 renames the `Tuning` properties in preparation for v4, adds new ones and changes the predefined tunings.
-Nothing is removed: old properties are deprecated (warning) and will be removed in v4.
+Version 4.0.0 follows 3.3.0 directly; there is no 3.4.0 release. It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens and changes `Tuning`.
+
+### List item and PIN code input — deprecated aliases removed
+
+The following tokens were renamed in [v3.3.0](#v320--v330). Only the deprecated aliases are removed in v4.0.0. If you already use the new names, no change is needed.
+
+| Removed in v4.0.0 | Use instead |
+|---|---|
+| `theme.listItem.colorBgBadgeSafetyArea` | `theme.listItem.colorBadgeSafetyArea` |
+| `theme.pinCodeInput.sizeMinWidth` | `theme.pinCodeInput.sizeMinWidthDigitInput` |
+| `theme.pinCodeInput.sizeMaxWidth` | `theme.pinCodeInput.sizeMaxWidthDigitInput` |
+
+**Required action**: Update usages, custom provider declarations and overrides, and associated tests. Do not rename `sizeMinWidth` or `sizeMaxWidth` globally: other components still use these names.
+
+### Switch — unified cursor size tokens
+
+The switch and switch item use the `theme.switch` namespace. The old width and height tokens are removed and replaced by one size token per selection state:
+
+| Removed in v4.0.0 | Use instead |
+|---|---|
+| `sizeWidthCursorSelected`, `sizeHeightCursorSelected` | `sizeCursorSelected` |
+| `sizeWidthCursorUnselected`, `sizeHeightCursorUnselected` | `sizeCursorUnselected` |
+
+**Required action**: Update usages, custom provider declarations and overrides, and associated tests. If you previously used different values for width and height, choose a single size per selection state. `sizeWidthCursorSelectedPressed` and `sizeWidthCursorUnselectedPressed` are unchanged.
+
+### Overlay color mode tokens — `onOverlayModal` → `onOverlaySurface`
+
+| Before (v3.3.0) | After (v4.0.0) |
+|---|---|
+| `theme.colorModes.onOverlayModal` | `theme.colorModes.onOverlaySurface` |
+| `theme.colorModes.onOverlayModalLight` | `theme.colorModes.onOverlaySurfaceLight` |
+| `theme.colorModes.onOverlayModalDark` | `theme.colorModes.onOverlaySurfaceDark` |
+
+**Required action**: Update usages, custom color mode provider declarations and overrides, and associated tests. This rename only affects `theme.colorModes`; see below for the separate changes to `theme.colors`.
+
+### Semantic overlay colors — removed aliases and deprecations
+
+| Status in v4.0.0 | Tokens in `theme.colors` |
+|---|---|
+| Removed | `overlayFloating`, `overlayFloatingLight`, `overlayFloatingDark` |
+| Deprecated without replacement | `overlayModalSheet`, `overlayModalSheetLight`, `overlayModalSheetDark` |
+| Deprecated without replacement | `overlaySticky`, `overlayStickyLight`, `overlayStickyDark` |
+
+In v3.3.0, `overlayFloating*` remained available as deprecated aliases for `overlaySticky*`. In v4.0.0, the aliases are removed and `overlaySticky*` is itself deprecated. Review existing usages and custom provider overrides: there is no recommended drop-in replacement. `theme.colorModes.onOverlaySurface` is a color mode, not a replacement color token.
 
 ### `Tuning` — renamed properties
 
-Read tuning values with the new names. `hasRoundedButtons` and `hasRoundedProgressIndicators` are **unchanged**. The `Tuning.init` parameter labels are **unchanged** until v4.
+Read tuning values with the new names. The old properties are deprecated. `hasRoundedButtons` and `hasRoundedProgressIndicators` are **unchanged**. The existing `Tuning.init` parameter labels are **unchanged**.
 
-| Deprecated (≤ 3.3.0) | New (3.4.0) |
+| Deprecated in v4.0.0 | Use instead |
 |---|---|
 | `hasRoundedTextInputs` | `hasRoundedInputs` |
 | `hasRoundedAlertMessages` | `hasRoundedAlerts` |

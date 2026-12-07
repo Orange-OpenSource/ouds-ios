@@ -27,15 +27,23 @@ final class OrangeCompactThemeCardComponentTokensProvider: AllCardComponentToken
     /// Provider of border semantic tokens to use for card borders
     let borders: AllBorderSemanticTokensProvider
 
+    /// Provider of color semantic tokens to use for card borders
+    let colors: AllColorSemanticTokensProvider
+
     #if DEBUG
     nonisolated(unsafe) private static var instanceCount: Int = 0
     #endif
 
     /// Defines a provider of component tokens dedicated to card components.
-    /// - Parameter borders: Provider for border semantic tokens. If nil, a default one will be used (``OrangeCompactThemeBorderSemanticTokensProvider``).
-    init(borders: AllBorderSemanticTokensProvider? = nil) {
+    /// - Parameters:
+    ///    -  borders: Provider for border semantic tokens. If nil, a default one will be used (``OrangeCompactThemeBorderSemanticTokensProvider``).
+    ///    - colors: Provider for color semantic tokens. If nil, uses ``OrangeCompactThemeColorSemanticTokensProvider``.
+    init(borders: AllBorderSemanticTokensProvider? = nil,
+         colors: AllColorSemanticTokensProvider? = nil)
+    {
         OL.debug("Init of OrangeCompactThemeCardComponentTokensProvider")
         self.borders = (borders ?? OrangeCompactThemeBorderSemanticTokensProvider())
+        self.colors = (colors ?? OrangeCompactThemeColorSemanticTokensProvider())
         #if DEBUG
         Self.instanceCount++
         checkInstances(count: Self.instanceCount, for: "OrangeCompactThemeCardComponentTokensProvider")
