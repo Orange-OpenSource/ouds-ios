@@ -99,7 +99,7 @@ import SwiftUI
 /// ![An alert banner component in light and dark modes with Wireframe theme](component_alertBanner_Wireframe)
 ///
 /// - Version: 1.0.0 (Figma component design version)
-/// - Since: 3.4.0
+/// - Since: 4.0.0
 @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
 public struct OUDSAlertBanner: View {
 
@@ -131,7 +131,7 @@ public struct OUDSAlertBanner: View {
     /// - **start**: The banner with mode information with label, description, close button and additional action link.
     /// The content of the banner is at leading and action link can be placed at trailing or at the bottom of banner.
     ///
-    /// - Since: 3.4.0
+    /// - Since: 4.0.0
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     @frozen public enum Layout {
 
@@ -172,7 +172,7 @@ public struct OUDSAlertBanner: View {
     }
 
     /// Defines the vertical alignment of the leading, trailing, and text containers within the banner.
-    /// - Since: 3.4.0
+    /// - Since: 4.0.0
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     @frozen public enum Alignment {
         /// Containers are aligned to the top of the banner.
@@ -188,7 +188,7 @@ public struct OUDSAlertBanner: View {
 
     // swiftlint:disable nesting
     /// Used to describe the action link display in the `OUDSAlertBanner`
-    /// - Since: 3.4.0
+    /// - Since: 4.0.0
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     @frozen public struct ActionLink {
 

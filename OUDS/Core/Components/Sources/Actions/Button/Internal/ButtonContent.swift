@@ -65,7 +65,7 @@ struct ButtonIcon: View {
 
 struct ButtonText: View {
 
-    let text: String
+    let text: Text
     let size: OUDSButton.Size
 
     @Environment(\.theme) private var theme
@@ -99,7 +99,7 @@ struct ButtonText: View {
 
 struct ButtonTextAndIcon: View {
 
-    let text: String
+    let text: Text
     let image: OUDSImage
     let size: OUDSButton.Size
 
@@ -165,7 +165,7 @@ struct ButtonTextAndIcon: View {
 
 private struct TextForButton: View {
 
-    let text: String
+    let text: Text
     let size: OUDSButton.Size
 
     @Environment(\.theme) private var theme
@@ -173,11 +173,11 @@ private struct TextForButton: View {
     var body: some View {
         switch size {
         case .default:
-            Text(LocalizedStringKey(text))
+            text
                 .labelStrongLarge(theme)
                 .multilineTextAlignment(.center)
         case .small:
-            Text(LocalizedStringKey(text))
+            text
                 .labelStrongMedium(theme)
                 .multilineTextAlignment(.center)
         }

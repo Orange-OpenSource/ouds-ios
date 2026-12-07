@@ -69,6 +69,8 @@ import SwiftUI
 ///     OUDSButton(LocalizedStringKey("validate_button"), bundle: Bundle.module, appearance: .strong) { }
 /// ```
 ///
+/// To trigger an App Intent instead of an action closure, use ``OUDSIntentButton``.
+///
 /// If you need to flip your icon depending to the layout direction or not (e.g. if RTL mode lose semantics  / meanings):
 /// ```swift
 ///     @Environment(\.layoutDirection) var layoutDirection
@@ -150,9 +152,7 @@ public struct OUDSButton: View {
     private let isFullWidth: Bool
     private let action: () -> Void
 
-    @State private var isHover: Bool
     @Environment(\.skeletonState) private var skeletonState
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
 
     private enum `Type` {
         case text(String)
@@ -284,7 +284,6 @@ public struct OUDSButton: View {
         self.size = size
         self.isFullWidth = isFullWidth
         self.action = action
-        isHover = false
     }
 
     /// Creates a button with an icon only.
@@ -319,7 +318,6 @@ public struct OUDSButton: View {
         self.size = size
         self.isFullWidth = isFullWidth
         self.action = action
-        isHover = false
     }
 
     /// Creates a button with a localized text only, looking up the key in the given bundle.
@@ -376,69 +374,38 @@ public struct OUDSButton: View {
         self.action = action
         self.size = size
         self.isFullWidth = isFullWidth
-        isHover = false
     }
 
     // MARK: Body
 
-    // swiftlint:disable line_length
     public var body: some View {
-        // A button with negative or brand appearance is not allowed on a colored surface.
-        // Test is done here because onColoredSurface is environment variable which is not accessible in init.
-        if onColoredSurface, appearance == .negative || appearance == .brand {
-            OL.fatal("An OUDSButton with OUDSButton.Appearance.{Negative | Brand} appearance has been detected as a direct or indirect child of an OUDSColoredSurface, which is not allowed.")
-        }
-
         Button {
             if skeletonState == nil {
                 action()
             }
+        } label: {
+            buttonLabel
         }
-        label: {
-            switch type {
-            case let .icon(image):
-                ButtonIcon(image: image, size: size)
-            case let .text(text):
-                ButtonText(text: text, size: size)
-            case let .textAndIcon(text, image):
-                ButtonTextAndIcon(text: text, image: image, size: size)
-            }
-        }
-        .buttonStyle(StyleForButton(appearance: appearance, style: style, size: size, isHover: isHover, isFullWidth: isFullWidth))
-        .disabled(style != Self.Style.default)
-        .accessibilityLabel(accessibilityLabel)
-        #if !os(watchOS) && !os(tvOS)
-            .onHover { isHover in
-                self.isHover = isHover
-            }
-        #endif
+        .modifier(ButtonPresentation(appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, accessibilityLabel: Text(verbatim: accessibilityLabel)))
     }
 
-    // swiftlint:enable line_length
+    @ViewBuilder private var buttonLabel: some View {
+        switch type {
+        case let .icon(image):
+            ButtonIcon(image: image, size: size)
+        case let .text(text):
+            ButtonText(text: Text(LocalizedStringKey(text)), size: size)
+        case let .textAndIcon(text, image):
+            ButtonTextAndIcon(text: Text(LocalizedStringKey(text)), image: image, size: size)
+        }
+    }
 
-    /// Forges a string to vocalize with *Voice Over* describing the button style `loading`
-    /// or the text according to the button type. For iconOnly the `accessibilityLabel` is used,
-    /// else the button text is used.
     private var accessibilityLabel: String {
-        switch style {
-        case let .loading(progress):
-            if let progress {
-                let clamped = min(max(progress, 0.0), 1.0)
-                let percent = Int((clamped * 100).rounded())
-                let percentValue = "core_progressIndicator_percent_value".localized(with: percent)
-                return "\("core_common_loading_a11y".localized()), \(percentValue)"
-            } else {
-                return "core_common_loading_a11y".localized()
-            }
-        case .default:
-            switch type {
-            case let .text(text):
-                return text
-            case let .textAndIcon(text, _):
-                return text
-            case let .icon(image):
-                return image.accessibilityLabel ?? ""
-            }
+        switch type {
+        case let .text(text), let .textAndIcon(text, _):
+            text
+        case let .icon(image):
+            image.accessibilityLabel ?? ""
         }
     }
 }

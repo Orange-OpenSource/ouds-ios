@@ -466,7 +466,7 @@ Load the matching skill for the component family you need. Each family skill mir
 
 | Family | Skill | Components |
 |---|---|---|
-| Actions | `ouds-ios-components-actions` | OUDSButton |
+| Actions | `ouds-ios-components-actions` | OUDSButton, OUDSIntentButton |
 | Content Display | `ouds-ios-components-content-display` | OUDSBulletList |
 | Controls | `ouds-ios-components-controls` | OUDSCheckbox, OUDSRadio, OUDSSwitch, OUDSSuggestionChip / OUDSFilterChip / OUDSChipPicker, OUDSPinCodeInput, OUDSPasswordInput, OUDSTextInput, OUDSTextArea |
 | Dialogs | `ouds-ios-components-dialogs` | OUDSAlertMessage, OUDSInlineAlert |

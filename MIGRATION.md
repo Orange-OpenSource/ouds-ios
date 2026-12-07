@@ -17,9 +17,9 @@
 
 ### Overview
 
-Version 4.0.0 follows 3.3.0 directly; there is no 3.4.0 release. It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens and changes `Tuning`.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens and changes `Tuning`
 
-### List item and PIN code input — deprecated aliases removed
+### List item and PIN code input tokens — deprecated aliases removed
 
 The following tokens were renamed in [v3.3.0](#v320--v330). Only the deprecated aliases are removed in v4.0.0. If you already use the new names, no change is needed.
 
@@ -66,7 +66,7 @@ In v3.3.0, `overlayFloating*` remained available as deprecated aliases for `over
 
 Read tuning values with the new names. The old properties are deprecated. `hasRoundedButtons` and `hasRoundedProgressIndicators` are **unchanged**. The existing `Tuning.init` parameter labels are **unchanged**.
 
-| Deprecated in v4.0.0 | Use instead |
+| Deprecated (≤ 3.3.0) | New (4.0.0) |
 |---|---|
 | `hasRoundedTextInputs` | `hasRoundedInputs` |
 | `hasRoundedAlertMessages` | `hasRoundedAlerts` |
@@ -78,17 +78,6 @@ if theme.tuning.hasRoundedTextInputs { … }
 
 // After
 if theme.tuning.hasRoundedInputs { … }
-```
-
-### `Tuning` — new properties
-
-- `hasRoundedChatInputs`: chat input components (default `false`)
-- `hasRoundedModals`: modal components (default `false`)
-
-They are also new `Tuning.init` parameters with the same (plural) labels, inserted after `hasRoundedButtons` and `hasRoundedAlertMessages`. Calls using labels are source compatible.
-
-```swift
-let tuning = Tuning(hasRoundedButtons: true, hasRoundedChatInputs: true, hasRoundedModals: true)
 ```
 
 ### Predefined tunings — changed values

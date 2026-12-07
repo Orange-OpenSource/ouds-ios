@@ -50,3 +50,15 @@ Two sizes are available: *default* and *small*.
 For accessibility reasons, if the user in the system settings toggles the option to reduce the animations, the loading indicator will be frozen to be more comfortable for the user.
 
 For ecodesign reasons, if the user toggles the low power mode, the loading indicator will be frozen to prevent the CPU to work and waste energy.
+
+### App Intent buttons
+
+Use ``OUDSIntentButton`` to run an App Intent instead of an action closure, for example in an interactive widget or Live Activity. The button uses the intent's localized `title` as its text and accessibility label. In the icon-only layout, the title is still used for accessibility.
+
+```swift
+OUDSIntentButton(intent: RefreshIntent())
+OUDSIntentButton(image: refreshIcon, appearance: .strong, intent: RefreshIntent())
+OUDSIntentButton(iconOnly: refreshIcon, size: .small, intent: RefreshIntent())
+```
+
+The button has the same appearance, style, size, and full-width options as ``OUDSButton``. It is disabled while loading or while its skeleton is displayed.

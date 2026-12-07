@@ -33,7 +33,7 @@ public struct OUDSThemeTuning: @unchecked Sendable {
     // MARK: Tuned properties
 
     /// If components like alert message (e.g. `OUDSAlertMessage`) must have always rounded corners or not
-    @available(*, deprecated, renamed: "hasRoundedAlerts", message: "See MIGRATION.md v3.4.0.")
+    @available(*, deprecated, renamed: "hasRoundedAlerts", message: "See MIGRATION.md v4.0.0.")
     public let hasRoundedAlertMessages: Bool // TODO: v4 - Rename to hasRoundedAlerts
 
     /// If components like alert message (e.g. `OUDSAlertMessage`) must have always rounded corners or not
@@ -43,7 +43,7 @@ public struct OUDSThemeTuning: @unchecked Sendable {
     public let hasRoundedButtons: Bool
 
     /// If components like list item (`OUDSStaticListItem` and `OUDSNavigationListItem`) must have always rounded corners or not
-    @available(*, deprecated, renamed: "hasRoundedCardItems", message: "See MIGRATION.md v3.4.0.")
+    @available(*, deprecated, renamed: "hasRoundedCardItems", message: "See MIGRATION.md v4.0.0.")
     public let hasRoundedListItems: Bool // TODO: v4 - Remove
 
     /// If components like card item based components like `OUDSNavigationListItem` and `OUDSStaticListItem`  with card styles must have always rounded corners or not
@@ -54,7 +54,7 @@ public struct OUDSThemeTuning: @unchecked Sendable {
 
     /// If text input components (e.g. `OUDSTextInput`, `OUDSPinCodeInput`, `OUDSPasswordInput` and `OUDSTextArea`)
     /// must have always rounded corners or not
-    @available(*, deprecated, renamed: "hasRoundedInputs", message: "See MIGRATION.md v3.4.0.")
+    @available(*, deprecated, renamed: "hasRoundedInputs", message: "See MIGRATION.md v4.0.0.")
     public let hasRoundedTextInputs: Bool // TODO: v4 - Remove
 
     /// If text input components (e.g. `OUDSTextInput`, `OUDSPinCodeInput`, `OUDSPasswordInput` and `OUDSTextArea`)
