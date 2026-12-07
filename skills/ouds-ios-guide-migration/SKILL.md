@@ -108,6 +108,10 @@ grep -rnE 'OUDSAlertMessage[[:space:]]*\(' --include="*.swift" .
 # Skeleton vertical padding default (v4.0.0) — review initializer calls that omit securityMargin:.
 grep -rnE 'OUDSSkeleton[[:space:]]*\(' --include="*.swift" .
 
+# Bullet list branding default (v4.0.0) — review omitted type: and .unordered defaults,
+# including nested subListType: overrides.
+grep -rnE 'OUDSBulletList[[:space:]]*[(\{]|[.]unordered' --include="*.swift" .
+
 # Breaking changes (v3.0.0)
 grep -rn \
   "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
@@ -1154,6 +1158,10 @@ In v4.0.0, `OUDSAlertMessage` defaults to `status: .neutral(image: nil)` instead
 ### Skeleton — vertical padding by default
 
 In v4.0.0, both `OUDSSkeleton` initializers default to `securityMargin: true` instead of `false`. Calls that omit `securityMargin:` still compile, but add vertical padding when the skeleton is visible. Pass `securityMargin: false` explicitly to preserve the v3.3 layout. The `.skeleton(...)` view modifiers still default to `false`.
+
+### Bullet list — brand-colored bullets by default
+
+In v4.0.0, `OUDSBulletList` defaults to branded unordered bullets when `type:` is omitted, and `.unordered` defaults to `isBranded: true` instead of `false`. Calls still compile. To preserve the v3.3 appearance, use `type: .unordered(isBranded: false)` or `subListType: .unordered(isBranded: false)` for an explicit nested override. Ordered lists are unaffected.
 
 ### List item and PIN code input — deprecated aliases removed
 

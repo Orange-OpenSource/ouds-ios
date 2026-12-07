@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Default brand style for `bullet list` component (Orange-OpenSource/ouds-ios#1877)
 - Default status for `alert message` component (Orange-OpenSource/ouds-ios#1875)
 - Default size for `icon` and `standard` `badge` components (Orange-OpenSource/ouds-ios#1876)
 - Default length for `PIN code input` component (Orange-OpenSource/ouds-ios#1878)

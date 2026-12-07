@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, and skeletons.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -114,6 +114,24 @@ OUDSSkeleton(securityMargin: false, cornerRadius: 8)
 ```
 
 The `.skeleton(...)` view modifiers are unchanged and still default to `securityMargin: false`.
+
+### Bullet list — brand-colored bullets by default
+
+For `OUDSBulletList`, `.unordered` now defaults to `isBranded: true` instead of `false`. This also applies when `type:` is omitted and when a nested list explicitly uses `.unordered` without `isBranded:`. Existing calls still compile, but unordered bullets use the brand color by default. To keep the v3.3 appearance, pass `isBranded: false` explicitly:
+
+```swift
+// v3.3 — implicit unbranded bullets
+OUDSBulletList {
+    OUDSBulletList.Item("Item")
+}
+
+// v4 — keep unbranded bullets
+OUDSBulletList(type: .unordered(isBranded: false)) {
+    OUDSBulletList.Item("Item")
+}
+```
+
+For an explicit nested override, use `subListType: .unordered(isBranded: false)`. Ordered lists are unaffected.
 
 ### List item and PIN code input tokens — deprecated aliases removed
 

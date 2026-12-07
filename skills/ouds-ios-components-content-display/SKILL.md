@@ -10,10 +10,16 @@ license: MIT
 
 ## OUDSBulletList
 
+Since v4.0.0, unordered bullets use the brand color by default (`isBranded: true`), including when `type:` is omitted. Pass `.unordered(isBranded: false)` as `type:` or `subListType:` to keep unbranded bullets. Ordered lists are unchanged.
+
 ```swift
 OUDSBulletList {
     OUDSBulletList.Item("Label 1")
     OUDSBulletList.Item("Label 2")
+}
+
+OUDSBulletList(type: .unordered(isBranded: false)) {
+    OUDSBulletList.Item("Unbranded bullet")
 }
 
 OUDSBulletList(type: .ordered) {

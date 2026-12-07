@@ -268,8 +268,8 @@ public struct OUDSBulletList: View {
         /// List items are typically marked with bullets, but it is also possible to use a tick or any Solaris icon.
         ///
         ///  - Parameters:
-        ///     - asset: The type of icon the unordered item should be used, Bullet as default and branded
-        ///     - isBranded: Flag used to display icon tinted with brand color. false by default
+        ///     - asset: The symbol displayed for the unordered item. Defaults to `.bullet`.
+        ///     - isBranded: Whether to tint the symbol with the brand color. Defaults to `true`.
         case unordered(asset: UnorderedAsset = .bullet, isBranded: Bool = true)
 
         /// Collects related items with numeric order or sequence. Numbering starts at 1 with the first list item and increases
@@ -322,11 +322,11 @@ public struct OUDSBulletList: View {
     ///
     /// - Parameters:
     ///    - type: The visual type of the list (e.g., `ordered`, `unordered` or `bare`).
-    ///     See `OUDSBulletList.Type`, default `.unordered(asset: .bullet, isBranded: false)`
+    ///     See `OUDSBulletList.Type`, default `.unordered(asset: .bullet, isBranded: true)`
     ///    - textStyle: The typography style for the list items. See `OUDSBulletList.TextStyle`, defaults `.bodyLarge`
     ///    - isBold: Whether the list item text should be bold. This can be overridden for sub-lists. Defaults to `true`
     ///    - items: Defines the list items
-    public init(type: Self.`Type` = .unordered(asset: .bullet, isBranded: false), // TODO: v4 - Change to isBranded: true (#1876)
+    public init(type: Self.`Type` = .unordered(asset: .bullet, isBranded: true),
                 textStyle: Self.TextStyle = .bodyLarge,
                 isBold: Bool = true,
                 @OUDSBulletListItemBuilder items: () -> [OUDSBulletList.Item])
