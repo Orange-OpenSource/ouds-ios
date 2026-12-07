@@ -122,10 +122,10 @@ public struct OUDSBadgeIcon: View {
     ///    - status: The status of this badge with icon (for all status, a default icon is displayed except for **accent**
     ///    and **neutral** status whrere a decorative icon is required)
     ///    - accessibilityLabel: The accessibility label the badge should have, describing the icon or brining meanings
-    ///    - size: The size of this badge, default set to *medium*
+    ///    - size: The size of this badge, default set to *extraSmall*
     public init(status: OUDSBadgeIcon.Status,
                 accessibilityLabel: String,
-                size: OUDSBadgeStandard.Size = .medium) // TODO: v4 - Use .xsmall value instead (#1876)
+                size: OUDSBadgeStandard.Size = .extraSmall)
     {
         self.init(size: size, status: status, accessibilityLabel: accessibilityLabel)
     }
@@ -146,12 +146,12 @@ public struct OUDSBadgeIcon: View {
     ///    - key: The text to vocalize with *Voice Over* the component must have, as as `LocalizedStringKey` for the given `Bundle`
     ///    - tableName: The name of the `.strings` file, or `nil` for the default
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
-    ///    - size: The size of this badge, default set to *medium*
+    ///    - size: The size of this badge, default set to *extraSmall*
     public init(status: OUDSBadgeIcon.Status,
                 accessibilityLabel key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
-                size: OUDSBadgeStandard.Size = .medium) // TODO: v4 - Use .xsmall value instead (#1876)
+                size: OUDSBadgeStandard.Size = .extraSmall)
     {
         let resolvedText = key.resolved(tableName: tableName, bundle: bundle)
         self.init(size: size, status: status, accessibilityLabel: resolvedText)

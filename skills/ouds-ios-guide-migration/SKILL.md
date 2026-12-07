@@ -99,6 +99,9 @@ grep -rnE 'OUDSTag[[:space:]]*\(' --include="*.swift" .
 # PIN code input length default (v4.0.0) — review calls that omit length:.
 grep -rnE 'OUDSPinCodeInput[[:space:]]*\(' --include="*.swift" .
 
+# Standard and icon badge size defaults (v4.0.0) — review calls that omit size:.
+grep -rnE 'OUDSBadge(Standard|Icon)[[:space:]]*\(' --include="*.swift" .
+
 # Breaking changes (v3.0.0)
 grep -rn \
   "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
@@ -1133,6 +1136,10 @@ In v4.0.0, `OUDSTag` defaults to `.muted` instead of `.emphasized` for both `Str
 ### PIN code input — four characters by default
 
 In v4.0.0, `OUDSPinCodeInput` defaults to `length: .four` instead of `.six`. Calls that omit `length:` still compile, but the input now expects four characters. If the calling flow still expects six, pass `length: .six` explicitly: `OUDSPinCodeInput($pinCode, length: .six)`.
+
+### Standard and icon badges — extra small by default
+
+In v4.0.0, `OUDSBadgeStandard` and `OUDSBadgeIcon` default to `size: .extraSmall` instead of `.medium`, for both plain and localized accessibility labels. Calls that omit `size:` still compile but display a smaller badge. Pass `size: .medium` explicitly to preserve the v3.3 appearance. `OUDSBadgeCount` still defaults to `.medium`.
 
 ### List item and PIN code input — deprecated aliases removed
 

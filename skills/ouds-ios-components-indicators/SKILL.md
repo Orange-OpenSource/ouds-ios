@@ -13,7 +13,11 @@ license: MIT
 Statuses: `neutral`, `accent`, `positive`, `info`, `warning`, `negative` — Sizes: `extraSmall`, `small`, `medium`, `large`
 Count parameter must be of type `UInt8`.
 
+Since v4.0.0, `OUDSBadgeStandard` and `OUDSBadgeIcon` default to `.extraSmall`. Pass `size: .medium` explicitly to keep the v3.3 appearance. `OUDSBadgeCount` still defaults to `.medium`.
+
 ```swift
+OUDSBadgeStandard(accessibilityLabel: "New") // .extraSmall
+OUDSBadgeIcon(status: .info, accessibilityLabel: "Information") // .extraSmall
 OUDSBadgeStandard(accessibilityLabel: "Some label", status: .neutral, size: .medium)
 OUDSBadgeCount(3, accessibilityLabel: "Some label", status: .neutral, size: .medium)
 OUDSBadgeIcon(status: .neutral(image: OUDSImage(asset: Image("ic"))), accessibilityLabel: "Label", size: .medium)

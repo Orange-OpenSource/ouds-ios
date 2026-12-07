@@ -132,12 +132,12 @@ public struct OUDSBadgeStandard: View {
     ///    - tableName: The name of the `.strings` file, or `nil` for the default
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
     ///    - status: The status of this badge. The background color of the badge is based on this status, *neutral* by default
-    ///    - size: The size of this badge, *medium* by default
+    ///    - size: The size of this badge, *extraSmall* by default
     public init(accessibilityLabel key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
                 status: OUDSBadgeStandard.Status = .neutral,
-                size: OUDSBadgeStandard.Size = .medium)
+                size: OUDSBadgeStandard.Size = .extraSmall)
     {
         let resolvedText = key.resolved(tableName: tableName, bundle: bundle)
         self.init(size: size, status: status, accessibilityLabel: resolvedText)
@@ -154,8 +154,8 @@ public struct OUDSBadgeStandard: View {
     /// - Parameters:
     ///    - accessibilityLabel: The accessibility label the badge should have to provide meaning.
     ///    - status: The status of this badge. The background color of the badge is based on this status, *neutral* by default
-    ///    - size: The size of this badge, *medium* by default
-    public init(accessibilityLabel: String, status: OUDSBadgeStandard.Status = .neutral, size: Size = .medium) {
+    ///    - size: The size of this badge, *extraSmall* by default
+    public init(accessibilityLabel: String, status: OUDSBadgeStandard.Status = .neutral, size: Size = .extraSmall) {
         self.init(size: size, status: status, accessibilityLabel: accessibilityLabel)
     }
 

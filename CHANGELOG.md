@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Default size for `icon` and `standard` `badge` components (Orange-OpenSource/ouds-ios#1876)
 - Default length for `PIN code input` component (Orange-OpenSource/ouds-ios#1878)
 - Default appearance for `tag` component (Orange-OpenSource/ouds-ios#1880)
 - Default values and states for `typography` components: `heading`, `body`, `label` (Orange-OpenSource/ouds-ios#1881)

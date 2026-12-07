@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, and PIN code input.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, and badges.
 
 ### Typography — new default values
 
@@ -70,6 +70,22 @@ OUDSPinCodeInput($pinCode)
 // v4 — keep the six-character input
 OUDSPinCodeInput($pinCode, length: .six)
 ```
+
+### Standard and icon badges — extra small by default
+
+`OUDSBadgeStandard` and `OUDSBadgeIcon` now default to `size: .extraSmall` instead of `.medium`, for both `String` and `LocalizedStringKey` accessibility labels. Calls that omit `size:` still compile, but display a smaller badge. Pass `size: .medium` explicitly to keep the v3.3 appearance:
+
+```swift
+// v3.3 — implicit .medium
+OUDSBadgeStandard(accessibilityLabel: "New")
+OUDSBadgeIcon(status: .info, accessibilityLabel: "Information")
+
+// v4 — keep the medium size
+OUDSBadgeStandard(accessibilityLabel: "New", size: .medium)
+OUDSBadgeIcon(status: .info, accessibilityLabel: "Information", size: .medium)
+```
+
+`OUDSBadgeCount` is unchanged and still defaults to `.medium`.
 
 ### List item and PIN code input tokens — deprecated aliases removed
 
