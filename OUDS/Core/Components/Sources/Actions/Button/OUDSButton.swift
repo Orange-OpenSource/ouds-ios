@@ -11,13 +11,10 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-import AppIntents
 import OUDSFoundations
 import SwiftUI
 
 // MARK: - OUDS Button
-
-// swiftlint:disable file_length
 
 /// Button is a UI element that triggers an action or event, and is used to initiate tasks or confirming an action.
 /// Button appears in different layouts, styles and states to indicate hierarchy or emphasis.
@@ -70,10 +67,9 @@ import SwiftUI
 ///
 ///     // Localizable from bundle can also be used
 ///     OUDSButton(LocalizedStringKey("validate_button"), bundle: Bundle.module, appearance: .strong) { }
-///
-///     // Run an App Intent, for example in an interactive widget or Live Activity
-///     OUDSButton(text: "Refresh", intent: RefreshIntent())
 /// ```
+///
+/// To trigger an App Intent instead of an action closure, use ``OUDSIntentButton``.
 ///
 /// If you need to flip your icon depending to the layout direction or not (e.g. if RTL mode lose semantics  / meanings):
 /// ```swift
@@ -155,12 +151,8 @@ public struct OUDSButton: View {
     private let size: Size
     private let isFullWidth: Bool
     private let action: () -> Void
-    // Type erasure keeps the existing initializers available on iOS 15, where AppIntent is unavailable.
-    private var makeIntentButton: ((AnyView) -> AnyView)? // TODO: #1888 - Refactor this part
-    @State private var isHover: Bool
 
     @Environment(\.skeletonState) private var skeletonState
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
 
     private enum `Type` {
         case text(String)
@@ -215,7 +207,7 @@ public struct OUDSButton: View {
         case small
     }
 
-    // MARK: Classic initializers
+    // MARK: Initializers
 
     // swiftlint:disable function_default_parameter_at_end
     /// Creates a button with a localized text and icon, looking up the key in the given bundle..
@@ -292,139 +284,8 @@ public struct OUDSButton: View {
         self.size = size
         self.isFullWidth = isFullWidth
         self.action = action
-        isHover = false
     }
 
-    // MARK: App Intent initializers
-
-    // swiftlint:disable function_default_parameter_at_end
-    /// Creates a button with localized text and an image that runs an App Intent.
-    ///
-    /// - Parameters:
-    ///   - key: The localized text to display.
-    ///   - tableName: The name of the `.strings` file, or `nil` for the default.
-    ///   - bundle: The bundle used to look up the localized string.
-    ///   - image: The image configuration.
-    ///   - appearance: The button appearance.
-    ///   - style: The button style.
-    ///   - size: The button size.
-    ///   - isFullWidth: Whether the button takes the full available width.
-    ///   - intent: The App Intent to run when the button is triggered.
-    @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
-    public init(_ key: LocalizedStringKey,
-                tableName: String? = nil,
-                bundle: Bundle = .main,
-                image: OUDSImage,
-                appearance: Appearance = .default,
-                style: Style = .default,
-                size: Size = .default,
-                isFullWidth: Bool = false,
-                intent: some AppIntent)
-    {
-        self.init(text: key.resolved(tableName: tableName, bundle: bundle),
-                  image: image,
-                  appearance: appearance,
-                  style: style,
-                  size: size,
-                  isFullWidth: isFullWidth,
-                  intent: intent)
-    }
-
-    /// Creates a button with text and an image that runs an App Intent.
-    ///
-    /// - Parameters:
-    ///   - text: The text to display.
-    ///   - image: The image configuration.
-    ///   - appearance: The button appearance.
-    ///   - style: The button style.
-    ///   - size: The button size.
-    ///   - isFullWidth: Whether the button takes the full available width.
-    ///   - intent: The App Intent to run when the button is triggered.
-    @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
-    public init(text: String,
-                image: OUDSImage,
-                appearance: Appearance = .default,
-                style: Style = .default,
-                size: Size = .default,
-                isFullWidth: Bool = false,
-                intent: some AppIntent)
-    {
-        self.init(text: text, image: image, appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, action: {})
-        makeIntentButton = Self.intentButtonFactory(for: intent)
-    }
-
-    /// Creates an icon-only button that runs an App Intent.
-    ///
-    /// - Parameters:
-    ///   - image: The image configuration, including its accessibility label.
-    ///   - appearance: The button appearance.
-    ///   - style: The button style.
-    ///   - size: The button size.
-    ///   - isFullWidth: Whether the button takes the full available width.
-    ///   - intent: The App Intent to run when the button is triggered.
-    @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
-    public init(image: OUDSImage,
-                appearance: Appearance = .default,
-                style: Style = .default,
-                size: Size = .default,
-                isFullWidth: Bool = false,
-                intent: some AppIntent)
-    {
-        self.init(image: image, appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, action: {})
-        makeIntentButton = Self.intentButtonFactory(for: intent)
-    }
-
-    /// Creates a button with localized text that runs an App Intent.
-    ///
-    /// - Parameters:
-    ///   - key: The localized text to display.
-    ///   - tableName: The name of the `.strings` file, or `nil` for the default.
-    ///   - bundle: The bundle used to look up the localized string.
-    ///   - appearance: The button appearance.
-    ///   - style: The button style.
-    ///   - size: The button size.
-    ///   - isFullWidth: Whether the button takes the full available width.
-    ///   - intent: The App Intent to run when the button is triggered.
-    @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
-    public init(_ key: LocalizedStringKey,
-                tableName: String? = nil,
-                bundle: Bundle = .main,
-                appearance: Appearance = .default,
-                style: Style = .default,
-                size: Size = .default,
-                isFullWidth: Bool = false,
-                intent: some AppIntent)
-    {
-        self.init(text: key.resolved(tableName: tableName, bundle: bundle), appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, intent: intent)
-    }
-
-    /// Creates a button with text that runs an App Intent.
-    ///
-    /// - Parameters:
-    ///   - text: The text to display.
-    ///   - appearance: The button appearance.
-    ///   - style: The button style.
-    ///   - size: The button size.
-    ///   - isFullWidth: Whether the button takes the full available width.
-    ///   - intent: The App Intent to run when the button is triggered.
-    @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
-    public init(text: String,
-                appearance: Appearance = .default,
-                style: Style = .default,
-                size: Size = .default,
-                isFullWidth: Bool = false,
-                intent: some AppIntent)
-    {
-        self.init(text: text, appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, action: {})
-        makeIntentButton = Self.intentButtonFactory(for: intent)
-    }
-
-    @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
-    private static func intentButtonFactory(for intent: some AppIntent) -> (AnyView) -> AnyView {
-        { label in AnyView(Button(intent: intent) { label }) }
-    }
-
-    // swiftlint:enable function_default_parameter_at_end
     /// Creates a button with an icon only.
     ///
     /// ```swift
@@ -457,7 +318,6 @@ public struct OUDSButton: View {
         self.size = size
         self.isFullWidth = isFullWidth
         self.action = action
-        isHover = false
     }
 
     /// Creates a button with a localized text only, looking up the key in the given bundle.
@@ -514,44 +374,19 @@ public struct OUDSButton: View {
         self.action = action
         self.size = size
         self.isFullWidth = isFullWidth
-        isHover = false
     }
 
     // MARK: Body
 
-    // swiftlint:disable line_length
     public var body: some View {
-        // A button with negative or brand appearance is not allowed on a colored surface.
-        // Test is done here because onColoredSurface is environment variable which is not accessible in init.
-        if onColoredSurface, appearance == .negative || appearance == .brand {
-            OL.fatal("An OUDSButton with OUDSButton.Appearance.{Negative | Brand} appearance has been detected as a direct or indirect child of an OUDSColoredSurface, which is not allowed.")
-        }
-
-        button
-            .buttonStyle(StyleForButton(appearance: appearance, style: style, size: size, isHover: isHover, isFullWidth: isFullWidth))
-            .disabled(style != Self.Style.default || (makeIntentButton != nil && skeletonState != nil))
-            .accessibilityLabel(accessibilityLabel)
-        #if !os(watchOS) && !os(tvOS)
-            .onHover { isHover in
-                self.isHover = isHover
+        Button {
+            if skeletonState == nil {
+                action()
             }
-        #endif
-    }
-
-    // swiftlint:enable line_length
-
-    @ViewBuilder private var button: some View {
-        if let makeIntentButton {
-            makeIntentButton(AnyView(buttonLabel))
-        } else {
-            Button {
-                if skeletonState == nil {
-                    action()
-                }
-            } label: {
-                buttonLabel
-            }
+        } label: {
+            buttonLabel
         }
+        .modifier(ButtonPresentation(appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, accessibilityLabel: Text(verbatim: accessibilityLabel)))
     }
 
     @ViewBuilder private var buttonLabel: some View {
@@ -559,35 +394,18 @@ public struct OUDSButton: View {
         case let .icon(image):
             ButtonIcon(image: image, size: size)
         case let .text(text):
-            ButtonText(text: text, size: size)
+            ButtonText(text: Text(LocalizedStringKey(text)), size: size)
         case let .textAndIcon(text, image):
-            ButtonTextAndIcon(text: text, image: image, size: size)
+            ButtonTextAndIcon(text: Text(LocalizedStringKey(text)), image: image, size: size)
         }
     }
 
-    /// Forges a string to vocalize with *Voice Over* describing the button style `loading`
-    /// or the text according to the button type. For iconOnly the `accessibilityLabel` is used,
-    /// else the button text is used.
     private var accessibilityLabel: String {
-        switch style {
-        case let .loading(progress):
-            if let progress {
-                let clamped = min(max(progress, 0.0), 1.0)
-                let percent = Int((clamped * 100).rounded())
-                let percentValue = "core_progressIndicator_percent_value".localized(with: percent)
-                return "\("core_common_loading_a11y".localized()), \(percentValue)"
-            } else {
-                return "core_common_loading_a11y".localized()
-            }
-        case .default:
-            switch type {
-            case let .text(text):
-                return text
-            case let .textAndIcon(text, _):
-                return text
-            case let .icon(image):
-                return image.accessibilityLabel ?? ""
-            }
+        switch type {
+        case let .text(text), let .textAndIcon(text, _):
+            text
+        case let .icon(image):
+            image.accessibilityLabel ?? ""
         }
     }
 }

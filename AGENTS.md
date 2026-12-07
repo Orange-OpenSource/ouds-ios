@@ -22,7 +22,7 @@ Framework:
 - **`ouds-ios-framework-usage`** — setup and shared reference: imports, themes, token namespaces, view modifiers, image rules, shared control patterns, custom fonts. Load this first when any OUDS code is involved.
 
 Components:
-- **`ouds-ios-components-actions`** — OUDSButton
+- **`ouds-ios-components-actions`** — OUDSButton, OUDSIntentButton
 - **`ouds-ios-components-content-display`** — OUDSBulletList
 - **`ouds-ios-components-controls`** — Checkbox, Radio, Switch, Chips, PinCodeInput, PasswordInput, TextInput, TextArea
 - **`ouds-ios-components-dialogs`** — OUDSAlertMessage, OUDSInlineAlert
