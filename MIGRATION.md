@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, and badges.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, and alert messages.
 
 ### Typography — new default values
 
@@ -86,6 +86,18 @@ OUDSBadgeIcon(status: .info, accessibilityLabel: "Information", size: .medium)
 ```
 
 `OUDSBadgeCount` is unchanged and still defaults to `.medium`.
+
+### Alert message — neutral status by default
+
+`OUDSAlertMessage` now defaults to `status: .neutral(image: nil)` instead of `.positive`, for both `String` and `LocalizedStringKey` labels. Calls that omit `status:` still compile, but display a neutral alert without an icon. Pass `status: .positive` explicitly to keep the v3.3 appearance:
+
+```swift
+// v3.3 — implicit .positive
+OUDSAlertMessage(label: "Changes saved")
+
+// v4 — keep the positive status
+OUDSAlertMessage(label: "Changes saved", status: .positive)
+```
 
 ### List item and PIN code input tokens — deprecated aliases removed
 

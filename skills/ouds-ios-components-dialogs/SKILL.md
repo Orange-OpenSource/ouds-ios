@@ -75,8 +75,11 @@ OUDSAlertBanner(layout: .start(label: .rich(AttributedString("Important")),
 
 Statuses: `neutral`, `accent`, `positive`, `info`, `warning`, `negative`
 
+Since v4.0.0, `OUDSAlertMessage` defaults to `status: .neutral(image: nil)` for both plain and localized labels. Pass `status: .positive` explicitly for a success message or to keep the v3.3 appearance.
+
 ```swift
 OUDSAlertMessage(label: "Label")
+OUDSAlertMessage(label: "Changes saved", status: .positive)
 OUDSAlertMessage(label: "Label", status: .warning, description: "Details") { /* dismiss */ }
 OUDSAlertMessage(label: "Label",
                  status: .neutral(image: OUDSImage(asset: Image("ic_heart"), renderingMode: .original)), // .original to avoid to have tinted images
