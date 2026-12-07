@@ -111,16 +111,14 @@ public struct OUDSAlertBanner: View {
     private let description: OUDSTextualContent?
     private let actionLink: Self.ActionLink?
     private let alignment: Self.Alignment
-    private let disableVoiceOverAnnouncement: Bool
     private let onClose: (() -> Void)?
 
-    @Environment(\.theme) private var theme
-
-    // MARK: - Constants
-
+    let disableVoiceOverAnnouncement: Bool
     static let textsAccessibilityPriority = 300.0
     static let actionLinkAccessibilityPriority = 200.0
     static let closeButtonAccessibilityPriority = 100.0
+
+    @Environment(\.theme) private var theme
 
     // MARK: - Enums
 

@@ -13,12 +13,24 @@
 
 #if !os(watchOS) && !os(tvOS) && !os(macOS)
 @testable import OUDSComponents
+import SwiftUI
 import Testing
 import UIKit
 
 /// Tests some API for `OUDSPinCodeInput`
 @MainActor
 struct OUDSPinCodeInputTests {
+
+    @Test func initializerDefaults() {
+        let input = OUDSPinCodeInput(.constant(""))
+
+        #expect(input.length == .four)
+        #expect(input.hiddenCharacters)
+        #expect(input.helperText == nil)
+        #expect(!input.isOutlined)
+        #expect(input.status == .enabled)
+        #expect(!input.autofocus)
+    }
 
     /// Test the raw values for the length of the component
     @Test func `pin code input length values`() {

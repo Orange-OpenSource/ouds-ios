@@ -209,7 +209,7 @@ public struct OUDSLinearProgressIndicator: View {
     // MARK: - Properties
 
     /// Embeds all configuration details for the linear progress indicator.
-    private let configuration: LinearProgressIndicatorConfiguration
+    let configuration: LinearProgressIndicatorConfiguration
 
     // MARK: - Helper Text Alignment
 

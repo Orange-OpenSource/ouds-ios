@@ -61,9 +61,9 @@ public struct OUDSAnimatedImage: View {
 
     // MARK: - Properties
 
-    private let source: Source
+    let source: Source
 
-    private enum Source {
+    enum Source {
         case url(URL?)
         case data(Data)
         case bundleResource(name: String, extension: String?, bundle: Bundle)

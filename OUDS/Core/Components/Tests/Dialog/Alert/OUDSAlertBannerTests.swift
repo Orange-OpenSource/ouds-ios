@@ -18,6 +18,12 @@ import Testing
 /// Tests some values for `OUDSAlertBanner` component.
 struct OUDSAlertBannerTests {
 
+    @MainActor
+    @Test func announcesByDefault() {
+        let banner = OUDSAlertBanner(layout: .center(label: "Alert"))
+        #expect(!banner.disableVoiceOverAnnouncement)
+    }
+
     // MARK: - ActionLink Tests
 
     @Test

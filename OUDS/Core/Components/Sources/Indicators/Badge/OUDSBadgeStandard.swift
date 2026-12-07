@@ -70,7 +70,8 @@ public struct OUDSBadgeStandard: View {
     // MARK: - Properties
 
     private let accessibilityLabel: String
-    private let configuration: BadgeStandardConfiguration
+
+    let configuration: BadgeStandardConfiguration
 
     // MARK: - Configurations
 

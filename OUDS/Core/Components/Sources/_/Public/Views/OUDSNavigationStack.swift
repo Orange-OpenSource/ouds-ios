@@ -23,8 +23,9 @@ public struct OUDSNavigationStack<Content: View>: View {
 
     // MARK: - Properties
 
-    private let hideBackButtonLabel: Bool
     @ViewBuilder private let content: Content
+
+    let hideBackButtonLabel: Bool
 
     // MARK: - Initializer
 

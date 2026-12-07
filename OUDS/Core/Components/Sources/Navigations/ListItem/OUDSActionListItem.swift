@@ -174,9 +174,10 @@ public struct OUDSActionListItem: View { // TODO: #1771 - Update documentation h
     // MARK: Properties
 
     private let data: OUDSListItemData
-    private let leading: OUDSListItemLeading?
-    private let trailing: OUDSListItemTrailing?
     private let action: () -> Void
+
+    let leading: OUDSListItemLeading?
+    let trailing: OUDSListItemTrailing?
 
     // MARK: Initializers
 

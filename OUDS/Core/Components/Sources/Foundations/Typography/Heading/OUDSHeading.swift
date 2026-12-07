@@ -99,8 +99,9 @@ public struct OUDSHeading: View {
 
     private let text: String
     private let coloredText: String?
-    private let size: Size
-    private let hasMarker: Bool
+
+    let size: Size
+    let hasMarker: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme

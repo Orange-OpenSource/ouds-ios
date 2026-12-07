@@ -159,23 +159,22 @@ import SwiftUI
 @available(iOS 15, visionOS 1, *)
 public struct OUDSPinCodeInput: View {
 
-    // MARK: - Constants
+    // MARK: - Properties
+
+    @Binding private var value: String
+
+    let length: Length
+    let hiddenCharacters: Bool
+    let helperText: OUDSTextualContent?
+    let isOutlined: Bool
+    let status: Self.Status
+    let autofocus: Bool
 
     /// The symbol used to hide a written digit.
     public static let obfuscationCharacter = "●"
 
     /// The symbol used as a placeholder for a digit not yet filled.
     public static let placeholderCharacter = "-"
-
-    // MARK: - Properties
-
-    @Binding private var value: String
-    private let length: Length
-    private let hiddenCharacters: Bool
-    private let helperText: OUDSTextualContent?
-    private let isOutlined: Bool
-    private let status: Self.Status
-    private let autofocus: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.skeletonState) private var skeletonState

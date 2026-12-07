@@ -75,7 +75,8 @@ public struct OUDSDisplay: View {
     // MARK: Properties
 
     private let text: String
-    private let size: Size
+
+    let size: Size
 
     @Environment(\.theme) private var theme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

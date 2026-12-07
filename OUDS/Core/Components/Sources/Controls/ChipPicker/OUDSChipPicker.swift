@@ -99,17 +99,17 @@ import SwiftUI
 @available(iOS 15, macOS 13, visionOS 1, *)
 public struct OUDSChipPicker<Tag: Hashable>: View {
 
+    /// The list of data to wrap in ``OUDSFilterChip`` inside this picker
+    private let chips: [OUDSChipPickerData<Tag>]
+
     /// The title of the picker
     let title: String?
 
     /// The type of selection
     var selectionType: SelectionType
 
-    /// The list of data to wrap in ``OUDSFilterChip`` inside this picker
-    private let chips: [OUDSChipPickerData<Tag>]
-
     /// The custom spacing to apply between items by user
-    private let customItemsSpacing: SpaceSemanticToken?
+    let customItemsSpacing: SpaceSemanticToken?
 
     @Environment(\.theme) private var theme
 

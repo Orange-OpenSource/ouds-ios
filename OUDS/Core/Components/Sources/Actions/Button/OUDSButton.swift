@@ -146,11 +146,12 @@ public struct OUDSButton: View {
     // MARK: Stored Properties
 
     private let type: `Type`
-    private let appearance: Appearance
-    private let style: Style
-    private let size: Size
-    private let isFullWidth: Bool
     private let action: () -> Void
+
+    let appearance: Appearance
+    let style: Style
+    let size: Size
+    let isFullWidth: Bool
 
     @Environment(\.skeletonState) private var skeletonState
 

@@ -49,23 +49,23 @@ public struct OUDSNavigationLink<Destination: View>: View {
     /// The data of the ``OUDSNavigationListItem``, its label being used as navigation title
     private let data: OUDSListItemData
 
-    /// An optional element displayed at the leading position (before the texts)
-    private let leading: OUDSListItemLeading?
-
-    /// An optional element displayed at the trailing position (after the texts)
-    private let trailing: OUDSListItemTrailing?
-
-    /// The type of indicator for the ``OUDSNavigationListItem``, e.g. `.next` or `.previous` to define the chevron.
-    private let indicatorType: OUDSNavigationListItemIndicatorType
-
-    /// The style to apply to the ``OUDSNavigationListItem``
-    private let style: OUDSListItemContentStyle
-
     /// The ``SwiftUICore/View`` to display when the user taps on the element
     @ViewBuilder private let destination: () -> Destination
 
     /// Flag to know if the user taps the item or not, i.e. if `Destination` view must be displayed.
     @State private var isActive: Bool = false
+
+    /// An optional element displayed at the leading position (before the texts)
+    let leading: OUDSListItemLeading?
+
+    /// An optional element displayed at the trailing position (after the texts)
+    let trailing: OUDSListItemTrailing?
+
+    /// The type of indicator for the ``OUDSNavigationListItem``, e.g. `.next` or `.previous` to define the chevron.
+    let indicatorType: OUDSNavigationListItemIndicatorType
+
+    /// The style to apply to the ``OUDSNavigationListItem``
+    let style: OUDSListItemContentStyle
 
     // MARK: - Initializers
 

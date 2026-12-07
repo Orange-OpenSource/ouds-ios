@@ -64,12 +64,12 @@ import SwiftUI
 @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
 public struct OUDSBadgeCount: View {
 
-    static let maxCount = 99
-
     // MARK: - Properties
 
-    private let configuration: BadgeCountConfiguration
     private let accessibilityLabel: String
+
+    static let maxCount = 99
+    let configuration: BadgeCountConfiguration
 
     // MARK: - Configurations
 

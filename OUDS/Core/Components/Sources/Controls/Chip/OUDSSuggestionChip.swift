@@ -76,8 +76,9 @@ public struct OUDSSuggestionChip: View {
 
     // MARK: - Stored Properties
 
-    private let layout: Chip.Layout
     private let action: () -> Void
+
+    let layout: Chip.Layout
 
     // MARK: - Initializers — icon + LocalizedStringKey text
 

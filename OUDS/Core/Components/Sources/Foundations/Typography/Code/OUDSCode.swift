@@ -55,7 +55,7 @@ public struct OUDSCode: View {
 
     // MARK: Properties
 
-    private let text: String
+    let text: String
 
     @Environment(\.theme) private var theme
 

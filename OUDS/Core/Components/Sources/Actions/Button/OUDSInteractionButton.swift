@@ -41,9 +41,10 @@ public struct OUDSInteractionButton<Content>: View where Content: View {
 
     // MARK: Properties
 
-    private let isReadOnly: Bool
     private let action: () -> Void
     @ViewBuilder private let content: (OUDSButtonInteractionState) -> Content
+
+    let isReadOnly: Bool
 
     @Environment(\.skeletonState) private var skeletonState
 

@@ -66,8 +66,9 @@ public struct OUDSInlineAlert: View {
     // MARK: Stored properties
 
     private let text: String
-    private let status: OUDSAlertStatus
-    private let disableVoiceOverAnnouncement: Bool
+
+    let status: OUDSAlertStatus
+    let disableVoiceOverAnnouncement: Bool
 
     @Environment(\.theme) private var theme
 

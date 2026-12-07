@@ -147,8 +147,9 @@ public struct OUDSListItemIcon: View {
     // MARK: Properties
 
     private let status: IconStatus
-    private let size: Size
     private let description: String
+
+    let size: Size
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled

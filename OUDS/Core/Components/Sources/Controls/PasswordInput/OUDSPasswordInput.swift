@@ -138,8 +138,7 @@ public struct OUDSPasswordInput: View {
     let status: OUDSTextInput.Status
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
-
-    @Binding private var isHiddenPassword: Bool
+    @Binding private(set) var isHiddenPassword: Bool
 
     @Environment(\.theme) private var theme
 

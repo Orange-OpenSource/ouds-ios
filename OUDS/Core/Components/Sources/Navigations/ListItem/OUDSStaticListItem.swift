@@ -159,8 +159,9 @@ public struct OUDSStaticListItem: View {
     // MARK: - Properties
 
     private let data: OUDSListItemData
-    private let leading: OUDSListItemLeading?
-    private let trailing: OUDSListItemTrailing?
+
+    let leading: OUDSListItemLeading?
+    let trailing: OUDSListItemTrailing?
 
     @Environment(\.isEnabled) private var isEnabled
 

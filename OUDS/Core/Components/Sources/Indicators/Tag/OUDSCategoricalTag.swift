@@ -97,12 +97,13 @@ public struct OUDSCategoricalTag: View {
 
     // MARK: - Properties
 
-    private let category: Category
-    private let shape: OUDSTag.Shape
-    private let size: OUDSTag.Size
-    private let leading: Leading
-    private let loadingType: LoadingType
     private let label: String
+
+    let category: Category
+    let shape: OUDSTag.Shape
+    let size: OUDSTag.Size
+    let leading: Leading
+    let loadingType: LoadingType
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize: DynamicTypeSize
 

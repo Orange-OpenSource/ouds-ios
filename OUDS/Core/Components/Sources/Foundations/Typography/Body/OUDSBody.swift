@@ -69,8 +69,9 @@ public struct OUDSBody: View {
     // MARK: - Properties
 
     private let text: String
-    private let size: Size
-    private let weight: Weight
+
+    let size: Size
+    let weight: Weight
 
     @Environment(\.theme) private var theme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

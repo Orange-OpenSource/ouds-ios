@@ -11,12 +11,25 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-import OUDSComponents
+@testable import OUDSComponents
 import SwiftUI
 import Testing
 
 /// Tests the default and explicit parameter values of `OUDSBulletList` enum cases.
 struct OUDSBulletListTests {
+
+    @MainActor
+    @Test func initializerDefaults() {
+        let list = OUDSBulletList { OUDSBulletList.Item("Item") }
+
+        #expect(list.textStyle == .bodyLarge)
+        #expect(list.isBold)
+        guard case let .unordered(.bullet, isBranded) = list.type else {
+            Issue.record("Expected an unordered list with bullets")
+            return
+        }
+        #expect(isBranded)
+    }
 
     // MARK: - OUDSBulletList.UnorderedAsset.icon default values
 

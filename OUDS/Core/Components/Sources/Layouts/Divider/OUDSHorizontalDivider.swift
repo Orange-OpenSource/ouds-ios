@@ -58,7 +58,7 @@ public struct OUDSHorizontalDivider: View {
 
     // MARK: - Stored properties
 
-    private let color: OUDSDividerColor
+    let color: OUDSDividerColor
 
     // MARK: - Initializer
 

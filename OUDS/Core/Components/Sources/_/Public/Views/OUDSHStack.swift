@@ -36,10 +36,11 @@ public struct OUDSHStack<Content: View>: View {
 
     // MARK: - Properties
 
-    private let alignment: VerticalAlignment
     private let spacingToken: MultipleSpaceSemanticToken?
     private let spacing: Double?
     @ViewBuilder private let content: () -> Content
+
+    let alignment: VerticalAlignment
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 

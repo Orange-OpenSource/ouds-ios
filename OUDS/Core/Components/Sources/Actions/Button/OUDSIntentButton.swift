@@ -36,19 +36,20 @@ import SwiftUI
 @available(iOS 17, macOS 14, visionOS 1, watchOS 11, tvOS 17, *)
 public struct OUDSIntentButton<Intent: AppIntent>: View {
 
-    private enum Label {
+    enum Label {
         case title(image: OUDSImage?)
         case icon(OUDSImage)
     }
 
     // MARK: - Properties
 
-    private let label: Label
-    private let appearance: OUDSButton.Appearance
-    private let style: OUDSButton.Style
-    private let size: OUDSButton.Size
-    private let isFullWidth: Bool
     private let intent: Intent
+
+    let label: Label
+    let appearance: OUDSButton.Appearance
+    let style: OUDSButton.Style
+    let size: OUDSButton.Size
+    let isFullWidth: Bool
 
     @Environment(\.skeletonState) private var skeletonState
 

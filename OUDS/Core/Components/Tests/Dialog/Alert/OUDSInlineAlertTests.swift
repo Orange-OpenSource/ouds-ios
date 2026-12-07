@@ -20,10 +20,15 @@ struct OUDSInlineAlertTests {
 
     // MARK: - Default status
 
-    @Test("Inline alert default status must be neutral with an icon")
-    @MainActor func defaultStatusIsNeutralWithIcon() {
-        let neutralWithIcon = OUDSAlertStatus.neutral(image: OUDSImage(name: "ic_heart"))
-        #expect(neutralWithIcon.hasIcon, "Neutral status with a non-nil icon must report hasIcon as true")
+    @MainActor
+    @Test func initializerDefaults() {
+        for alert in [OUDSInlineAlert(label: "Alert"), OUDSInlineAlert(LocalizedStringKey("Alert"))] {
+            #expect(!alert.disableVoiceOverAnnouncement)
+            guard case .neutral(image: nil) = alert.status else {
+                Issue.record("Expected neutral status without an image")
+                continue
+            }
+        }
     }
 
     // MARK: - hasIcon per status (drives failable AlertLeadingIcon rendering)

@@ -151,10 +151,10 @@ public struct OUDSTag: View {
 
     // MARK: Stored Properties
 
-    private let appearance: Appearance
-    private let shape: Shape
-    private let size: Size
-    private let type: `Type`
+    let appearance: Appearance
+    let shape: Shape
+    let size: Size
+    let type: `Type`
 
     // MARK: - Configuration enums
 

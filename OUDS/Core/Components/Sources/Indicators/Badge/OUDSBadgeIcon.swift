@@ -74,7 +74,8 @@ public struct OUDSBadgeIcon: View {
     // MARK: - Properties
 
     private let accessibilityLabel: String
-    private let configuration: BadgeIconConfiguration
+
+    let configuration: BadgeIconConfiguration
 
     // MARK: - Configurations
 

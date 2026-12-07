@@ -96,8 +96,9 @@ public struct OUDSSkeleton<Shape: SwiftUI.Shape>: View {
 
     // MARK: - Properties
 
-    private let securityMargin: Bool
     private var shape: Shape
+
+    let securityMargin: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme

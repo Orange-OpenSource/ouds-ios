@@ -104,32 +104,32 @@ public struct OUDSRadioPicker<Tag>: View where Tag: Hashable {
 
     // MARK: - Properties
 
-    /// The tag of the selected radio button
-    var selection: Binding<Tag>
-
     /// The list of data to wrap in ``OUDSRadiooItem`` inside this picker
     private let radios: [OUDSRadioPickerData<Tag>]
 
+    /// The tag of the selected radio button
+    var selection: Binding<Tag>
+
     /// The type of layout the picker must have
-    private let placement: OUDSRadioPickerPlacement
+    let placement: OUDSRadioPickerPlacement
 
     /// Overrides any configuration applied to embedded ``OUDSRadioItem`` and forces them to apply the outlined layout
-    private let isOutlined: Bool
+    let isOutlined: Bool
 
     /// Overrides any configuration applied to embedded ``OUDSRadioItem`` and forces them to apply the reversed layout
-    private let isReversed: Bool
+    let isReversed: Bool
 
     /// Overrides any configuration applied to embedded ``OUDSRadioItem`` and forces them to error mode
-    private let isError: Bool
+    let isError: Bool
 
     /// Overrides any configuration applied to embedded ``OUDSRadioItem`` and forces them to read only mode
-    private let isReadOnly: Bool
+    let isReadOnly: Bool
 
     /// Overrides any configuration applied to embedded ``OUDSRadioItem`` and displays a divider (except for the last one)
-    private let hasDivider: Bool
+    let hasDivider: Bool
 
     /// The custom spacing to apply between items by user
-    private let customItemsSpacing: SpaceSemanticToken?
+    let customItemsSpacing: SpaceSemanticToken?
 
     @Environment(\.theme) private var theme
 

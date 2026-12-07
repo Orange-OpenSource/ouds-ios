@@ -174,8 +174,9 @@ public struct OUDSCheckboxItem: View {
 
     // NOTE: Do not forget to keep updated OUDSCheckboxPickerData
     @Binding private var isOn: Bool
-    private let layoutData: ControlItemLabel.LayoutData
-    private let action: (() -> Void)?
+
+    let layoutData: ControlItemLabel.LayoutData
+    let action: (() -> Void)?
 
     @Environment(\.isEnabled) private var isEnabled
 

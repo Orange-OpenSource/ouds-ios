@@ -68,10 +68,10 @@ public struct OUDSSwitch: View {
 
     // MARK: - Properties
 
-    @Binding var isOn: Bool
-
     private let accessibilityLabel: String
-    private let isReadOnly: Bool
+
+    @Binding var isOn: Bool
+    let isReadOnly: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
