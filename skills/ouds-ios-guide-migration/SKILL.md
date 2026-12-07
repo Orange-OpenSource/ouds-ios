@@ -96,6 +96,9 @@ grep -rnE 'OUDS(Heading|Label|Body)[[:space:]]*\(' --include="*.swift" .
 # Tag appearance default (v4.0.0) — review non-loading tags that omit appearance:.
 grep -rnE 'OUDSTag[[:space:]]*\(' --include="*.swift" .
 
+# PIN code input length default (v4.0.0) — review calls that omit length:.
+grep -rnE 'OUDSPinCodeInput[[:space:]]*\(' --include="*.swift" .
+
 # Breaking changes (v3.0.0)
 grep -rn \
   "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
@@ -1126,6 +1129,10 @@ To preserve the v3.3 appearance, pass `hasMarker: false` to `OUDSHeading` and `s
 ### Tag — muted appearance by default
 
 In v4.0.0, `OUDSTag` defaults to `.muted` instead of `.emphasized` for both `String` and `LocalizedStringKey` labels. Calls that omit `appearance:` still compile. To preserve the v3.3 appearance, pass `appearance: .emphasized` explicitly. Loading tags (`loadingLabel:` and `loadingKey:`) still use `.emphasized` and need no changes.
+
+### PIN code input — four characters by default
+
+In v4.0.0, `OUDSPinCodeInput` defaults to `length: .four` instead of `.six`. Calls that omit `length:` still compile, but the input now expects four characters. If the calling flow still expects six, pass `length: .six` explicitly: `OUDSPinCodeInput($pinCode, length: .six)`.
 
 ### List item and PIN code input — deprecated aliases removed
 

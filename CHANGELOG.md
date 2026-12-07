@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Default values and states for `tag` components (Orange-OpenSource/ouds-ios#1880)
+- Default length for `PIN code input` component (Orange-OpenSource/ouds-ios#1878)
+- Default appearance for `tag` component (Orange-OpenSource/ouds-ios#1880)
 - Default values and states for `typography` components: `heading`, `body`, `label` (Orange-OpenSource/ouds-ios#1881)
 - `alert` component tokens for `Sosh`, `Wireframe` themes (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
 - **BREAKING**: `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)

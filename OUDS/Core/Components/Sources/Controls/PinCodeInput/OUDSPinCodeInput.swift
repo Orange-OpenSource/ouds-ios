@@ -262,7 +262,7 @@ public struct OUDSPinCodeInput: View {
     ///
     /// - Parameters:
     ///   - value: A *binding* exposing the value written by the user when the last symbol has been put
-    ///   - length: The number of required symbols for the input, default set to *six*
+    ///   - length: The number of required symbols for the input, default set to *four*
     ///   - hiddenCharacters: Flag to hide or show the characters, by default set to `true`.
     ///   - helperText: A text to display below the PIN code input container, raw, localized or rich text, default set to *nil*
     ///   - isOutlined: If *true*, draw a thing stroke around the input, otherwise use a background to fill instead, default set to *false*
@@ -271,7 +271,7 @@ public struct OUDSPinCodeInput: View {
     ///
     /// - Since: 3.2.0
     public init(_ value: Binding<String>,
-                length: OUDSPinCodeInput.Length = .six, // TODO: v4 - Move to length of .four instead of .six (#1878)
+                length: OUDSPinCodeInput.Length = .four,
                 hiddenCharacters: Bool = true,
                 helperText: OUDSTextualContent? = nil,
                 isOutlined: Bool = false,

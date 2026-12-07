@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes `Tuning`, typography, and tag defaults.
+It removes deprecated list item and PIN code input token aliases, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, and PIN code input.
 
 ### Typography — new default values
 
@@ -58,6 +58,18 @@ OUDSTag(label: "Label", appearance: .emphasized)
 ```
 
 Loading tags (`loadingLabel:` and `loadingKey:`) are unchanged and still use `.emphasized`.
+
+### PIN code input — four characters by default
+
+`OUDSPinCodeInput` now defaults to `length: .four` instead of `.six`. Calls that omit `length:` still compile, but the input now expects four characters. If your app still expects a six-character code, pass `length: .six` explicitly:
+
+```swift
+// v3.3 — implicit .six
+OUDSPinCodeInput($pinCode)
+
+// v4 — keep the six-character input
+OUDSPinCodeInput($pinCode, length: .six)
+```
 
 ### List item and PIN code input tokens — deprecated aliases removed
 
