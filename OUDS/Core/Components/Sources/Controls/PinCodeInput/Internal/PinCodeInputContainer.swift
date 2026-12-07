@@ -217,11 +217,7 @@ struct PinCodeInputContainer: View {
         case .enabled:
             ""
         case let .error(message):
-            ", " + message
-        case let .richError(richMessage):
-            ", " + String(richMessage.characters)
-        case let .textualError(textualContent):
-            ", " + textualContent.rawValue
+            ", " + message.rawValue
         }
         return groupLabel + errorDescription
     }

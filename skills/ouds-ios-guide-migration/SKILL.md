@@ -869,8 +869,10 @@ The two initializers of `OUDSCheckboxItemIndeterminate` (label `String` / `Local
 
 ### OUDSPinCodeInput — unified initializer and `textualError` status
 
+> In v4.0.0, the deprecated overloads and error cases described below were removed, and `.textualError(message:)` was renamed `.error(message:)`.
+
 The three initializers of `OUDSPinCodeInput` (`helperText` `String?` / `AttributedString` / `helperText key: LocalizedStringKey` + `tableName:` + `bundle:`) are deprecated and replaced by one taking `helperText: OUDSTextualContent? = nil`.
-`Status.error(message: String)` and `Status.richError(message: AttributedString)` are deprecated and replaced by `Status.textualError(message: OUDSTextualContent)` (renamed `.error` in v4).
+`Status.error(message: String)` and `Status.richError(message: AttributedString)` are deprecated and replaced by `Status.textualError(message: OUDSTextualContent)` in v3.2.
 
 | Old (deprecated) | New (v3.2) |
 |---|---|
@@ -1153,7 +1155,19 @@ In v4.0.0, `OUDSTag` defaults to `.muted` instead of `.emphasized` for both `Str
 
 ### PIN code input — four characters by default
 
-In v4.0.0, `OUDSPinCodeInput` defaults to `length: .four` instead of `.six`. Calls that omit `length:` still compile, but the input now expects four characters. If the calling flow still expects six, pass `length: .six` explicitly: `OUDSPinCodeInput($pinCode, length: .six)`.
+In v4.0.0, `OUDSPinCodeInput` defaults to `length: .four` instead of `.six`. Calls to the remaining initializer that omit `length:` now expect four characters. If the calling flow still expects six, pass `length: .six` explicitly: `OUDSPinCodeInput($pinCode, length: .six)`.
+
+### PIN code input — deprecated initializers removed and error status unified
+
+The three `OUDSPinCodeInput` initializers deprecated in v3.2.0 are removed. Use `helperText: OUDSTextualContent?`: wrap `String` in `.raw(message)`, use `message.map(OUDSTextualContent.raw)` for `String?`, and wrap `AttributedString` in `.rich(message)`. For a localized key, use `helperText: .localized(key, tableName: table, bundle: bundle)` and move `tableName:` and `bundle:` into `.localized(...)`. String literals, `nil`, and omitted helper text need no conversion. Pass `length: .six` if the old initializer's six-character default is still required.
+
+`OUDSPinCodeInput.Status` now has only `.enabled` and `.error(message: OUDSTextualContent)`:
+
+- `.error(message: stringVariable)` → `.error(message: .raw(stringVariable))`; a string literal still works directly.
+- `.richError(message: attributedMessage)` → `.error(message: .rich(attributedMessage))`.
+- `.textualError(message: content)` → `.error(message: content)`; keep the existing raw, localized, or rich payload.
+
+Update switches over `OUDSPinCodeInput.Status` to match only `.enabled` and `.error(message:)`. Do not apply these changes to other components' status types.
 
 ### Standard and icon badges — extra small by default
 

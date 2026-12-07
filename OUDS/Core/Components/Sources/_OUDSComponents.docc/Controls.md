@@ -583,14 +583,14 @@ The library provides an `OUDSPinCodeInput` to let user provides PIN code or OTP 
 // The value with the code
 @State private var pinCode: String = ""
 
-// By default, the PIN code input displays only 6 boxes
+// By default, the PIN code input displays four boxes
 OUDSPinCodeInput($pinCode)
 
-// It can have also up 4 or 8 boxes, with an helper text
+// Select six or eight boxes explicitly, with optional helper text
 OUDSPinCodeInput($pinCode, length: .eight, helperText: "Enter your 8 secret digits")
 
 // The component can be used in error contexts
-OUDSPinCodeInput($pinCode, length: .six, status: .textualError(message: "The OTP code you entered is not correct"))
+OUDSPinCodeInput($pinCode, length: .six, status: .error(message: "The OTP code you entered is not correct"))
 
 // The helper text and the error message are OUDSTextualContent values: raw, localized or rich text
 OUDSPinCodeInput($pinCode, helperText: .localized("pin_helper", bundle: Bundle.module))

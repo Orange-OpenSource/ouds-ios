@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, and `OUDSPasswordInput`, and deprecated list item and PIN code input token aliases. It also consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, and `OUDSPinCodeInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -61,7 +61,7 @@ Loading tags (`loadingLabel:` and `loadingKey:`) are unchanged and still use `.e
 
 ### PIN code input — four characters by default
 
-`OUDSPinCodeInput` now defaults to `length: .four` instead of `.six`. Calls that omit `length:` still compile, but the input now expects four characters. If your app still expects a six-character code, pass `length: .six` explicitly:
+`OUDSPinCodeInput` now defaults to `length: .four` instead of `.six`. Calls to the remaining initializer that omit `length:` now expect four characters. If your app still expects a six-character code, pass `length: .six` explicitly:
 
 ```swift
 // v3.3 — implicit .six
@@ -70,6 +70,32 @@ OUDSPinCodeInput($pinCode)
 // v4 — keep the six-character input
 OUDSPinCodeInput($pinCode, length: .six)
 ```
+
+### PIN code input — deprecated initializers removed and error status unified
+
+v4.0.0 removes the three `OUDSPinCodeInput` initializers deprecated in [v3.2.0](#v300--v320). The remaining initializer takes `helperText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `helperText: message` (`message: String`) | `helperText: .raw(message)` |
+| `helperText: message` (`message: String?`) | `helperText: message.map(OUDSTextualContent.raw)` |
+| `helperText: message` (`message: AttributedString`) | `helperText: .rich(message)` |
+| `helperText: key, tableName: table, bundle: bundle` (`key: LocalizedStringKey`) | `helperText: .localized(key, tableName: table, bundle: bundle)` |
+| A string literal, `nil`, or omitted `helperText:` | Unchanged |
+
+The removed initializers defaulted to six characters. If an affected call still needs six characters, pass `length: .six` explicitly.
+
+`OUDSPinCodeInput.Status` now has only `.enabled` and `.error(message: OUDSTextualContent)`. The older `String` and `AttributedString` error cases are removed, and `.textualError(message:)` is renamed `.error(message:)`.
+
+| v3 status | v4 status |
+|---|---|
+| `.enabled` | Unchanged |
+| `.error(message: "Invalid code")` | Unchanged: the literal becomes `OUDSTextualContent` |
+| `.error(message: message)` (`message: String`) | `.error(message: .raw(message))` |
+| `.richError(message: message)` (`message: AttributedString`) | `.error(message: .rich(message))` |
+| `.textualError(message: content)` | `.error(message: content)` |
+
+Update switches over `Status` to handle `.enabled` and `.error(message:)`. The error payload is now `OUDSTextualContent` regardless of its format.
 
 ### Standard and icon badges — extra small by default
 
@@ -729,11 +755,13 @@ String literals, `nil` or omitted `errorText` still work as is, without warning.
 
 ### `OUDSPinCodeInput` — unified initializer and `textualError` status
 
+> In [v4.0.0](#v330--v400), the deprecated overloads and error cases described below were removed, and `.textualError(message:)` was renamed `.error(message:)`.
+
 The three initializers of `OUDSPinCodeInput` (`helperText` as `String`, `AttributedString`, or `LocalizedStringKey` with `helperText key:`, `tableName:` and `bundle:`)
 are deprecated and replaced by a single one taking `helperText: OUDSTextualContent? = nil`.
 
 The `OUDSPinCodeInput.Status` cases `.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by
-`.textualError(message: OUDSTextualContent)`. In v4, `.textualError` will be renamed `.error`.
+`.textualError(message: OUDSTextualContent)` in v3.2.
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.
 
