@@ -909,6 +909,8 @@ The four initializers of `OUDSTextInput` (label `String` / `LocalizedStringKey` 
 
 ### OUDSPasswordInput — unified initializers with `OUDSTextualContent`
 
+> The deprecated overloads described below were removed in v4.0.0.
+
 The four initializers of `OUDSPasswordInput` (label `String` / `LocalizedStringKey` × `helperText` `String?` / `AttributedString`) are deprecated and replaced by two taking `helperText: OUDSTextualContent? = nil`.
 Its `status` is `OUDSTextInput.Status`: use `.textualError(message:)` (see the `OUDSTextInput` section).
 
@@ -1188,6 +1190,16 @@ v4.0.0 removes the error-text overloads deprecated in v3.2.0: four on `OUDSCheck
 - `AttributedString` (`OUDSCheckboxItem` only) → `errorText: .rich(message)`.
 
 String literals, `nil`, and omitted error text still work unchanged.
+
+### Password input — deprecated helper text initializers removed
+
+v4.0.0 removes the four `OUDSPasswordInput` overloads deprecated in v3.2.0 that took `String?` or `AttributedString` as `helperText:`. Use the `helperText: OUDSTextualContent?` initializers for both plain and localized labels:
+
+- `String` variable → `helperText: .raw(message)`.
+- `String?` variable → `helperText: message.map(OUDSTextualContent.raw)` to preserve `nil`.
+- `AttributedString` → `helperText: .rich(message)`.
+
+String literals, `nil`, and omitted helper text still work unchanged. This removal does not change `status:`.
 
 ### List item and PIN code input — deprecated aliases removed
 
