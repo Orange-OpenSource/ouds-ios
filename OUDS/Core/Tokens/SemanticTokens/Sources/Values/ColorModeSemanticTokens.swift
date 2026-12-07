@@ -68,8 +68,8 @@ public protocol ColorModeSemanticTokens {
 
     // MARK: - On Overlay
 
-    var onOverlayModalLight: ColorModeSemanticToken { get }
-    var onOverlayModalDark: ColorModeSemanticToken { get }
+    var onOverlaySurfaceLight: ColorModeSemanticToken { get }
+    var onOverlaySurfaceDark: ColorModeSemanticToken { get }
     var onOverlayDropdownLight: ColorModeSemanticToken { get }
     var onOverlayDropdownDark: ColorModeSemanticToken { get }
     var onOverlayTooltipLight: ColorModeSemanticToken { get }

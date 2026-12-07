@@ -15,8 +15,6 @@
 @testable import OUDSThemesOrangeCompact
 import Testing
 
-// swiftlint:disable force_cast
-
 /// Check if the theme has the default configuration and okens providers with the expected types.
 struct OrangeCompactThemeTests {
 
@@ -50,8 +48,8 @@ struct OrangeCompactThemeTests {
     }
 
     @Test func defaultColorModeSemanticTokensProvider() throws {
-        #expect(theme.colorModes is OrangeCompactThemeColorModeSemanticTokensProvider)
-        #expect((theme.colorModes as! OrangeCompactThemeColorModeSemanticTokensProvider).colors is OrangeCompactThemeColorSemanticTokensProvider)
+        let provider = try #require(theme.colorModes as? OrangeCompactThemeColorModeSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
     }
 
     @Test func defaultColorChartsSemanticTokensProvider() throws {
@@ -87,118 +85,225 @@ struct OrangeCompactThemeTests {
     }
 
     @Test func defaultSizeSemanticTokensProvider() throws {
-        #expect(theme.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        let provider = try #require(theme.sizes as? OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultSpaceSemanticTokensProvider() throws {
-        #expect(theme.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        let provider = try #require(theme.spaces as? OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     // MARK: - Tests - Component tokens providers
 
     @Test func defaultAccordionComponentTokensProvider() throws {
-        #expect(theme.accordion is OrangeCompactThemeAccordionComponentTokensProvider)
+        let provider = try #require(theme.accordion as? OrangeCompactThemeAccordionComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultAlertComponentTokensProvider() throws {
-        #expect(theme.alert is OrangeCompactThemeAlertComponentTokensProvider)
+        let provider = try #require(theme.alert as? OrangeCompactThemeAlertComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultBadgeComponentTokensProvider() throws {
-        #expect(theme.badge is OrangeCompactThemeBadgeComponentTokensProvider)
+        let provider = try #require(theme.badge as? OrangeCompactThemeBadgeComponentTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultBarComponentTokensProvider() throws {
-        #expect(theme.bar is OrangeCompactThemeBarComponentTokensProvider)
+        let provider = try #require(theme.bar as? OrangeCompactThemeBarComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.opacities is OrangeCompactThemeOpacitySemanticTokensProvider)
+        #expect(provider.effects is OrangeCompactThemeEffectSemanticTokensProvider)
     }
 
     @Test func defaultBulletListComponentTokensProvider() throws {
-        #expect(theme.bulletList is OrangeCompactThemeBulletListComponentTokensProvider)
+        let provider = try #require(theme.bulletList as? OrangeCompactThemeBulletListComponentTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultButtonComponentTokensProvider() throws {
-        #expect(theme.button is OrangeCompactThemeButtonComponentTokensProvider)
+        let provider = try #require(theme.button as? OrangeCompactThemeButtonComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultCardComponentTokensProvider() throws {
-        #expect(theme.card is OrangeCompactThemeCardComponentTokensProvider)
+        let provider = try #require(theme.card as? OrangeCompactThemeCardComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
     }
 
     @Test func defaultCheckboxComponentTokensProvider() throws {
-        #expect(theme.checkbox is OrangeCompactThemeCheckboxComponentTokensProvider)
+        let provider = try #require(theme.checkbox as? OrangeCompactThemeCheckboxComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
     }
 
     @Test func defaultChipComponentTokensProvider() throws {
-        #expect(theme.chip is OrangeCompactThemeChipComponentTokensProvider)
+        let provider = try #require(theme.chip as? OrangeCompactThemeChipComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultContainedTabsComponentTokensProvider() throws {
-        #expect(theme.containedTabs is OrangeCompactThemeContainedTabsComponentTokensProvider)
+        let provider = try #require(theme.containedTabs as? OrangeCompactThemeContainedTabsComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.opacities is OrangeCompactThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
+        #expect(provider.elevations is OrangeCompactThemeElevationSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultDividerComponentTokensProvider() throws {
-        #expect(theme.divider is OrangeCompactThemeDividerComponentTokensProvider)
+        let provider = try #require(theme.divider as? OrangeCompactThemeDividerComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
     }
 
     @Test func defaultIconComponentTokensProvider() throws {
-        #expect(theme.icon is OrangeCompactThemeIconComponentTokensProvider)
+        let provider = try #require(theme.icon as? OrangeCompactThemeIconComponentTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
     }
 
     @Test func defaultLineTabsComponentTokensProvider() throws {
-        #expect(theme.lineTabs is OrangeCompactThemeLineTabsComponentTokensProvider)
+        let provider = try #require(theme.lineTabs as? OrangeCompactThemeLineTabsComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.opacities is OrangeCompactThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultLinkComponentTokensProvider() throws {
-        #expect(theme.link is OrangeCompactThemeLinkComponentTokensProvider)
+        let provider = try #require(theme.link as? OrangeCompactThemeLinkComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultPinCodeInputComponentTokensProvider() throws {
-        #expect(theme.pinCodeInput is OrangeCompactThemePinCodeInputComponentTokensProvider)
+        let provider = try #require(theme.pinCodeInput as? OrangeCompactThemePinCodeInputComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultProgressIndicatorComponentTokensProvider() throws {
-        #expect(theme.progressIndicator is OrangeCompactThemeProgressIndicatorComponentTokensProvider)
+        let provider = try #require(theme.progressIndicator as? OrangeCompactThemeProgressIndicatorComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultQuantityInputComponentTokensProvider() throws {
-        #expect(theme.quantityInput is OrangeCompactThemeQuantityInputComponentTokensProvider)
+        let provider = try #require(theme.quantityInput as? OrangeCompactThemeQuantityInputComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultRadioButtonComponentTokensProvider() throws {
-        #expect(theme.radioButton is OrangeCompactThemeRadioButtonComponentTokensProvider)
+        let provider = try #require(theme.radioButton as? OrangeCompactThemeRadioButtonComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
     }
 
     @Test func defaultSelectInputComponentTokensProvider() throws {
-        #expect(theme.selectInput is OrangeCompactThemeSelectInputComponentTokensProvider)
+        let provider = try #require(theme.selectInput as? OrangeCompactThemeSelectInputComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultSkeletonComponentTokensProvider() throws {
-        #expect(theme.skeleton is OrangeCompactThemeSkeletonComponentTokensProvider)
+        let provider = try #require(theme.skeleton as? OrangeCompactThemeSkeletonComponentTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
     }
 
     @Test func defaultSwitchComponentTokensProvider() throws {
-        #expect(theme.switch is OrangeCompactThemeSwitchComponentTokensProvider)
+        let provider = try #require(theme.switch as? OrangeCompactThemeSwitchComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.opacities is OrangeCompactThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultTagComponentTokensProvider() throws {
-        #expect(theme.tag is OrangeCompactThemeTagComponentTokensProvider)
+        let provider = try #require(theme.tag as? OrangeCompactThemeTagComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultInputTagComponentTokensProvider() throws {
-        #expect(theme.inputTag is OrangeCompactThemeInputTagComponentTokensProvider)
+        let provider = try #require(theme.inputTag as? OrangeCompactThemeInputTagComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
     }
 
     @Test func defaultTextAreaButtonComponentTokensProvider() throws {
-        #expect(theme.textArea is OrangeCompactThemeTextAreaComponentTokensProvider)
+        let provider = try #require(theme.textArea as? OrangeCompactThemeTextAreaComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
     }
 
     @Test func defaultTextInputComponentTokensProvider() throws {
-        #expect(theme.textInput is OrangeCompactThemeTextInputComponentTokensProvider)
+        let provider = try #require(theme.textInput as? OrangeCompactThemeTextInputComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultTypographyComponentTokensProvider() throws {
-        #expect(theme.typography is OrangeCompactThemeTypographyComponentTokensProvider)
+        let provider = try #require(theme.typography as? OrangeCompactThemeTypographyComponentTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+    }
+
+    @Test func defaultAlertMessageComponentTokensProvider() throws {
+        let provider = try #require(theme.alertMessage as? OrangeCompactThemeAlertMessageComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+    }
+
+    @Test func defaultCategoricalTagComponentTokensProvider() throws {
+        let provider = try #require(theme.categoricalTag as? OrangeCompactThemeCategoricalTagComponentTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+    }
+
+    @Test func defaultListItemComponentTokensProvider() throws {
+        let provider = try #require(theme.listItem as? OrangeCompactThemeListItemComponentTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is OrangeCompactThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is OrangeCompactThemeSpaceSemanticTokensProvider)
+        #expect(provider.opacities is OrangeCompactThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
+    }
+
+    @Test func defaultToastComponentTokensProvider() throws {
+        let provider = try #require(theme.toast as? OrangeCompactThemeToastComponentTokensProvider)
+        #expect(provider.borders is OrangeCompactThemeBorderSemanticTokensProvider)
+        #expect(provider.dimensions is OrangeCompactThemeDimensionSemanticTokensProvider)
+        #expect(provider.sizes is OrangeCompactThemeSizeSemanticTokensProvider)
     }
 }
-
-// swiftlint:enable force_cast

@@ -6,7 +6,7 @@ license: MIT
 
 # Skill: ouds-ios-guide-migration
 
-Covers breaking changes and deprecated symbols; do not describe v3.3.0 or v3.4.0 as already released.
+Covers breaking changes and deprecated symbols. v4.0.0 follows v3.3.0 directly; there is no intermediate release.
 For full before/after examples, refer to `MIGRATION.md` in the project root.
 
 ---
@@ -25,8 +25,8 @@ For full before/after examples, refer to `MIGRATION.md` in the project root.
 | v2.2.0 → v2.3.0 | Low | `OUDSIcon` → `OUDSImage`; all `icon: Image` + `flipIcon` + `renderingMode` params replaced by `OUDSImage` |
 | v2.3.0 → v3.0.0 | High | Button/tag/link component token renames (add `Default` suffix); `icon.colorContentDefault` removed; `theme.controlItem` → `theme.listItem`; `OUDSLink.Indicator.back` → `.previous`; `OUDSChipPickerData.Layout.icon(icon:…)` → `.image(image:)`; `.textAndIcon` → `.textAndImage`; alert status `.neutral(icon:)`/`.accent(icon:)` → `(image:)`; `OUDSBadgeIcon` status `.neutral(icon:flipped:renderingMode:)`/`.accent(…)` → `(image: OUDSImage)`; `forceOUDSLegacyTabBar` → `forceOUDSLegacyLayout`; `OUDSLegacyTabBarModifier` → `OUDSLegacyLayoutModifier`; `OUDSButton.Style.loading` → `.loading()`; `OUDSTag` `hasLoader:` removed → use `loadingLabel:`/`loadingKey:` inits, now with optional `progress:` |
 | v3.0.0 → v3.2.0 | Low | `OUDSListItemData` — all 6 String/`AttributedString` initializers deprecated; new unified initializers `init(label: Label, …)` / `init(label: some View, accessibilityLabel:, …)` taking `OUDSListItemData.Label` + `OUDSTextualContent` (`.raw` / `.localized` / `.rich`) for `description` / `overline` / `extraLabel` / `helperText`. `OUDSTextualContent` becomes `public @frozen`; both it and `Label` conform to `ExpressibleByStringLiteral`. `Label.text` deprecated in favor of new `Label.textual(OUDSTextualContent, isBold:)`. `OUDSBulletList.Item` — `String` / `AttributedString` / `LocalizedStringKey` initializers deprecated; new `init(_: OUDSTextualContent, …)`. `OUDSTextArea` — `HelperText.plain` / `.rich` deprecated in favor of `.textual(OUDSTextualContent)`; `Status.error(message:)` / `.richError(message:)` deprecated in favor of `.textualError(message: OUDSTextualContent)`. `OUDSPasswordInput` — 4 initializers (`helperText` `String?` / `AttributedString`) deprecated; 2 new initializers taking `helperText: OUDSTextualContent?`. `OUDSTextInput` — 4 initializers (`helperText` `String?` / `AttributedString`) deprecated; 2 new initializers taking `helperText: OUDSTextualContent?`; `Status.error(message:)` / `.richError(message:)` deprecated in favor of `.textualError(message:)` (also used by `OUDSPasswordInput`). `OUDSPinCodeInput` — 3 initializers (`helperText` `String?` / `AttributedString` / `helperText key: LocalizedStringKey`) deprecated; 1 new initializer taking `helperText: OUDSTextualContent?`; `Status.error(message:)` / `.richError(message:)` deprecated in favor of `.textualError(message: OUDSTextualContent)`. `OUDSCheckboxItemIndeterminate` — 2 initializers (`errorText: String?`) deprecated; 2 new initializers taking `errorText: OUDSTextualContent?`. `OUDSSwitchItem`, `OUDSCheckboxItem` and `OUDSRadioItem` — 4 initializers each (`errorText` `String?` / `AttributedString`) deprecated; 2 new initializers each taking `errorText: OUDSTextualContent?`. `OUDSAlertMessage` — 8 initializers (`String` / `AttributedString` `description`, `[String]` / `[AttributedString]` `bulletList`) deprecated; 2 new initializers (`label:` / `_ key:`) taking `description: OUDSTextualContent?` and `bulletList: [OUDSTextualContent]`. |
-| v3.2.0 → v3.3.0 (upcoming) | Medium | Semantic colors: `contentStatusInverse*` and `opacityTransparentInverse*` removed (internal to Figma); non-inverse `opacityTransparent*` unchanged; `overlayFloating*` → `overlaySticky*` with deprecated aliases. List item `colorBgBadgeSafetyArea` → `colorBadgeSafetyArea`. PIN code input `sizeMinWidth` → `sizeMinWidthDigitInput`, `sizeMaxWidth` → `sizeMaxWidthDigitInput` (deprecated aliases retained; update custom overrides). Text input `spacePaddingBlockTopHelperText` → `spacePaddingBlockHelperText`, `spacePaddingInlineTrailingAction` → `spacePaddingInlineLeadingTrailingAction` (old names deprecated in the protocol). Icon `colorContentStatusWarningInverseInternalShape` and `colorContentStatusWarningInverseExternalShape` removed; no automatic replacement. Raw font `FontRawTokens.familyMonospaceMonaco` removed, not deprecated; no automatic replacement. `OUDSNavigationLink` — `init(title:…)` and `init(_ key: LocalizedStringKey, …)` deprecated; new `init(data: OUDSListItemData, indicatorType:leading:trailing:style:destination:)` with the same content options as `OUDSNavigationListItem`. |
-| v3.3.0 → v3.4.0 (upcoming) | Low | `Tuning` properties renamed (old ones deprecated, removed in v4): `hasRoundedTextInputs` → `hasRoundedInputs`, `hasRoundedAlertMessages` → `hasRoundedAlerts`, `hasRoundedListItems` → `hasRoundedCardItems` (`hasRoundedButtons` and `hasRoundedProgressIndicators` unchanged). New `hasRoundedChatInputs` and `hasRoundedModals`. `Tuning.init` labels unchanged. Predefined tunings changed: `OrangeFrance` rounds chat input (≠ `default`), `OrangeBusiness`/`Sosh`/`Wireframe` = `allRounded`. `OrangeTheme`/`OrangeCompactTheme` default tuning is now `Tuning.OrangeFrance`. |
+| v3.2.0 → v3.3.0 | Medium | Semantic colors: `contentStatusInverse*` and `opacityTransparentInverse*` removed (internal to Figma); non-inverse `opacityTransparent*` unchanged; `overlayFloating*` → `overlaySticky*` with deprecated aliases. List item `colorBgBadgeSafetyArea` → `colorBadgeSafetyArea`. PIN code input `sizeMinWidth` → `sizeMinWidthDigitInput`, `sizeMaxWidth` → `sizeMaxWidthDigitInput` (deprecated aliases retained; update custom overrides). Text input `spacePaddingBlockTopHelperText` → `spacePaddingBlockHelperText`, `spacePaddingInlineTrailingAction` → `spacePaddingInlineLeadingTrailingAction` (old names deprecated in the protocol). Icon `colorContentStatusWarningInverseInternalShape` and `colorContentStatusWarningInverseExternalShape` removed; no automatic replacement. Raw font `FontRawTokens.familyMonospaceMonaco` removed, not deprecated; no automatic replacement. `OUDSNavigationLink` — `init(title:…)` and `init(_ key: LocalizedStringKey, …)` deprecated; new `init(data: OUDSListItemData, indicatorType:leading:trailing:style:destination:)` with the same content options as `OUDSNavigationListItem`. |
+| v3.3.0 → v4.0.0 (upcoming) | High | Removed v3.3 aliases: list item `colorBgBadgeSafetyArea`, PIN code input `sizeMinWidth` / `sizeMaxWidth`, and semantic colors `overlayFloating*`. Semantic colors `overlayModalSheet*` and `overlaySticky*` deprecated without replacement. Switch cursor width and height tokens removed and replaced by `sizeCursorSelected` / `sizeCursorUnselected`. Overlay color modes `onOverlayModal` / `Light` / `Dark` renamed to `onOverlaySurface` / `Light` / `Dark`. `Tuning` property renames, new properties and changes to predefined and default tunings (details below). |
 
 ---
 
@@ -43,13 +43,14 @@ For full before/after examples, refer to `MIGRATION.md` in the project root.
 ## Detection grep commands
 
 ```bash
-# Token rename and removals (v3.3.0 — upcoming).
+# List item alias (renamed in v3.3.0, removed in v4.0.0) and icon token removals (v3.3.0).
 # Search consuming application sources, not the OUDS library's deprecated alias declarations.
 grep -rnE \
   'colorBgBadgeSafetyArea|colorContentStatusWarningInverseInternalShape|colorContentStatusWarningInverseExternalShape' \
   --include="*.swift" .
 
-# PIN code input width renames (v3.3.0) — exclude the new names and other components.
+# PIN code input width renames (v3.3.0; aliases removed in v4.0.0).
+# Exclude the new names and other components.
 grep -rnE \
   'pinCodeInput[.]size(Min|Max)Width([^[:alnum:]_]|$)' \
   --include="*.swift" .
@@ -73,7 +74,19 @@ grep -rnF 'familyMonospaceMonaco' --include="*.swift" .
 # Deprecated OUDSNavigationLink initializers (v3.3.0) — title: or LocalizedStringKey as first argument.
 grep -rnE 'OUDSNavigationLink[(](title:|"|_ )' --include="*.swift" .
 
-# Deprecated Tuning properties (v3.4.0) — read access; Tuning.init labels are unchanged.
+# Removed switch cursor size tokens (v4.0.0) — exclude the pressed-state widths.
+grep -rnE 'size(Width|Height)Cursor(Unselected|Selected)([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+
+# Renamed overlay color mode tokens (v4.0.0), including custom provider declarations.
+grep -rnE '(^|[^[:alnum:]_])onOverlayModal(Light|Dark)?([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+
+# Removed or deprecated semantic overlay color tokens (v4.0.0).
+grep -rnE '(^|[^[:alnum:]_])overlay(Floating|ModalSheet|Sticky)(Light|Dark)?([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+
+# Deprecated Tuning properties (v4.0.0) — read access; Tuning.init labels are unchanged.
 grep -rnE '[.]hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_:]|$)' \
   --include="*.swift" .
 
@@ -1096,9 +1109,50 @@ swift test
 
 ---
 
-## v3.3.0 → v3.4.0
+## v3.3.0 → v4.0.0
 
-`Tuning` property renames (the old ones are deprecated, removed in v4). Only **reading** changes; `hasRoundedButtons` and `hasRoundedProgressIndicators` are unchanged, and `Tuning.init` parameter labels stay the same until v4.
+### List item and PIN code input — deprecated aliases removed
+
+| Removed in v4.0.0 | Use instead (available since v3.3.0) |
+|---|---|
+| `theme.listItem.colorBgBadgeSafetyArea` | `theme.listItem.colorBadgeSafetyArea` |
+| `theme.pinCodeInput.sizeMinWidth` | `theme.pinCodeInput.sizeMinWidthDigitInput` |
+| `theme.pinCodeInput.sizeMaxWidth` | `theme.pinCodeInput.sizeMaxWidthDigitInput` |
+
+Update usages, custom provider declarations/overrides and tests. No action is needed if you already use the new names. Scope the width renames to PIN code input; other components still use `sizeMinWidth` and `sizeMaxWidth`.
+
+### Switch — unified cursor size tokens
+
+| Removed in v4.0.0 | Use instead |
+|---|---|
+| `theme.switch.sizeWidthCursorSelected`, `theme.switch.sizeHeightCursorSelected` | `theme.switch.sizeCursorSelected` |
+| `theme.switch.sizeWidthCursorUnselected`, `theme.switch.sizeHeightCursorUnselected` | `theme.switch.sizeCursorUnselected` |
+
+This applies to both Switch and Switch item. Update usages, custom provider declarations/overrides and tests. If the previous width and height differed, choose one size per selection state. `sizeWidthCursorSelectedPressed` and `sizeWidthCursorUnselectedPressed` are unchanged.
+
+### Overlay color mode tokens — `onOverlayModal` → `onOverlaySurface`
+
+| Before (v3.3.0) | After (v4.0.0) |
+|---|---|
+| `theme.colorModes.onOverlayModal` | `theme.colorModes.onOverlaySurface` |
+| `theme.colorModes.onOverlayModalLight` | `theme.colorModes.onOverlaySurfaceLight` |
+| `theme.colorModes.onOverlayModalDark` | `theme.colorModes.onOverlaySurfaceDark` |
+
+Update usages, custom color mode provider declarations/overrides and tests. This rename only affects `theme.colorModes`.
+
+### Semantic overlay colors — removed aliases and deprecations
+
+| Status in v4.0.0 | Tokens in `theme.colors` |
+|---|---|
+| Removed | `overlayFloating`, `overlayFloatingLight`, `overlayFloatingDark` |
+| Deprecated without replacement | `overlayModalSheet`, `overlayModalSheetLight`, `overlayModalSheetDark` |
+| Deprecated without replacement | `overlaySticky`, `overlayStickyLight`, `overlayStickyDark` |
+
+`overlaySticky*` was the replacement for `overlayFloating*` in v3.3.0 only. Review usages and custom provider overrides: do not recommend `overlaySticky*` as a replacement in v4.0.0. There is no recommended drop-in replacement, and `theme.colorModes.onOverlaySurface` is not a color token.
+
+### `Tuning` — renamed and new properties
+
+Read `Tuning` properties using the new names. The old properties are deprecated. `hasRoundedButtons`, `hasRoundedProgressIndicators` and the existing `Tuning.init` parameter labels are unchanged.
 
 | Deprecated | New |
 |---|---|

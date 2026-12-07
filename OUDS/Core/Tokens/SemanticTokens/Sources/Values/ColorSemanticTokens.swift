@@ -298,13 +298,20 @@ public protocol ColorSemanticTokens {
     var overlayDragLight: ColorSemanticToken { get }
     var overlayDragDark: ColorSemanticToken { get }
 
+    var overlaySurfaceDark: ColorSemanticToken { get }
+    var overlaySurfaceLight: ColorSemanticToken { get }
+
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
     var overlayModalSheetLight: ColorSemanticToken { get }
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
     var overlayModalSheetDark: ColorSemanticToken { get }
 
     var overlayBackdropLight: ColorSemanticToken { get }
     var overlayBackdropDark: ColorSemanticToken { get }
 
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
     var overlayStickyLight: ColorSemanticToken { get }
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
     var overlayStickyDark: ColorSemanticToken { get }
 
     // MARK: - Color - Surface
@@ -493,13 +500,6 @@ public protocol ColorSemanticTokens {
     var colorAiTertiaryDark: ColorSemanticToken { get }
     var colorAiQuaternaryLight: ColorSemanticToken { get }
     var colorAiQuaternaryDark: ColorSemanticToken { get }
-
-    // MARK: - Deprecated (since tokens library v2.8)
-
-    @available(*, deprecated, renamed: "overlayStickyLight", message: "See MIGRATION.md v3.3.0.")
-    var overlayFloatingLight: ColorSemanticToken { get }
-    @available(*, deprecated, renamed: "overlayStickyDark", message: "See MIGRATION.md v3.3.0.")
-    var overlayFloatingDark: ColorSemanticToken { get }
 }
 
 // swiftlint:enable missing_docs

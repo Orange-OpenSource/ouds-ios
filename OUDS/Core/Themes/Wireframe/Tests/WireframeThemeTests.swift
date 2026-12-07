@@ -55,8 +55,8 @@ struct WireframeThemeTests {
     }
 
     @Test func defaultColorModeSemanticTokensProvider() throws {
-        #expect(theme.colorModes is WireframeThemeColorModeSemanticTokensProvider)
-        #expect(try #require((theme.colorModes as? WireframeThemeColorModeSemanticTokensProvider)?.colors) is WireframeThemeColorSemanticTokensProvider)
+        let provider = try #require(theme.colorModes as? WireframeThemeColorModeSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
     }
 
     @Test func defaultColorChartsSemanticTokensProvider() {
@@ -91,121 +91,224 @@ struct WireframeThemeTests {
         #expect(theme.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultSizeSemanticTokensProvider() {
-        #expect(theme.sizes is WireframeThemeSizeSemanticTokensProvider)
+    @Test func defaultSizeSemanticTokensProvider() throws {
+        let provider = try #require(theme.sizes as? WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultSpaceSemanticTokensProvider() {
-        #expect(theme.spaces is WireframeThemeSpaceSemanticTokensProvider)
+    @Test func defaultSpaceSemanticTokensProvider() throws {
+        let provider = try #require(theme.spaces as? WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
     // MARK: - Tests - Component tokens providers
 
     @Test func defaultAccordionComponentTokensProvider() throws {
-        #expect(theme.accordion is WireframeThemeAccordionComponentTokensProvider)
+        let provider = try #require(theme.accordion as? WireframeThemeAccordionComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultAlertComponentTokensProvider() {
-        #expect(theme.alert is WireframeThemeAlertComponentTokensProvider)
+    @Test func defaultAlertComponentTokensProvider() throws {
+        let provider = try #require(theme.alert as? WireframeThemeAlertComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultBadgeComponentTokensProvider() {
-        #expect(theme.badge is WireframeThemeBadgeComponentTokensProvider)
+    @Test func defaultBadgeComponentTokensProvider() throws {
+        let provider = try #require(theme.badge as? WireframeThemeBadgeComponentTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultBarComponentTokensProvider() {
-        #expect(theme.bar is WireframeThemeBarComponentTokensProvider)
+    @Test func defaultBarComponentTokensProvider() throws {
+        let provider = try #require(theme.bar as? WireframeThemeBarComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.opacities is WireframeThemeOpacitySemanticTokensProvider)
+        #expect(provider.effects is WireframeThemeEffectSemanticTokensProvider)
     }
 
-    @Test func defaultBulletListComponentTokensProvider() {
-        #expect(theme.bulletList is WireframeThemeBulletListComponentTokensProvider)
+    @Test func defaultBulletListComponentTokensProvider() throws {
+        let provider = try #require(theme.bulletList as? WireframeThemeBulletListComponentTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultButtonComponentTokensProvider() {
-        #expect(theme.button is WireframeThemeButtonComponentTokensProvider)
+    @Test func defaultButtonComponentTokensProvider() throws {
+        let provider = try #require(theme.button as? WireframeThemeButtonComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultCardComponentTokensProvider() {
-        #expect(theme.card is WireframeThemeCardComponentTokensProvider)
+    @Test func defaultCardComponentTokensProvider() throws {
+        let provider = try #require(theme.card as? WireframeThemeCardComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
     }
 
-    @Test func defaultCheckboxComponentTokensProvider() {
-        #expect(theme.checkbox is WireframeThemeCheckboxComponentTokensProvider)
+    @Test func defaultCheckboxComponentTokensProvider() throws {
+        let provider = try #require(theme.checkbox as? WireframeThemeCheckboxComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
     }
 
-    @Test func defaultChipComponentTokensProvider() {
-        #expect(theme.chip is WireframeThemeChipComponentTokensProvider)
+    @Test func defaultChipComponentTokensProvider() throws {
+        let provider = try #require(theme.chip as? WireframeThemeChipComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultContainedTabsComponentTokensProvider() {
-        #expect(theme.containedTabs is WireframeThemeContainedTabsComponentTokensProvider)
+    @Test func defaultContainedTabsComponentTokensProvider() throws {
+        let provider = try #require(theme.containedTabs as? WireframeThemeContainedTabsComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.opacities is WireframeThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
+        #expect(provider.elevations is WireframeThemeElevationSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultDividerComponentTokensProvider() {
-        #expect(theme.divider is WireframeThemeDividerComponentTokensProvider)
+    @Test func defaultDividerComponentTokensProvider() throws {
+        let provider = try #require(theme.divider as? WireframeThemeDividerComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
     }
 
-    @Test func defaultListItemComponentTokensProvider() {
-        #expect(theme.listItem is WireframeThemeListItemComponentTokensProvider)
+    @Test func defaultListItemComponentTokensProvider() throws {
+        let provider = try #require(theme.listItem as? WireframeThemeListItemComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.opacities is WireframeThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultIconComponentTokensProvider() {
-        #expect(theme.icon is WireframeThemeIconComponentTokensProvider)
+    @Test func defaultIconComponentTokensProvider() throws {
+        let provider = try #require(theme.icon as? WireframeThemeIconComponentTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
     }
 
-    @Test func defaultLineTabsComponentTokensProvider() {
-        #expect(theme.lineTabs is WireframeThemeLineTabsComponentTokensProvider)
+    @Test func defaultLineTabsComponentTokensProvider() throws {
+        let provider = try #require(theme.lineTabs as? WireframeThemeLineTabsComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.opacities is WireframeThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultLinkComponentTokensProvider() {
-        #expect(theme.link is WireframeThemeLinkComponentTokensProvider)
+    @Test func defaultLinkComponentTokensProvider() throws {
+        let provider = try #require(theme.link as? WireframeThemeLinkComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultPinCodeInputComponentTokensProvider() {
-        #expect(theme.pinCodeInput is WireframeThemePinCodeInputComponentTokensProvider)
+    @Test func defaultPinCodeInputComponentTokensProvider() throws {
+        let provider = try #require(theme.pinCodeInput as? WireframeThemePinCodeInputComponentTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultProgressIndicatorComponentTokensProvider() {
-        #expect(theme.progressIndicator is WireframeThemeProgressIndicatorComponentTokensProvider)
+    @Test func defaultProgressIndicatorComponentTokensProvider() throws {
+        let provider = try #require(theme.progressIndicator as? WireframeThemeProgressIndicatorComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultQuantityInputComponentTokensProvider() {
-        #expect(theme.quantityInput is WireframeThemeQuantityInputComponentTokensProvider)
+    @Test func defaultQuantityInputComponentTokensProvider() throws {
+        let provider = try #require(theme.quantityInput as? WireframeThemeQuantityInputComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultRadioButtonComponentTokensProvider() {
-        #expect(theme.radioButton is WireframeThemeRadioButtonComponentTokensProvider)
+    @Test func defaultRadioButtonComponentTokensProvider() throws {
+        let provider = try #require(theme.radioButton as? WireframeThemeRadioButtonComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
     }
 
-    @Test func defaultSelectInputComponentTokensProvider() {
-        #expect(theme.selectInput is WireframeThemeSelectInputComponentTokensProvider)
+    @Test func defaultSelectInputComponentTokensProvider() throws {
+        let provider = try #require(theme.selectInput as? WireframeThemeSelectInputComponentTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultSkeletonComponentTokensProvider() {
-        #expect(theme.skeleton is WireframeThemeSkeletonComponentTokensProvider)
+    @Test func defaultSkeletonComponentTokensProvider() throws {
+        let provider = try #require(theme.skeleton as? WireframeThemeSkeletonComponentTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
     }
 
-    @Test func defaultSwitchComponentTokensProvider() {
-        #expect(theme.switch is WireframeThemeSwitchComponentTokensProvider)
+    @Test func defaultSwitchComponentTokensProvider() throws {
+        let provider = try #require(theme.switch as? WireframeThemeSwitchComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.opacities is WireframeThemeOpacitySemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultTagComponentTokensProvider() {
-        #expect(theme.tag is WireframeThemeTagComponentTokensProvider)
+    @Test func defaultTagComponentTokensProvider() throws {
+        let provider = try #require(theme.tag as? WireframeThemeTagComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
-    @Test func defaultInputTagComponentTokensProvider() {
-        #expect(theme.inputTag is WireframeThemeInputTagComponentTokensProvider)
+    @Test func defaultInputTagComponentTokensProvider() throws {
+        let provider = try #require(theme.inputTag as? WireframeThemeInputTagComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
     }
 
-    @Test func defaultTextAreaButtonComponentTokensProvider() {
-        #expect(theme.textArea is WireframeThemeTextAreaComponentTokensProvider)
+    @Test func defaultTextAreaButtonComponentTokensProvider() throws {
+        let provider = try #require(theme.textArea as? WireframeThemeTextAreaComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
     }
 
-    @Test func defaultTextInputComponentTokensProvider() {
-        #expect(theme.textInput is WireframeThemeTextInputComponentTokensProvider)
+    @Test func defaultTextInputComponentTokensProvider() throws {
+        let provider = try #require(theme.textInput as? WireframeThemeTextInputComponentTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
     }
 
     @Test func defaultTypographyComponentTokensProvider() throws {
-        #expect(theme.typography is WireframeThemeTypographyComponentTokensProvider)
+        let provider = try #require(theme.typography as? WireframeThemeTypographyComponentTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+    }
+
+    @Test func defaultAlertMessageComponentTokensProvider() throws {
+        let provider = try #require(theme.alertMessage as? WireframeThemeAlertMessageComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.spaces is WireframeThemeSpaceSemanticTokensProvider)
+    }
+
+    @Test func defaultCategoricalTagComponentTokensProvider() throws {
+        let provider = try #require(theme.categoricalTag as? WireframeThemeCategoricalTagComponentTokensProvider)
+        #expect(provider.colors is WireframeThemeColorSemanticTokensProvider)
+    }
+
+    @Test func defaultToastComponentTokensProvider() throws {
+        let provider = try #require(theme.toast as? WireframeThemeToastComponentTokensProvider)
+        #expect(provider.borders is WireframeThemeBorderSemanticTokensProvider)
+        #expect(provider.dimensions is WireframeThemeDimensionSemanticTokensProvider)
+        #expect(provider.sizes is WireframeThemeSizeSemanticTokensProvider)
     }
 }

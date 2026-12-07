@@ -29,13 +29,6 @@ public protocol PinCodeInputComponentTokens {
     var spaceColumnGapDigitInput: SpaceSemanticToken { get }
     var sizeMinWidthDigitInput: SizeSemanticToken { get }
     var sizeMaxWidthDigitInput: SizeSemanticToken { get }
-
-    // MARK: - Deprecated (since tokens library v2.8)
-
-    @available(*, deprecated, renamed: "sizeMinWidthDigitInput", message: "See MIGRATION.md v3.3.0.")
-    var sizeMinWidth: SizeSemanticToken { get }
-    @available(*, deprecated, renamed: "sizeMaxWidthDigitInput", message: "See MIGRATION.md v3.3.0.")
-    var sizeMaxWidth: SizeSemanticToken { get }
 }
 
 // swiftlint:enable missing_docs

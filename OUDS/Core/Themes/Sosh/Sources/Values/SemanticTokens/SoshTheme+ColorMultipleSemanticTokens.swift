@@ -202,10 +202,14 @@ extension SoshThemeColorSemanticTokensProvider: ColorMultipleSemanticTokens {
 
     @objc public final var overlayDrag: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayDragLight, dark: overlayDragDark) }
 
-    @objc public final var overlayModalSheet: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayModalSheetLight, dark: overlayModalSheetDark) }
-
     @objc public final var overlayBackdrop: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayBackdropLight, dark: overlayBackdropDark) }
 
+    @objc public final var overlaySurface: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlaySurfaceLight, dark: overlaySurfaceDark) }
+
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
+    @objc public final var overlayModalSheet: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayModalSheetLight, dark: overlayModalSheetDark) }
+
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
     @objc public final var overlaySticky: MultipleColorSemanticToken { MultipleColorSemanticToken(light: overlayStickyLight, dark: overlayStickyDark) }
 
     // MARK: - Color - Surface
@@ -255,12 +259,6 @@ extension SoshThemeColorSemanticTokensProvider: ColorMultipleSemanticTokens {
     @objc public final var colorAiTertiary: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colorAiTertiaryLight, dark: colorAiTertiaryDark) }
 
     @objc public final var colorAiQuaternary: MultipleColorSemanticToken { MultipleColorSemanticToken(light: colorAiQuaternaryLight, dark: colorAiQuaternaryDark) }
-
-    // MARK: - Deprecated
-
-    // TODO: v4 - Remove these tokens
-
-    @objc public final var overlayFloating: MultipleColorSemanticToken { overlaySticky }
 }
 
 // swiftlint:enable line_length

@@ -110,7 +110,7 @@ import SwiftUI
 ///
 /// - Core OUDS version: 1.12.0
 /// - Core Orange version: 1.2.0
-/// - Brand Orange Compact version: 2.9.0
+/// - Brand Orange Compact version: 2.10.0
 ///
 /// - Since: 0.17.0
 @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
@@ -151,11 +151,11 @@ public final class OrangeCompactTheme: OUDSTheme, @unchecked Sendable {
         let bar = OrangeCompactThemeBarComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, opacities: opacities, effects: effects)
         let button = OrangeCompactThemeButtonComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces)
         let bulletList = OrangeCompactThemeBulletListComponentTokensProvider(spaces: spaces)
-        let card = OrangeCompactThemeCardComponentTokensProvider(borders: borders)
+        let card = OrangeCompactThemeCardComponentTokensProvider(borders: borders, colors: colors)
         let categoricalTag = OrangeCompactThemeCategoricalTagComponentTokensProvider(colors: colors)
         let checkbox = OrangeCompactThemeCheckboxComponentTokensProvider(sizes: sizes, borders: borders)
         let chip = OrangeCompactThemeChipComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces, dimensions: dimensions)
-        let containedTabs = OrangeCompactThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
+        let containedTabs = OrangeCompactThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, elevations: elevations, spaces: spaces)
         let divider = OrangeCompactThemeDividerComponentTokensProvider(borders: borders)
         let icon = OrangeCompactThemeIconComponentTokensProvider(colors: colors)
         let lineTabs = OrangeCompactThemeLineTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)

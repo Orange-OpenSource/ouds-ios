@@ -161,12 +161,12 @@ private struct Cursor: View {
         case .pressed:
             isOn ? theme.switch.sizeWidthCursorSelectedPressed : theme.switch.sizeWidthCursorUnselectedPressed
         case .disabled, .enabled, .hover, .readOnly:
-            isOn ? theme.switch.sizeWidthCursorSelected : theme.switch.sizeWidthCursorUnselected
+            isOn ? theme.switch.sizeCursorSelected : theme.switch.sizeCursorUnselected
         }
     }
 
     private var cursorHeight: Double {
-        isOn ? theme.switch.sizeHeightCursorSelected : theme.switch.sizeHeightCursorUnselected
+        isOn ? theme.switch.sizeCursorSelected : theme.switch.sizeCursorUnselected
     }
 
     private var tickColor: Color {

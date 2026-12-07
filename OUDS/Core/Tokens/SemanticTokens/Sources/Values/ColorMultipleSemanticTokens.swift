@@ -229,10 +229,14 @@ public protocol ColorMultipleSemanticTokens {
 
     var overlayDrag: MultipleColorSemanticToken { get }
 
-    var overlayModalSheet: MultipleColorSemanticToken { get }
-
     var overlayBackdrop: MultipleColorSemanticToken { get }
 
+    var overlaySurface: MultipleColorSemanticToken { get }
+
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
+    var overlayModalSheet: MultipleColorSemanticToken { get }
+
+    @available(*, deprecated, message: "See MIGRATION.md v4.0.0.")
     var overlaySticky: MultipleColorSemanticToken { get }
 
     // MARK: - Color - Surface
@@ -282,11 +286,6 @@ public protocol ColorMultipleSemanticTokens {
     var colorAiTertiary: MultipleColorSemanticToken { get }
 
     var colorAiQuaternary: MultipleColorSemanticToken { get }
-
-    // MARK: - Deprecated (since tokens library v2.8)
-
-    @available(*, deprecated, renamed: "overlaySticky", message: "See MIGRATION.md v3.3.0.")
-    var overlayFloating: MultipleColorSemanticToken { get }
 }
 
 // swiftlint:enable missing_docs

@@ -68,11 +68,13 @@ public protocol ContainedTabsComponentTokens {
     var colorBorderUnselectedPressed: MultipleColorSemanticToken { get }
     var colorContentSelectedDisabled: MultipleColorSemanticToken { get }
     var colorContentSelectedEnabled: MultipleColorSemanticToken { get }
+    var colorContentSelectedEnabledDescription: MultipleColorSemanticToken { get }
     var colorContentSelectedFocus: MultipleColorSemanticToken { get }
     var colorContentSelectedHover: MultipleColorSemanticToken { get }
     var colorContentSelectedPressed: MultipleColorSemanticToken { get }
     var colorContentUnselectedDisabled: MultipleColorSemanticToken { get }
     var colorContentUnselectedEnabled: MultipleColorSemanticToken { get }
+    var colorContentUnselectedEnabledDescription: MultipleColorSemanticToken { get }
     var colorContentUnselectedFocus: MultipleColorSemanticToken { get }
     var colorContentUnselectedHover: MultipleColorSemanticToken { get }
     var colorContentUnselectedPressed: MultipleColorSemanticToken { get }
@@ -104,6 +106,12 @@ public protocol ContainedTabsComponentTokens {
     var spacePaddingInlineTabMobile: SpaceSemanticToken { get }
     var spacePaddingInlineTabTablet: SpaceSemanticToken { get }
     var spaceRowGapCurrentIndicator: SpaceSemanticToken { get }
+
+    // MARK: - Elevations
+
+    var elevationBlur: ElevationBlurSemanticToken { get }
+    var elevationX: ElevationXSemanticToken { get }
+    var elevationY: ElevationYSemanticToken { get }
 }
 
 // swiftlint:enable missing_docs

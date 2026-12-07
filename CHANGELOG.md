@@ -14,12 +14,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `alert` component tokens for `Sosh`, `Wireframe` themes (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `switch` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `line tabs` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `contained tabs` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `card` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
 - Definition of rounded corners in `tuning` (Orange-OpenSource/ouds-ios#1891)
 - Embed tokens library v2.9 (Orange-OpenSource/ouds-ios#1870)
 
 ### Fixed
 
 - Fix layout of disabled `Button` with strong appearance when on `OUDSColoredSurface` (Orange-OpenSource/ouds-ios#1914)
+
+### Deprecated
+
+- `overlayModalSheet*` and `overlaySticky*` `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+
+### Removed
+
+- **BREAKING**: `overlayFloating` `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `size*CursorSelected` and `size*CursorUnselected` `switch` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `spacePaddingBlockTopHelperText` and `spacePaddingInlineTrailingAction` `text input` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `colorBgBadgeSafetyArea` `list item` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `size*Width` `PIN code input` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
 
 ## [3.3.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.2.0...3.3.0) - 2026-11-13
 

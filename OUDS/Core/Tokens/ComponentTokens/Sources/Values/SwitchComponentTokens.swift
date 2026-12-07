@@ -28,15 +28,13 @@ public protocol SwitchComponentTokens {
 
     // MARK: - Sizes
 
-    var sizeHeightCursorSelected: SizeSemanticToken { get }
-    var sizeHeightCursorUnselected: SizeSemanticToken { get }
+    var sizeCursorSelected: SizeSemanticToken { get }
+    var sizeCursorUnselected: SizeSemanticToken { get }
     var sizeHeightTrack: SizeSemanticToken { get }
     var sizeMaxHeight: SizeSemanticToken { get }
     var sizeMinHeight: SizeSemanticToken { get }
     var sizeMinWidth: SizeSemanticToken { get }
-    var sizeWidthCursorSelected: SizeSemanticToken { get }
     var sizeWidthCursorSelectedPressed: SizeSemanticToken { get }
-    var sizeWidthCursorUnselected: SizeSemanticToken { get }
     var sizeWidthCursorUnselectedPressed: SizeSemanticToken { get }
     var sizeWidthTrack: SizeSemanticToken { get }
 

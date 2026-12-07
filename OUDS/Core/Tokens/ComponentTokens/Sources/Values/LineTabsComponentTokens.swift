@@ -44,10 +44,12 @@ public protocol LineTabsComponentTokens {
     var colorBgUnselectedHover: MultipleColorSemanticToken { get }
     var colorBgUnselectedPressed: MultipleColorSemanticToken { get }
     var colorContentSelectedEnabled: MultipleColorSemanticToken { get }
+    var colorContentSelectedEnabledDescription: MultipleColorSemanticToken { get }
     var colorContentSelectedFocus: MultipleColorSemanticToken { get }
     var colorContentSelectedHover: MultipleColorSemanticToken { get }
     var colorContentSelectedPressed: MultipleColorSemanticToken { get }
     var colorContentUnselectedEnabled: MultipleColorSemanticToken { get }
+    var colorContentUnselectedEnabledDescription: MultipleColorSemanticToken { get }
     var colorContentUnselectedFocus: MultipleColorSemanticToken { get }
     var colorContentUnselectedHover: MultipleColorSemanticToken { get }
     var colorContentUnselectedPressed: MultipleColorSemanticToken { get }
