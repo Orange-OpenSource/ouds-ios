@@ -173,7 +173,7 @@ extension SoshThemeColorModeSemanticTokensProvider: ColorModeMultipleSemanticTok
         if mode.isEqual(onSurfaceInverseLow) { return colors.surfaceInverseLow }
         if mode.isEqual(onOverlayDropdown) { return colors.overlayDropdown }
         if mode.isEqual(onOverlayTooltip) { return colors.overlayTooltip }
-        if mode.isEqual(navigationBar) { return colors.overlayModalSheet } // FIXME: Not sure of this value
+        // NOTE: navigationBar is a specific case for which we do not have values
         OL.fatal("The color mode '\(mode.name)' for Sosh theme is not managed and must be.")
     }
     // swiftlint:enable cyclomatic_complexity
