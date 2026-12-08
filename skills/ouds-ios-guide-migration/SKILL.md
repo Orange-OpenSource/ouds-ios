@@ -896,6 +896,8 @@ The three initializers of `OUDSPinCodeInput` (`helperText` `String?` / `Attribut
 
 ### OUDSTextInput — unified initializers and `textualError` status
 
+> The four deprecated initializer overloads described below were removed in v4.0.0.
+
 The four initializers of `OUDSTextInput` (label `String` / `LocalizedStringKey` × `helperText` `String?` / `AttributedString`) are deprecated and replaced by two taking `helperText: OUDSTextualContent? = nil`.
 `OUDSTextInput.Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by `.textualError(message: OUDSTextualContent)` (renamed `.error` in v4). This `Status` is also used by `OUDSPasswordInput`.
 
@@ -1219,9 +1221,9 @@ v4.0.0 removes four overloads each from `OUDSRadioItem` and `OUDSSwitchItem` tha
 
 String literals, `nil`, and omitted error text still work unchanged.
 
-### Password input — deprecated helper text initializers removed
+### Password and text inputs — deprecated helper text initializers removed
 
-v4.0.0 removes the four `OUDSPasswordInput` overloads deprecated in v3.2.0 that took `String?` or `AttributedString` as `helperText:`. Use the `helperText: OUDSTextualContent?` initializers for both plain and localized labels:
+v4.0.0 removes four overloads each from `OUDSPasswordInput` and `OUDSTextInput` that were deprecated in v3.2.0 and took `String?` or `AttributedString` as `helperText:`. For both components, use the `helperText: OUDSTextualContent?` initializers for plain and localized labels:
 
 - `String` variable → `helperText: .raw(message)`.
 - `String?` variable → `helperText: message.map(OUDSTextualContent.raw)` to preserve `nil`.

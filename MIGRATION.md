@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, and `OUDSSwitchItem`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -193,9 +193,9 @@ v4.0.0 removes four initializers each from `OUDSRadioItem` and `OUDSSwitchItem`.
 | `errorText: message` (`message: AttributedString`) | `errorText: .rich(message)` |
 | A string literal, `nil`, or omitted `errorText:` | Unchanged |
 
-### Password input — deprecated helper text initializers removed
+### Password and text inputs — deprecated helper text initializers removed
 
-v4.0.0 removes the four `OUDSPasswordInput` initializers deprecated in [v3.2.0](#v300--v320) that accepted `String?` or `AttributedString` as `helperText:`. The remaining initializers for plain and localized labels take `helperText: OUDSTextualContent?`.
+v4.0.0 removes four initializers each from `OUDSPasswordInput` and `OUDSTextInput`. These overloads were deprecated in [v3.2.0](#v300--v320) and accepted `String?` or `AttributedString` as `helperText:`. For both components, the remaining initializers for plain and localized labels take `helperText: OUDSTextualContent?`.
 
 | v3 argument | v4 argument |
 |---|---|
@@ -801,6 +801,8 @@ The `OUDSPinCodeInput.Status` cases `.error(message: String)` and `.richError(me
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads or status cases.
 
 ### `OUDSTextInput` — unified initializers and `textualError` status
+
+> The four deprecated initializer overloads described below were removed in [v4.0.0](#v330--v400).
 
 The four initializers of `OUDSTextInput` (label as `String` or `LocalizedStringKey` × `helperText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `helperText: OUDSTextualContent? = nil`.
