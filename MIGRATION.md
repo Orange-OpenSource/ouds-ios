@@ -231,7 +231,19 @@ v4.0.0 removes the `OUDSTextArea.Status` cases `.error(message: String)` and `.r
 | `.richError(message: message)` (`message: AttributedString`) | `.error(message: .rich(message))` |
 | `.textualError(message: content)` | `.error(message: content)` |
 
-In switches over `OUDSTextArea.Status`, replace the former error branches with one `case let .error(message)` branch. Its payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases and `OUDSTextArea.HelperText` are unchanged by this change.
+In switches over `OUDSTextArea.Status`, replace the former error branches with one `case let .error(message)` branch. Its payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases are unchanged.
+
+### Text area — deprecated helper text cases removed
+
+v4.0.0 removes `OUDSTextArea.HelperText.plain(String)` and `.rich(AttributedString)`, deprecated in [v3.2.0](#v300--v320). Use `.textual(OUDSTextualContent)` for plain, localized, or rich helper text.
+
+| v3 argument | v4 argument |
+|---|---|
+| `helperText: .plain("Message")` | `helperText: .textual("Message")` |
+| `helperText: .plain(message)` (`message: String`) | `helperText: .textual(.raw(message))` |
+| `helperText: .rich(message)` (`message: AttributedString`) | `helperText: .textual(.rich(message))` |
+
+In switches over `HelperText`, consolidate the former `.plain`, `.rich`, and `.textual` branches into `case let .textual(content)`. The `.charactersMaxCount(UInt16)` case is unchanged.
 
 ### List item data — deprecated initializers removed
 
@@ -919,7 +931,7 @@ Its `status` is the `OUDSTextInput.Status`: see the `OUDSTextInput` section abov
 
 ### `OUDSTextArea` — `textual` helper text and `textualError` status
 
-> In [v4.0.0](#v330--v400), the deprecated error status cases described below were removed and `.textualError(message:)` was renamed `.error(message:)`.
+> In [v4.0.0](#v330--v400), the deprecated helper text and error status cases described below were removed. `.textualError(message:)` was renamed `.error(message:)`, while `HelperText.textual(_:)` kept its name.
 
 `OUDSTextArea` has no initializer to deprecate, but its two enums changed:
 - `OUDSTextArea.HelperText.plain(String)` and `.rich(AttributedString)` are deprecated and replaced by `.textual(_: OUDSTextualContent)`.
