@@ -59,11 +59,17 @@ Each token (`var`) added in a provider implementation (`extension <Theme>…Prov
 3. Missing → suspect.
 
 ### 3.5 `DEPRECATED_NOT_MARKED` — deprecated token without Swift attribute
-A token considered deprecated (under `// MARK: - Deprecated (since …)`, or documented `Use instead`, or with `TODO: vX - Remove this old token`) must be marked in the **protocol** with the Swift keyword:
+A token is considered deprecated if its generated provider documentation explicitly marks it as deprecated (e.g. `/// **Deprecated.**`), it is under `// MARK: - Deprecated (since …)`, it is documented with `Use instead`, or it has a `TODO: vX - Remove this old token`. The corresponding declaration in the **protocol** must carry `@available(*, deprecated, message: …)`; a documentation comment alone is not enough.
+
+- If a replacement is explicitly recommended, use `message: "Use <token> instead"`.
+- Otherwise, use `message: "This token should not be used anymore"`. A value reference such as `Has for value token borders.radiusDefault` is not a replacement recommendation.
+
+For example, if the generated provider documents `borderRadiusItemOnly` with `/// **Deprecated.**` and does not recommend a replacement, the protocol must declare:
 ```swift
-@available(*, deprecated, message: "Use xxx instead")
+@available(*, deprecated, message: "This token should not be used anymore")
+var borderRadiusItemOnly: BorderRadiusSemanticToken { get }
 ```
-Absent attribute in the protocol → suspect.
+Missing attribute or incorrect message in the protocol → suspect.
 
 ### 3.6 `MANUAL_ADDITION_REMOVED` — manual additions deleted
 Manual additions in provider implementations must survive a regeneration. Lines like these must NOT be removed:
