@@ -62,9 +62,9 @@ struct ContentView: View {
                     OUDSHeading(text: "Let's customize the Lime theme together!", size: .small)
 
                     HStack {
-                        OUDSTag(label: "Welcome")
-                        OUDSTag(label: "Lime")
-                        OUDSTag(label: "Tutorial")
+                        OUDSTag(label: "Welcome", appearance: .emphasized)
+                        OUDSTag(label: "Lime", appearance: .emphasized)
+                        OUDSTag(label: "Tutorial", appearance: .emphasized)
                     }
                 }.padding(.bottom, theme.spaces.fixedLarge)
 
@@ -178,29 +178,23 @@ nonisolated class LimeTheme: OrangeTheme, @unchecked Sendable {
             spaces: LimeThemeSpaceProvider(),
             tuning: Self.tuning)
 
-        registerFonts()
+        _ = Self.registerFontsOnce
     }
 
     // MARK: - Tuning
 
-    private static let tuning: Tuning = .init(hasRoundedButtons: true,
-                                              hasRoundedTextInputs: true,
-                                              hasRoundedAlertMessages: true,
-                                              hasRoundedProgressIndicators: true,
-                                              hasRoundedListItems: true)
+    private static let tuning: Tuning = .init(hasRoundedAlerts: true,
+                                              hasRoundedButtons: true,
+                                              hasRoundedCardItems: true,
+                                              hasRoundedInputs: true,
+                                              hasRoundedProgressIndicators: true)
 
     // MARK: - Fonts
 
-    private static var fontsAlreadyRegistered = false
-
-    private func registerFonts() {
-        guard !LimeTheme.fontsAlreadyRegistered else { return }
-
+    private static let registerFontsOnce: Void = {
         let fonts = Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil)
         fonts?.forEach { CTFontManagerRegisterFontsForURL($0 as CFURL, .process, nil) }
-
-        LimeTheme.fontsAlreadyRegistered = true
-    }
+    }()
 }
 
 // MARK: - Color Provider

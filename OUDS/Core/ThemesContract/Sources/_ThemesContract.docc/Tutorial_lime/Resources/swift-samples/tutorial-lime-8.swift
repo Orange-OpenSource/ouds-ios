@@ -30,25 +30,18 @@ class LimeTheme: OrangeTheme, @unchecked Sendable {
             fonts: LimeThemeFontProvider(),
             spaces: LimeThemeSpaceProvider())
 
-        registerFonts()
+        _ = Self.registerFontsOnce
     }
-
-    // Register fonts only one time
-    private static var fontsAlreadyRegistered = false
 
     // Register local fonts using TTF
     // In the example we use Shantell Sans which is already known in the OUDS Core.
     // If the font is not managed by OUDS you will need to save inside OUDS the
     // combinations between PostScript font identifiers and weights
     // with registerFont(postScript: String, forCombination: PostScriptFontNamesMapKey) API.
-    private func registerFonts() {
-        guard !LimeTheme.fontsAlreadyRegistered else { return }
-
+    private static let registerFontsOnce: Void = {
         let fonts = Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil)
         fonts?.forEach { CTFontManagerRegisterFontsForURL($0 as CFURL, .process, nil) }
-
-        LimeTheme.fontsAlreadyRegistered = true
-    }
+    }()
 }
 
 // MARK: - Fonts Provider

@@ -16,7 +16,7 @@ import SwiftUI
 
 // MARK: - Lime Theme
 
-class LimeTheme: OrangeTheme {
+class LimeTheme: OrangeTheme, @unchecked Sendable {
 
     init() {
 

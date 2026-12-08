@@ -65,9 +65,9 @@ struct ContentView: View {
                     OUDSHeading(text: "Let's customize the Lime theme together!", size: .small)
 
                     HStack {
-                        OUDSTag(label: "Welcome")
-                        OUDSTag(label: "Lime")
-                        OUDSTag(label: "Tutorial")
+                        OUDSTag(label: "Welcome", appearance: .emphasized)
+                        OUDSTag(label: "Lime", appearance: .emphasized)
+                        OUDSTag(label: "Tutorial", appearance: .emphasized)
                     }
                 }.padding(.bottom, theme.spaces.fixedLarge)
 
