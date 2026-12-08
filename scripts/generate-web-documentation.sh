@@ -82,6 +82,7 @@ EXIT_ERROR_SIG=1
 EXIT_NOT_GIT_REPO=2
 EXIT_BAD_PARAMETER=3
 EXIT_CANNOT_PROCESS=4
+EXIT_DOCC_POST_PROCESS_ISSUE=5
 
 on_error_signal() {
     local exit_code=$?
@@ -106,16 +107,109 @@ clean_directory() {
     if [ -d "$1" ]; then rm -rf "$1"; fi
 }
 
+version_documentation_titles() {
+    local root=$1 suffix=" (OUDS $2)"
+    local bundles=("$root"/js/index.*.js)
+    if [[ ${#bundles[@]} -ne 1 || ! -f ${bundles[0]} ]]; then
+        log_error "Expected one DocC entry bundle in '$root/js'."
+        return $EXIT_DOCC_POST_PROCESS_ISSUE
+    fi
+
+    # DocC uses this formatter for document.title, og:title and twitter:title.
+    # Leave the site name itself (used by og:site_name) unchanged.
+    # Find DocC's title formatter without relying on minified variable names.
+    # Require a single match that uses the title parameter as its first item.
+    local bundle=${bundles[0]} javascript formatter match title_var site_var rest
+    formatter='([[:alpha:]_$][[:alnum:]_$]*)=>\[([[:alpha:]_$][[:alnum:]_$]*),([[:alpha:]_$][[:alnum:]_$]*)\]\.filter\(Boolean\)\.join\(" \| "\)'
+    javascript=$(<"$bundle") || return 1
+    if [[ ! $javascript =~ $formatter || ${BASH_REMATCH[1]} != "${BASH_REMATCH[2]}" ]]; then
+        log_error "Could not recognize the DocC title formatter in '${bundle##*/}'."
+        return $EXIT_DOCC_POST_PROCESS_ISSUE
+    fi
+    match=${BASH_REMATCH[0]} title_var=${BASH_REMATCH[1]} site_var=${BASH_REMATCH[3]}
+    rest=${javascript#*"$match"}
+    if [[ $rest =~ $formatter ]]; then
+        log_error "Found more than one possible DocC title formatter in '${bundle##*/}'."
+        return $EXIT_DOCC_POST_PROCESS_ISSUE
+    fi
+
+    local js_suffix html_suffix
+    js_suffix=${suffix//\\/\\\\}
+    js_suffix=${js_suffix//\"/\\\"}
+    js_suffix=${js_suffix//$'\n'/\\n}
+    js_suffix=${js_suffix//$'\r'/\\r}
+    js_suffix=${js_suffix//$'\342\200\250'/\\u2028}
+    js_suffix=${js_suffix//$'\342\200\251'/\\u2029}
+    html_suffix=${suffix//&/\&amp;}
+    html_suffix=${html_suffix//</\&lt;}
+    html_suffix=${html_suffix//>/\&gt;}
+    javascript="${javascript%%"$match"*}${title_var}=>(${title_var}||${site_var})+\"${js_suffix}\"${rest}"
+
+    # DocC's original filename does not reflect this edit. Add a content hash to
+    # the script URL so browsers do not reuse titles from a previous release.
+    local checksum bundle_name bundle_src
+    checksum=$(printf '%s' "$javascript" | shasum -a 256) || return 1
+    bundle_name=${bundle##*/}
+    bundle_src="(<script[^>]*[[:space:]]src=[\"']([^\"']*/)?js/${bundle_name//./\\.})[\"']"
+
+    local page contents head script_src title pages=0 complete=0
+    # The empty record marks a successful find, whose exit status is otherwise
+    # not available to the loop reading its output.
+    while IFS= read -r -d '' page; do
+        if [[ -z $page ]]; then
+            complete=1
+            break
+        fi
+        contents=$(<"$page") || return 1
+        head=${contents%%</head>*}
+        if [[ ! $head =~ $bundle_src ]]; then
+            continue  # Not a DocC page (e.g. the root redirect).
+        fi
+        script_src=${BASH_REMATCH[1]}
+        head="${head%%"$script_src"*}${script_src}?ouds=${checksum:0:16}${head#*"$script_src"}"
+
+        if [[ $contents != *'</head>'* || $head != *'<title>'*'</title>'* ]]; then
+            log_error "Could not find a DocC title in the HTML head of '$page'."
+            return $EXIT_DOCC_POST_PROCESS_ISSUE
+        fi
+        # Operator names such as <| can contain literal angle brackets.
+        title=${head#*<title>}
+        rest=${title#*</title>}
+        title=${title%%</title>*}
+        if [[ $title == *'<title>'* || $rest == *'<title>'* ]]; then
+            log_error "Found more than one title in the HTML head of '$page'."
+            return $EXIT_DOCC_POST_PROCESS_ISSUE
+        fi
+        head="${head%%<title>*}<title>${title%" | Documentation"}${html_suffix}</title>${rest}"
+        printf '%s</head>%s' "$head" "${contents#*</head>}" > "$page" || return 1
+        ((pages += 1))
+    done < <(find "$root" -type f -name '*.html' -print0 && printf '\0')
+
+    if [[ $complete -ne 1 || $pages -eq 0 ]]; then
+        log_error "Could not find DocC HTML pages referencing '$bundle_name'."
+        return $EXIT_DOCC_POST_PROCESS_ISSUE
+    fi
+    printf '%s' "$javascript" > "$bundle" || return 1
+    log_success "Updated titles in $pages HTML pages and the DocC JavaScript bundle"
+}
+
 show_help() {
     echo "This script will generate web files (HTML, CSS, JSON, JavaScript) for online documentation for OUDS iOS Swift Package"
     echo "It can also publish the documentation to the dedicated GitHub repository Orange-OpenSource/ouds-ios-documentation (branch main)."
     printf 'Usage: %s [--help] --libversion=VERSION [--usegit | --nozip]\n\n' "$0"
     echo "Options:"
     echo "  --help                Shows this help message."
-    echo "  --libversion=VERSION  Specifies the library version to include in HTML page (mandatory)."
+    echo "  --libversion=VERSION  Specifies the library version to include in documentation titles (mandatory)."
     echo "  --usegit              Specifies to push documentation to the dedicated repository $DOCUMENTATION_REPO_URL on branch $DOCUMENTATION_REPO_BRANCH (default it does not, only local)."
     echo "  --nozip               Specifies the ZIP archive of the documentation must not be done (by default it is)."
 }
+
+# Main
+# ----
+
+# Bash parses the entire workflow before main runs. Editing this file during
+# DocC generation won't change the commands Bash reads after generation.
+main() {
 
 # Step 0 - Prerequisites checks
 # -----------------------------
@@ -148,10 +242,15 @@ for arg in "$@"; do
     esac
 done
 
-# Get the version of the library to add in commit messages
+# Get the version of the library to add in documentation titles and commit messages.
 if [[ -z "$lib_version" ]]; then
     log_error "Parameter --libversion is mandatory. Exiting ($EXIT_BAD_PARAMETER)."
     exit $EXIT_BAD_PARAMETER
+fi
+
+if ! command -v shasum >/dev/null; then
+    log_error "shasum is required to update documentation titles. Exiting ($EXIT_CANNOT_PROCESS)."
+    exit $EXIT_CANNOT_PROCESS
 fi
 
 # Upload to Git repository or not.
@@ -245,6 +344,13 @@ fi
 # Override this page and force by code redirection
 # See Orange-OpenSource/ouds-ios#636, Orange-OpenSource/ouds-ios#1481
 echo '<!doctype html><html><head><meta http-equiv="refresh" content="0; URL= https://ios.unified-design-system.orange.com/documentation/"></head><body>Redirecting to https://ios.unified-design-system.orange.com/documentation/</body></html>' > "$DOCUMENTATION_HTML_LOCATION/index.html"
+
+# Update titles in the generated output before copying it for publication or archiving it.
+log_step "Adding the library version to documentation titles"
+if ! version_documentation_titles "$DOCUMENTATION_HTML_LOCATION" "$lib_version"; then
+    log_error "Could not add the library version to documentation titles. Exiting ($EXIT_CANNOT_PROCESS)."
+    exit $EXIT_CANNOT_PROCESS
+fi
 
 # Step 5 - Clone the dedicated documentation repository (if relevant)
 # --------------------------------------------------------------------
@@ -440,3 +546,6 @@ if [[ $no_zip -eq 0 ]]; then
 fi
 
 exit $EXIT_OK
+}
+
+main "$@"
