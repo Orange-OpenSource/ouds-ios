@@ -41,7 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **BREAKING**:  Old initializers of `PIN code input` component without `OUDSTextualContent` parameter, status cases
+- **BREAKING**: Old initializers of `radio item` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `PIN code input` component without `OUDSTextualContent` parameter, status cases
 - **BREAKING**: Old initializers of `password input` component without `OUDSTextualContent` parameter
 - **BREAKING**: Old initializers of `checkbox item indeterminate` component without `OUDSTextualContent` parameter
 - **BREAKING**: Old initializers of `checkbox item` component without `OUDSTextualContent` parameter

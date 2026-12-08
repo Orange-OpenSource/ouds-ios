@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, and `OUDSPinCodeInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, `OUDSPinCodeInput`, and `OUDSRadioItem`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -180,6 +180,17 @@ v4.0.0 removes the error-text overloads deprecated in [v3.2.0](#v300--v320): fou
 | `errorText: message` (`message: String`) | `errorText: .raw(message)` |
 | `errorText: message` (`message: String?`) | `errorText: message.map(OUDSTextualContent.raw)` |
 | `errorText: message` (`message: AttributedString`, `OUDSCheckboxItem` only) | `errorText: .rich(message)` |
+| A string literal, `nil`, or omitted `errorText:` | Unchanged |
+
+### Radio item — deprecated error text initializers removed
+
+v4.0.0 removes the four `OUDSRadioItem` initializers deprecated in [v3.2.0](#v300--v320) that accepted `String?` or `AttributedString` as `errorText:`. The remaining initializers for plain and localized labels take `errorText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `errorText: message` (`message: String`) | `errorText: .raw(message)` |
+| `errorText: message` (`message: String?`) | `errorText: message.map(OUDSTextualContent.raw)` |
+| `errorText: message` (`message: AttributedString`) | `errorText: .rich(message)` |
 | A string literal, `nil`, or omitted `errorText:` | Unchanged |
 
 ### Password input — deprecated helper text initializers removed
@@ -710,6 +721,8 @@ are deprecated and replaced by two unified ones taking `errorText: OUDSTextualCo
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads.
 
 ### `OUDSRadioItem` — unified initializers
+
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
 
 The four initializers of `OUDSRadioItem` (label as `String` or `LocalizedStringKey` × `errorText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `errorText: OUDSTextualContent? = nil`.
