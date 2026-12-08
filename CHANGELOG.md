@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- GitHub Actions `ossf/scorecard-action` from v2.5.0 to v2.6.0 for `scorecard` workflow
 - GitHub Actions `ruby/setup-ruby` action from v1.338.0 to v1.349.0 for `build-and-test` and `build-xcframework` workflows
 - GitHub Actions `dependency-review-action` action from v5.0.0 to v5.0.1
 - Swift Package `SwiftFormat` from v0.64.6 to v0.64.8
