@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- GitHub Actions `dependency-review-action` action from v5.0.0 to v5.0.1
 - Swift Package `SwiftFormat` from v0.64.6 to v0.64.8
 
 ## [4.0.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...4.0.0) - 2026-12-14
