@@ -329,22 +329,32 @@ The switch and switch item use the `theme.switch` namespace. The old width and h
 
 In v3.3.0, `overlayFloating*` remained available as deprecated aliases for `overlaySticky*`. In v4.0.0, the aliases are removed and `overlaySticky*` is itself deprecated. Review existing usages and custom provider overrides: there is no recommended drop-in replacement. `theme.colorModes.onOverlaySurface` is a color mode, not a replacement color token.
 
-### `Tuning` — renamed properties
+### `Tuning` — renamed properties and initializer parameters
 
-Read tuning values with the new names. The old properties are deprecated. `hasRoundedButtons` and `hasRoundedProgressIndicators` are **unchanged**. The existing `Tuning.init` parameter labels are **unchanged**.
+The three old property names are removed in v4.0.0. Apply the same renames to property reads and to argument labels in `Tuning(...)` calls. Pass the arguments you provide in the new declaration order; Swift requires that order even when other arguments are omitted.
 
-| Deprecated (≤ 3.3.0) | New (4.0.0) |
+| Old property or argument label | v4 property or argument label |
 |---|---|
 | `hasRoundedTextInputs` | `hasRoundedInputs` |
 | `hasRoundedAlertMessages` | `hasRoundedAlerts` |
 | `hasRoundedListItems` | `hasRoundedCardItems` |
 
+The full v4 parameter order is `hasRoundedAlerts`, `hasRoundedButtons`, `hasRoundedCardItems`, `hasRoundedChatInputs`, `hasRoundedInputs`, `hasRoundedModals`, `hasRoundedProgressIndicators`. Every parameter still defaults to `false`, so `Tuning()` is unchanged.
+
 ```swift
 // Before
-if theme.tuning.hasRoundedTextInputs { … }
+let tuning = Tuning(hasRoundedButtons: true,
+                    hasRoundedTextInputs: true,
+                    hasRoundedAlertMessages: true,
+                    hasRoundedListItems: true)
+let roundsInputs = tuning.hasRoundedTextInputs
 
 // After
-if theme.tuning.hasRoundedInputs { … }
+let tuning = Tuning(hasRoundedAlerts: true,
+                    hasRoundedButtons: true,
+                    hasRoundedCardItems: true,
+                    hasRoundedInputs: true)
+let roundsInputs = tuning.hasRoundedInputs
 ```
 
 ### Predefined tunings — changed values

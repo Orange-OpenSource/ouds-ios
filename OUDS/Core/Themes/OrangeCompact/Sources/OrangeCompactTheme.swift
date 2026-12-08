@@ -60,11 +60,11 @@ import SwiftUI
 ///
 /// ```swift
 ///     // Define your theme tuning
-///     let tuning = Tuning(hasRoundedButtons: true,
-///                         hasRoundedTextInputs: true,
-///                         hasRoundedAlertMessages: false,
-///                         hasRoundedProgressIndicators: true,
-///                         hasRoundedListItems: true)
+///     let tuning = Tuning(hasRoundedAlerts: false,
+///                         hasRoundedButtons: true,
+///                         hasRoundedCardItems: true,
+///                         hasRoundedInputs: true,
+///                         hasRoundedProgressIndicators: true)
 ///
 ///     // Apply it to your theme
 ///     let theme = OrangeCompactTheme(tuning: tuning)

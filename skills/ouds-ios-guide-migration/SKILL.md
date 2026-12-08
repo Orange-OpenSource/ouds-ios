@@ -26,7 +26,7 @@ For full before/after examples, refer to `MIGRATION.md` in the project root.
 | v2.3.0 → v3.0.0 | High | Button/tag/link component token renames (add `Default` suffix); `icon.colorContentDefault` removed; `theme.controlItem` → `theme.listItem`; `OUDSLink.Indicator.back` → `.previous`; `OUDSChipPickerData.Layout.icon(icon:…)` → `.image(image:)`; `.textAndIcon` → `.textAndImage`; alert status `.neutral(icon:)`/`.accent(icon:)` → `(image:)`; `OUDSBadgeIcon` status `.neutral(icon:flipped:renderingMode:)`/`.accent(…)` → `(image: OUDSImage)`; `forceOUDSLegacyTabBar` → `forceOUDSLegacyLayout`; `OUDSLegacyTabBarModifier` → `OUDSLegacyLayoutModifier`; `OUDSButton.Style.loading` → `.loading()`; `OUDSTag` `hasLoader:` removed → use `loadingLabel:`/`loadingKey:` inits, now with optional `progress:` |
 | v3.0.0 → v3.2.0 | Low | `OUDSListItemData` — all 6 String/`AttributedString` initializers deprecated; new unified initializers `init(label: Label, …)` / `init(label: some View, accessibilityLabel:, …)` taking `OUDSListItemData.Label` + `OUDSTextualContent` (`.raw` / `.localized` / `.rich`) for `description` / `overline` / `extraLabel` / `helperText`. `OUDSTextualContent` becomes `public @frozen`; both it and `Label` conform to `ExpressibleByStringLiteral`. `Label.text` deprecated in favor of new `Label.textual(OUDSTextualContent, isBold:)`. `OUDSBulletList.Item` — `String` / `AttributedString` / `LocalizedStringKey` initializers deprecated; new `init(_: OUDSTextualContent, …)`. `OUDSTextArea` — `HelperText.plain` / `.rich` deprecated in favor of `.textual(OUDSTextualContent)`; `Status.error(message:)` / `.richError(message:)` deprecated in favor of `.textualError(message: OUDSTextualContent)`. `OUDSPasswordInput` — 4 initializers (`helperText` `String?` / `AttributedString`) deprecated; 2 new initializers taking `helperText: OUDSTextualContent?`. `OUDSTextInput` — 4 initializers (`helperText` `String?` / `AttributedString`) deprecated; 2 new initializers taking `helperText: OUDSTextualContent?`; `Status.error(message:)` / `.richError(message:)` deprecated in favor of `.textualError(message:)` (also used by `OUDSPasswordInput`). `OUDSPinCodeInput` — 3 initializers (`helperText` `String?` / `AttributedString` / `helperText key: LocalizedStringKey`) deprecated; 1 new initializer taking `helperText: OUDSTextualContent?`; `Status.error(message:)` / `.richError(message:)` deprecated in favor of `.textualError(message: OUDSTextualContent)`. `OUDSCheckboxItemIndeterminate` — 2 initializers (`errorText: String?`) deprecated; 2 new initializers taking `errorText: OUDSTextualContent?`. `OUDSSwitchItem`, `OUDSCheckboxItem` and `OUDSRadioItem` — 4 initializers each (`errorText` `String?` / `AttributedString`) deprecated; 2 new initializers each taking `errorText: OUDSTextualContent?`. `OUDSAlertMessage` — 8 initializers (`String` / `AttributedString` `description`, `[String]` / `[AttributedString]` `bulletList`) deprecated; 2 new initializers (`label:` / `_ key:`) taking `description: OUDSTextualContent?` and `bulletList: [OUDSTextualContent]`. |
 | v3.2.0 → v3.3.0 | Medium | Semantic colors: `contentStatusInverse*` and `opacityTransparentInverse*` removed (internal to Figma); non-inverse `opacityTransparent*` unchanged; `overlayFloating*` → `overlaySticky*` with deprecated aliases. List item `colorBgBadgeSafetyArea` → `colorBadgeSafetyArea`. PIN code input `sizeMinWidth` → `sizeMinWidthDigitInput`, `sizeMaxWidth` → `sizeMaxWidthDigitInput` (deprecated aliases retained; update custom overrides). Text input `spacePaddingBlockTopHelperText` → `spacePaddingBlockHelperText`, `spacePaddingInlineTrailingAction` → `spacePaddingInlineLeadingTrailingAction` (old names deprecated in the protocol). Icon `colorContentStatusWarningInverseInternalShape` and `colorContentStatusWarningInverseExternalShape` removed; no automatic replacement. Raw font `FontRawTokens.familyMonospaceMonaco` removed, not deprecated; no automatic replacement. `OUDSNavigationLink` — `init(title:…)` and `init(_ key: LocalizedStringKey, …)` deprecated; new `init(data: OUDSListItemData, indicatorType:leading:trailing:style:destination:)` with the same content options as `OUDSNavigationListItem`. |
-| v3.3.0 → v4.0.0 | High | Removed v3.3 aliases: list item `colorBgBadgeSafetyArea`, PIN code input `sizeMinWidth` / `sizeMaxWidth`, and semantic colors `overlayFloating*`. Semantic colors `overlayModalSheet*` and `overlaySticky*` deprecated without replacement. Switch cursor width and height tokens removed and replaced by `sizeCursorSelected` / `sizeCursorUnselected`. Overlay color modes `onOverlayModal` / `Light` / `Dark` renamed to `onOverlaySurface` / `Light` / `Dark`. `Tuning` property renames, new properties and changes to predefined and default tunings (details below). `Tuning` properties renamed: `hasRoundedTextInputs` → `hasRoundedInputs`, `hasRoundedAlertMessages` → `hasRoundedAlerts`, `hasRoundedListItems` → `hasRoundedCardItems` (`hasRoundedButtons` and `hasRoundedProgressIndicators` unchanged). New `hasRoundedChatInputs` and `hasRoundedModals`. `Tuning.init` labels unchanged. Predefined tunings changed: `OrangeFrance` rounds chat input (≠ `default`), `OrangeBusiness`/`Sosh`/`Wireframe` = `allRounded`. `OrangeTheme`/`OrangeCompactTheme` default tuning is now `Tuning.OrangeFrance`.  |
+| v3.3.0 → v4.0.0 | High | Removed v3.3 aliases: list item `colorBgBadgeSafetyArea`, PIN code input `sizeMinWidth` / `sizeMaxWidth`, and semantic colors `overlayFloating*`. Semantic colors `overlayModalSheet*` and `overlaySticky*` deprecated without replacement. Switch cursor width and height tokens removed and replaced by `sizeCursorSelected` / `sizeCursorUnselected`. Overlay color modes `onOverlayModal` / `Light` / `Dark` renamed to `onOverlaySurface` / `Light` / `Dark`. `Tuning` property and initializer label renames: `hasRoundedTextInputs` → `hasRoundedInputs`, `hasRoundedAlertMessages` → `hasRoundedAlerts`, `hasRoundedListItems` → `hasRoundedCardItems`; old names removed and initializer arguments reordered. New `hasRoundedChatInputs` and `hasRoundedModals`. Predefined tunings changed: `OrangeFrance` rounds chat input (≠ `default`), `OrangeBusiness`/`Sosh`/`Wireframe` = `allRounded`. `OrangeTheme`/`OrangeCompactTheme` default tuning is now `Tuning.OrangeFrance`. |
 
 ---
 
@@ -86,8 +86,8 @@ grep -rnE '(^|[^[:alnum:]_])onOverlayModal(Light|Dark)?([^[:alnum:]_]|$)' \
 grep -rnE '(^|[^[:alnum:]_])overlay(Floating|ModalSheet|Sticky)(Light|Dark)?([^[:alnum:]_]|$)' \
   --include="*.swift" .
 
-# Deprecated Tuning properties (v4.0.0) — read access; Tuning.init labels are unchanged.
-grep -rnE '[.]hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_:]|$)' \
+# Removed Tuning names (v4.0.0) — property access and initializer argument labels.
+grep -rnE '(^|[^[:alnum:]_])hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_]|$)' \
   --include="*.swift" .
 
 # Typography defaults (v4.0.0) — review matches for omitted hasMarker: or size: arguments.
@@ -1342,26 +1342,26 @@ Update usages, custom color mode provider declarations/overrides and tests. This
 
 `overlaySticky*` was the replacement for `overlayFloating*` in v3.3.0 only. Review usages and custom provider overrides: do not recommend `overlaySticky*` as a replacement in v4.0.0. There is no recommended drop-in replacement, and `theme.colorModes.onOverlaySurface` is not a color token.
 
-### `Tuning` — renamed and new properties
+### `Tuning` — renamed properties and initializer parameters
 
-Read `Tuning` properties using the new names. The old properties are deprecated. `hasRoundedButtons`, `hasRoundedProgressIndicators` and the existing `Tuning.init` parameter labels are unchanged.
+The old names are removed in v4.0.0. Replace them in both property reads and `Tuning(...)` argument labels, then reorder the arguments you pass to match the new signature.
 
-| Deprecated | New |
+| Old property or argument label | v4 property or argument label |
 |---|---|
 | `hasRoundedTextInputs` | `hasRoundedInputs` |
 | `hasRoundedAlertMessages` | `hasRoundedAlerts` |
 | `hasRoundedListItems` | `hasRoundedCardItems` |
 
-New properties (and `init` parameters): `hasRoundedChatInputs`, `hasRoundedModals` (default `false`).
+The full parameter order is `hasRoundedAlerts`, `hasRoundedButtons`, `hasRoundedCardItems`, `hasRoundedChatInputs`, `hasRoundedInputs`, `hasRoundedModals`, `hasRoundedProgressIndicators`. All default to `false`; `Tuning()` still works unchanged.
 
 ```swift
 // Before
-if theme.tuning.hasRoundedTextInputs { … }
-// After
-if theme.tuning.hasRoundedInputs { … }
+let tuning = Tuning(hasRoundedButtons: true, hasRoundedTextInputs: true, hasRoundedAlertMessages: true, hasRoundedListItems: true)
+let roundsInputs = tuning.hasRoundedTextInputs
 
-// init is unchanged (labels), new optional parameters
-let tuning = Tuning(hasRoundedButtons: true, hasRoundedChatInputs: true, hasRoundedModals: true)
+// After
+let tuning = Tuning(hasRoundedAlerts: true, hasRoundedButtons: true, hasRoundedCardItems: true, hasRoundedInputs: true)
+let roundsInputs = tuning.hasRoundedInputs
 ```
 
 Predefined tunings: `OrangeFrance` = nothing rounded but chat input (no longer equal to `default`); `OrangeBusiness`, `Sosh` and `Wireframe` = `allRounded`; `MaxIt`, `allRounded`, `nothingRounded`, `default` unchanged.

@@ -58,11 +58,11 @@ import OUDSTokensSemantic
 ///
 /// ```swift
 ///     // Define your theme tuning
-///     let tuning = Tuning(hasRoundedButtons: true,
-///                         hasRoundedTextInputs: true,
-///                         hasRoundedAlertMessages: true,
-///                         hasRoundedProgressIndicators: true,
-///                         hasRoundedListItems: true)
+///     let tuning = Tuning(hasRoundedAlerts: true,
+///                         hasRoundedButtons: true,
+///                         hasRoundedCardItems: true,
+///                         hasRoundedInputs: true,
+///                         hasRoundedProgressIndicators: true)
 ///
 ///     // Apply it to your theme
 ///     let theme = OrangeTheme(tuning: tuning)

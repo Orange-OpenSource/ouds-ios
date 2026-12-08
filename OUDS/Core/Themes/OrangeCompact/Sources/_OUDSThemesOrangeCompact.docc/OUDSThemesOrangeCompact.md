@@ -79,13 +79,13 @@ Some tuning object exists.
 
 ```swift
 // Define your theme tuning
-let tuning = Tuning(hasRoundedButtons: true, 
-                    hasRoundedTextInputs: true, 
-                    hasRoundedAlertMessages: true, 
-                    hasRoundedProgressIndicators: true,
-                    hasRoundedListItems: true,
+let tuning = Tuning(hasRoundedAlerts: true,
+                    hasRoundedButtons: true,
+                    hasRoundedCardItems: true,
                     hasRoundedChatInputs: true,
-                    hasRoundedModals: true)
+                    hasRoundedInputs: true,
+                    hasRoundedModals: true,
+                    hasRoundedProgressIndicators: true)
 
 // Apply it to your theme
 let theme = OrangeCompactTheme(tuning: tuning)

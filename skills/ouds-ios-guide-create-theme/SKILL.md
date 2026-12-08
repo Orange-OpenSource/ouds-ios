@@ -464,14 +464,14 @@ Tuning controls brand-level UI decisions for corner rounding. Only `OrangeTheme`
 ```swift
 // Custom tuning:
 let tuning = Tuning(
-    hasRoundedButtons:       true,   // rounded corners on buttons
-    hasRoundedTextInputs:    true,   // rounded corners on text / PIN / password / text area inputs
-    hasRoundedAlertMessages: false,  // rounded corners on alert messages
-    hasRoundedChatInputs:    true,   // rounded corners on chat inputs
-    hasRoundedModals:        false)  // rounded corners on modals
+    hasRoundedAlerts: false,     // square corners on alerts
+    hasRoundedButtons: true,     // rounded corners on buttons
+    hasRoundedChatInputs: true,  // rounded corners on chat inputs
+    hasRoundedInputs: true,     // rounded corners on text / PIN / password / text area inputs
+    hasRoundedModals: false)    // square corners on modals
 
-// Read it with the new names
-tuning.hasRoundedButtons / hasRoundedInputs / hasRoundedAlerts / hasRoundedChatInputs / hasRoundedModals
+// Read the configuration
+let roundsInputs = tuning.hasRoundedInputs
 
 let theme = OrangeTheme(tuning: tuning)
 // or: YourTheme(tuning: tuning) if your init forwards the parameter
@@ -490,9 +490,9 @@ For a from-scratch theme (Strategy B), declare a custom predefined tuning in an 
 ```swift
 extension Tuning {
     public static let YourBrand = Tuning(
-        hasRoundedButtons:       false,
-        hasRoundedTextInputs:    false,
-        hasRoundedAlertMessages: true)
+        hasRoundedAlerts: true,
+        hasRoundedButtons: false,
+        hasRoundedInputs: false)
 }
 ```
 

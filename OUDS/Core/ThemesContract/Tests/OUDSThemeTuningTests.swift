@@ -22,6 +22,7 @@ struct OUDSThemeTuningTests {
 
     @Test
     func defaultThemeTuning() {
+        #expect(Tuning() == .default)
         #expect(Tuning.default.hasRoundedButtons == false)
         #expect(Tuning.default.hasRoundedInputs == false)
         #expect(Tuning.default.hasRoundedAlerts == false)
@@ -29,6 +30,19 @@ struct OUDSThemeTuningTests {
         #expect(Tuning.default.hasRoundedCardItems == false)
         #expect(Tuning.default.hasRoundedChatInputs == false)
         #expect(Tuning.default.hasRoundedModals == false)
+    }
+
+    @Test
+    func customThemeTuningUsesRenamedParameters() {
+        let tuning = Tuning(hasRoundedAlerts: true, hasRoundedCardItems: true, hasRoundedInputs: true)
+
+        #expect(tuning.hasRoundedAlerts)
+        #expect(tuning.hasRoundedCardItems)
+        #expect(tuning.hasRoundedInputs)
+        #expect(!tuning.hasRoundedButtons)
+        #expect(!tuning.hasRoundedChatInputs)
+        #expect(!tuning.hasRoundedModals)
+        #expect(!tuning.hasRoundedProgressIndicators)
     }
 
     // MARK: - Orange France
@@ -55,14 +69,6 @@ struct OUDSThemeTuningTests {
         #expect(Tuning.OrangeBusiness.hasRoundedCardItems == true)
         #expect(Tuning.OrangeBusiness.hasRoundedChatInputs == true)
         #expect(Tuning.OrangeBusiness.hasRoundedModals == true)
-    }
-
-    @Test
-    @available(*, deprecated)
-    func orangeBusinessThemeTuningDeprecatedProperties() {
-        #expect(Tuning.OrangeBusiness.hasRoundedTextInputs == true)
-        #expect(Tuning.OrangeBusiness.hasRoundedAlertMessages == true)
-        #expect(Tuning.OrangeBusiness.hasRoundedListItems == true)
     }
 
     // MARK: - Max It
@@ -100,13 +106,5 @@ struct OUDSThemeTuningTests {
         #expect(Tuning.allRounded.hasRoundedCardItems == true)
         #expect(Tuning.allRounded.hasRoundedChatInputs == true)
         #expect(Tuning.allRounded.hasRoundedModals == true)
-    }
-
-    @Test
-    @available(*, deprecated)
-    func allRoundedTuningDeprecatedProperties() {
-        #expect(Tuning.allRounded.hasRoundedTextInputs == true)
-        #expect(Tuning.allRounded.hasRoundedAlertMessages == true)
-        #expect(Tuning.allRounded.hasRoundedListItems == true)
     }
 }
