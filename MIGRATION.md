@@ -372,6 +372,11 @@ let roundsInputs = tuning.hasRoundedInputs
 `OrangeTheme` and `OrangeCompactTheme` now use `Tuning.OrangeFrance` by default instead of `Tuning.default`.
 Pass `tuning: Tuning.default` explicitly to keep the previous behavior.
 
+### Compatibility
+
+- **Backward Compatibility**: No
+- **v3.x Support**: None
+
 ## v3.2.0 → v3.3.0
 
 ### Overview
@@ -553,6 +558,10 @@ The navigation title of the destination is the label of `data`.
 With `indicatorType: .previous`, the `leading` element is ignored.
 
 **Required action**: Replace `OUDSNavigationLink(title:…)` and `OUDSNavigationLink(_ key:…)` by `OUDSNavigationLink(data:…)`
+
+### Compatibility
+
+- **Backward Compatibility**: Yes
 
 ## v3.0.0 → v3.2.0
 
@@ -978,6 +987,10 @@ Its `status` is the `OUDSTextInput.Status`: see the `OUDSTextInput` section abov
 - Replace `.error(message:)` and `.richError(message:)` with `.textualError(message:)`.
 
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying enum cases.
+
+### Compatibility
+
+- **Backward Compatibility**: Yes
 
 ## v2.3.0 → v3.0.0
 
@@ -2012,7 +2025,7 @@ OUDSLink(text: "Learn more", image: OUDSImage(asset: Image("ic_heart")), size: .
 
 ### Compatibility
 
-- **Backward Compatibility**: Yes — deprecated initialisers still compile with a warning
+- **Backward Compatibility**: Yes
 - **v2.2.0 Support**: None
 
 ## v2.0.0 → v2.2.0
