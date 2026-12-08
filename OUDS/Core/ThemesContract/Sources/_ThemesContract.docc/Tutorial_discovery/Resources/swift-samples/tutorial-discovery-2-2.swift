@@ -5,9 +5,9 @@ import SwiftUI
 
 @main
 struct OUDSTutorialSandboxApp: App {
-    
+
     let myTheme = OrangeTheme()
-    
+
     var body: some Scene {
         WindowGroup {
             OUDSThemeableView(theme: myTheme) {
@@ -20,7 +20,8 @@ struct OUDSTutorialSandboxApp: App {
 // MARK: - Tutorial Content View
 
 struct ContentView: View {
-    
+
     var body: some View {
         Text("Hello OUDS!")
     }
+}

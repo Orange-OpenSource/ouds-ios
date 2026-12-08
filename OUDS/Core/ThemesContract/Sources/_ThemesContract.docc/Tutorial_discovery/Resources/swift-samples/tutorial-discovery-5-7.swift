@@ -27,9 +27,9 @@ struct ContentView: View {
                         .headingSmall(theme)
 
                     HStack {
-                        OUDSTag(label: "Welcome")
-                        OUDSTag(label: "OUDS")
-                        OUDSTag(label: "Tutorial")
+                        OUDSTag(label: "Welcome", appearance: .emphasized)
+                        OUDSTag(label: "OUDS", appearance: .emphasized)
+                        OUDSTag(label: "Tutorial", appearance: .emphasized)
                     }
                 }.padding(.bottom, theme.spaces.fixedLarge)
 

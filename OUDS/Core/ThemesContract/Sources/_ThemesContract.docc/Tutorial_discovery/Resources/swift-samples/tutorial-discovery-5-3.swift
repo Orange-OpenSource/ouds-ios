@@ -24,9 +24,9 @@ struct ContentView: View {
                     Text("Let's play with components, themes and tokens!")
 
                     HStack {
-                        OUDSTag(label: "Welcome")
-                        OUDSTag(label: "OUDSThemesContract")
-                        OUDSTag(label: "Tutorial")
+                        OUDSTag(label: "Welcome", appearance: .emphasized)
+                        OUDSTag(label: "OUDSThemesContract", appearance: .emphasized)
+                        OUDSTag(label: "Tutorial", appearance: .emphasized)
                     }
                 }.padding(.bottom, theme.spaces.fixedLarge)
 

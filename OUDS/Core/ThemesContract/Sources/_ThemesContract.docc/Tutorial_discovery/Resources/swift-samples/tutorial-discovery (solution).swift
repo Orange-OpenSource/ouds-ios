@@ -19,7 +19,7 @@ import SwiftUI
 @main
 struct OUDSTutorialSandboxApp: App {
 
-    static let themeTuning = Tuning(hasRoundedButtons: true, hasRoundedTextInputs: true, hasRoundedAlertMessages: true, hasRoundedListItems: true)
+    static let themeTuning = Tuning(hasRoundedAlerts: true, hasRoundedButtons: true, hasRoundedCardItems: true, hasRoundedInputs: true)
 
     let myTheme = OrangeTheme(borders: MyOwnProviderOfBorderTokens(),
                               colors: MyOwnProviderOfColorTokens(),
@@ -62,9 +62,9 @@ struct ContentView: View {
                         .headingSmall(theme)
 
                     HStack {
-                        OUDSTag(label: "Welcome")
-                        OUDSTag(label: "OUDS")
-                        OUDSTag(label: "Tutorial")
+                        OUDSTag(label: "Welcome", appearance: .emphasized)
+                        OUDSTag(label: "OUDS", appearance: .emphasized)
+                        OUDSTag(label: "Tutorial", appearance: .emphasized)
                     }
                 }.padding(.bottom, theme.spaces.fixedLarge)
 
