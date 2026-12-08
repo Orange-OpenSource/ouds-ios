@@ -668,6 +668,8 @@ OUDSLink(text: "Back", indicator: .previous, size: .default) { }
 
 ### OUDSListItemData — unified initializers with `OUDSTextualContent` and `.textual` label
 
+> The six deprecated initializer overloads described below were removed in v4.0.0.
+
 The six initializers of `OUDSListItemData` (one per combination of `String` / `some View` / `LocalizedStringKey` label × raw / `AttributedString` overline) are deprecated and replaced by two unified initializers:
 - `init(label: Label, description:, overline:, extraLabel:, helperText:, textSlot:, bottomSlot:)`
 - `init(label: some View, accessibilityLabel:, description:, overline:, extraLabel:, helperText:, textSlot:, bottomSlot:)`
@@ -1067,6 +1069,8 @@ do not mechanically substitute Menlo or another font as if it were equivalent to
 
 ### OUDSNavigationLink — unified initializer with `OUDSListItemData`
 
+> The two deprecated initializer overloads described below were removed in v4.0.0.
+
 `OUDSNavigationLink` has a new `init(data:indicatorType:leading:trailing:style:destination:)` accepting an `OUDSListItemData`
 and optional `leading` / `trailing` elements, like `OUDSNavigationListItem`.
 The `init(title:hasBoldLabel:…)` and `init(_ key: LocalizedStringKey, tableName:bundle:hasBoldLabel:…)` initializers are deprecated
@@ -1244,6 +1248,24 @@ v4.0.0 removes four overloads each from `OUDSPasswordInput` and `OUDSTextInput` 
 - `AttributedString` → `helperText: .rich(message)`.
 
 String literals, `nil`, and omitted helper text still work unchanged. This removal does not change `status:`.
+
+### List item data — deprecated initializers removed
+
+The six `OUDSListItemData` initializers deprecated in v3.2.0 are removed in v4.0.0. Use the `Label` initializer for textual labels or keep `label: view, accessibilityLabel: label` for custom views:
+
+- `label: title, hasBoldLabel: bold` → `label: .textual(.raw(title), isBold: bold)` for `title: String`. A string literal alone remains valid.
+- `key: key, tableName: table, bundle: bundle, hasBoldLabel: bold` → `label: .textual(.localized(key, tableName: table, bundle: bundle), isBold: bold)`.
+- For `description:`, `overline:`, `extraLabel:`, and `helperText:`, use `.raw(value)` for a `String` or `value.map(OUDSTextualContent.raw)` for a `String?`. For an `AttributedString` overline, use `.rich(value)`.
+- Pass `description:` before `overline:` when supplying both. Slots and `Label` cases are unchanged by this removal.
+
+### Navigation link — deprecated initializers removed
+
+The `OUDSNavigationLink(title:...)` and `OUDSNavigationLink(_ key: LocalizedStringKey, ...)` initializers deprecated in v3.3.0 are removed in v4.0.0. Use `OUDSNavigationLink(data: ...)`:
+
+- Plain title → `data: .init(label: .textual(.raw(title), isBold: bold))`.
+- Localized title → `data: .init(label: .textual(.localized(key, tableName: table, bundle: bundle), isBold: bold))`.
+
+Move `hasBoldLabel:` to `isBold:` inside `.textual(...)` and keep `indicatorType:`, `style:`, and the destination closure on the link.
 
 ### List item and PIN code input — deprecated aliases removed
 

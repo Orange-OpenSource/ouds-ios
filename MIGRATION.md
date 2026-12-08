@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -219,6 +219,33 @@ v4.0.0 removes four initializers each from `OUDSPasswordInput` and `OUDSTextInpu
 | A string literal, `nil`, or omitted `helperText:` | Unchanged |
 
 This initializer removal does not change `status:`.
+
+### List item data — deprecated initializers removed
+
+v4.0.0 removes the six `OUDSListItemData` initializers deprecated in [v3.2.0](#v300--v320). Use `init(label: Label, ...)` for a textual label or `init(label: some View, accessibilityLabel: ..., ...)` for a custom view.
+
+| v3 arguments | v4 arguments |
+|---|---|
+| `label: title, hasBoldLabel: bold` (`title: String`) | `label: .textual(.raw(title), isBold: bold)` |
+| `key: key, tableName: table, bundle: bundle, hasBoldLabel: bold` | `label: .textual(.localized(key, tableName: table, bundle: bundle), isBold: bold)` |
+| `label: view, accessibilityLabel: label` | Keep both arguments and migrate the text fields as needed |
+| `overline: styledOverline` (`styledOverline: AttributedString`) | `overline: .rich(styledOverline)` |
+
+`description:`, `overline:`, `extraLabel:`, and `helperText:` now accept `OUDSTextualContent?`: use `.raw(value)` for a `String` or `value.map(OUDSTextualContent.raw)` for a `String?`. A string literal can still be passed directly, including as `label:` when no bold flag is needed. If both `description:` and `overline:` are supplied, pass `description:` first. `textSlot:` and `bottomSlot:` are unchanged. This initializer removal does not rename or remove any `Label` cases.
+
+### Navigation link — deprecated title and localized-key initializers removed
+
+v4.0.0 removes the two `OUDSNavigationLink` initializers deprecated in [v3.3.0](#v320--v330): `init(title:...)` and `init(_ key: LocalizedStringKey, ...)`. Use `init(data:...)` with a textual label. Move `hasBoldLabel:` into the label's `isBold:` and move localization options into `.localized(...)`. Keep `indicatorType:`, `style:`, and the destination closure on the link.
+
+```swift
+// Before (v3.3)
+OUDSNavigationLink(title: title, hasBoldLabel: true, indicatorType: .previous) { DetailsView() }
+OUDSNavigationLink(key, tableName: table, bundle: bundle, style: style) { DetailsView() }
+
+// After (v4)
+OUDSNavigationLink(data: .init(label: .textual(.raw(title), isBold: true)), indicatorType: .previous) { DetailsView() }
+OUDSNavigationLink(data: .init(label: .textual(.localized(key, tableName: table, bundle: bundle))), style: style) { DetailsView() }
+```
 
 ### List item and PIN code input tokens — deprecated aliases removed
 
@@ -444,6 +471,8 @@ do not assume that Menlo or another font is an equivalent replacement for Monaco
 
 ### `OUDSNavigationLink` — unified initializer
 
+> The two deprecated initializer overloads described below were removed in [v4.0.0](#v330--v400).
+
 `OUDSNavigationLink` now accepts the same content as `OUDSNavigationListItem`: an `OUDSListItemData`
 (label, description, overline, extra label, helper text, slots) and optional `leading` / `trailing` elements.
 The two former initializers (`title: String` and `LocalizedStringKey`) are **deprecated**; they forward to the new one,
@@ -487,6 +516,8 @@ a localized string or a styled `AttributedString`**, instead of only the `overli
 The six former initializers (one per combination of label type × overline type) are now
 deprecated and replaced by two unified initializers. The `OUDSListItemData.Label.text` case is
 deprecated in favor of the new `.textual` case.
+
+> The six deprecated initializer overloads were removed in [v4.0.0](#v330--v400).
 
 The `OUDSBulletList.Item` and `OUDSAlertMessage` initializers follow the same logic: the `String`, `AttributedString`
 (and `LocalizedStringKey` for the bullet list item) initializers are deprecated and replaced by initializers taking `OUDSTextualContent`.
