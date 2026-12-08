@@ -44,7 +44,7 @@ struct HelperErrorTextContainer: View {
         switch status {
         case .enabled:
             theme.colors.contentMuted
-        case .error, .richError, .textualError:
+        case .error:
             theme.colors.contentStatusNegative
         case .loading: // Should not appear
             theme.colors.contentMuted

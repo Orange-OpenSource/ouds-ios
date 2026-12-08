@@ -900,10 +900,10 @@ The three initializers of `OUDSPinCodeInput` (`helperText` `String?` / `Attribut
 
 ### OUDSTextInput — unified initializers and `textualError` status
 
-> The four deprecated initializer overloads described below were removed in v4.0.0.
+> In v4.0.0, the four deprecated initializer overloads and the deprecated error cases described below were removed. `.textualError(message:)` was renamed `.error(message:)`.
 
 The four initializers of `OUDSTextInput` (label `String` / `LocalizedStringKey` × `helperText` `String?` / `AttributedString`) are deprecated and replaced by two taking `helperText: OUDSTextualContent? = nil`.
-`OUDSTextInput.Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by `.textualError(message: OUDSTextualContent)` (renamed `.error` in v4). This `Status` is also used by `OUDSPasswordInput`.
+`OUDSTextInput.Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by `.textualError(message: OUDSTextualContent)` in v3.2. This `Status` is also used by `OUDSPasswordInput`.
 
 | Old (deprecated) | New (v3.2) |
 |---|---|
@@ -1249,11 +1249,11 @@ v4.0.0 removes four overloads each from `OUDSPasswordInput` and `OUDSTextInput` 
 - `String?` variable → `helperText: message.map(OUDSTextualContent.raw)` to preserve `nil`.
 - `AttributedString` → `helperText: .rich(message)`.
 
-String literals, `nil`, and omitted helper text still work unchanged. This removal does not change `status:`.
+String literals, `nil`, and omitted helper text still work unchanged. For `status:`, see the separate change below.
 
-### Text area — error status unified
+### Text area, text input, and password input — error status unified
 
-v4.0.0 removes the `OUDSTextArea.Status` error cases deprecated in v3.2.0 and renames `.textualError(message:)` to `.error(message: OUDSTextualContent)`:
+v4.0.0 removes the error cases deprecated in v3.2.0 from `OUDSTextArea.Status` and `OUDSTextInput.Status`, and renames `.textualError(message:)` to `.error(message: OUDSTextualContent)`. This also applies to `OUDSPasswordInput`, which uses `OUDSTextInput.Status`:
 
 - `.error(message: stringVariable)` → `.error(message: .raw(stringVariable))`; a string literal still works directly.
 - `.richError(message: attributedMessage)` → `.error(message: .rich(attributedMessage))`.

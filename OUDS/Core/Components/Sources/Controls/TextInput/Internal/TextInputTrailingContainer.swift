@@ -35,7 +35,7 @@ struct TextInputTrailingContainer: View {
                 trailingButton(for: trailingAction)
                     .disabled(status == .readOnly || status == .disabled)
             }
-        case .error, .richError, .textualError:
+        case .error:
             HStack(alignment: .center, spacing: theme.textInput.spaceColumnGapTrailingErrorAction) {
                 Image(decorative: "Component-alert-important-fill", bundle: theme.resourcesBundle)
                     .resizable()

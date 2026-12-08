@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also unifies the error cases on `OUDSPinCodeInput.Status` and `OUDSTextArea.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also unifies the error cases on `OUDSPinCodeInput.Status`, `OUDSTextArea.Status`, and `OUDSTextInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -218,11 +218,11 @@ v4.0.0 removes four initializers each from `OUDSPasswordInput` and `OUDSTextInpu
 | `helperText: message` (`message: AttributedString`) | `helperText: .rich(message)` |
 | A string literal, `nil`, or omitted `helperText:` | Unchanged |
 
-This initializer removal does not change `status:`.
+For `status:`, see the separate error status changes below.
 
-### Text area — error status unified
+### Text area, text input, and password input — error status unified
 
-v4.0.0 removes the `OUDSTextArea.Status` cases `.error(message: String)` and `.richError(message: AttributedString)`, deprecated in [v3.2.0](#v300--v320). The former `.textualError(message:)` case is now `.error(message: OUDSTextualContent)`.
+v4.0.0 removes the `.error(message: String)` and `.richError(message: AttributedString)` cases from both `OUDSTextArea.Status` and `OUDSTextInput.Status`. These cases were deprecated in [v3.2.0](#v300--v320). The former `.textualError(message:)` case is now `.error(message: OUDSTextualContent)`. This also applies to `OUDSPasswordInput`, which uses `OUDSTextInput.Status`.
 
 | v3 status | v4 status |
 |---|---|
@@ -231,7 +231,7 @@ v4.0.0 removes the `OUDSTextArea.Status` cases `.error(message: String)` and `.r
 | `.richError(message: message)` (`message: AttributedString`) | `.error(message: .rich(message))` |
 | `.textualError(message: content)` | `.error(message: content)` |
 
-In switches over `OUDSTextArea.Status`, replace the former error branches with one `case let .error(message)` branch. Its payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases are unchanged.
+In switches over either status type, replace the former error branches with one `case let .error(message)` branch. Its payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases are unchanged.
 
 ### Text area — deprecated helper text cases removed
 
@@ -874,13 +874,13 @@ The `OUDSPinCodeInput.Status` cases `.error(message: String)` and `.richError(me
 
 ### `OUDSTextInput` — unified initializers and `textualError` status
 
-> The four deprecated initializer overloads described below were removed in [v4.0.0](#v330--v400).
+> In [v4.0.0](#v330--v400), the four deprecated initializer overloads and the deprecated error cases described below were removed. `.textualError(message:)` was renamed `.error(message:)`.
 
 The four initializers of `OUDSTextInput` (label as `String` or `LocalizedStringKey` × `helperText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `helperText: OUDSTextualContent? = nil`.
 
 The `OUDSTextInput.Status` cases `.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by
-`.textualError(message: OUDSTextualContent)`. In v4, `.textualError` will be renamed `.error`.
+`.textualError(message: OUDSTextualContent)` in v3.2.
 This `Status` is also the one used by `OUDSPasswordInput`.
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.

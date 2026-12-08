@@ -88,7 +88,7 @@ struct TextInputBorderModifier: ViewModifier {
                 theme.textInput.colorBorderHover
             }
 
-        case .error, .richError, .textualError:
+        case .error:
             switch interactionState {
             case .idle:
                 theme.colors.actionNegativeEnabled
@@ -120,7 +120,7 @@ struct TextInputBorderModifier: ViewModifier {
             case .hover:
                 theme.textInput.colorBorderHover
             }
-        case .error, .richError, .textualError:
+        case .error:
             switch interactionState {
             case .idle:
                 theme.colors.actionNegativeEnabled

@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **BREAKING**: Old cases of `status` for `text input` component without `OUDSTextualContent` parameter
 - **BREAKING**: Old cases of `helper text` for `text area` component without `OUDSTextualContent` parameter
 - **BREAKING**: Old initializers of `list item data` and `navigation link` components without `OUDSTextualContent` parameter
 - **BREAKING**: Old initializers of `radio item` component without `OUDSTextualContent` parameter

@@ -557,7 +557,7 @@ OUDSPasswordInput(label: "Password",
                   helperText: .rich(AttributedString(markdown: "You should use a **strong password**"))) // Manage in your side errors for init
 
 // With an error message, also an OUDSTextualContent
-OUDSPasswordInput(label: "Password", password: $password, status: .textualError(message: "The password is too weak"))
+OUDSPasswordInput(label: "Password", password: $password, status: .error(message: "The password is too weak"))
 ```
 
 ### Pin Code Input
@@ -726,10 +726,10 @@ OUDSTextInput(label: "Email",
               helperText: .rich(AttributedString(markdown: "You should use your **corporate email**"))) // Manage in your side errors for init
 
 // With an error message, also an OUDSTextualContent
-OUDSTextInput(label: "Email", text: $text, status: .textualError(message: "Invalid email"))
+OUDSTextInput(label: "Email", text: $text, status: .error(message: "Invalid email"))
 OUDSTextInput(label: "Email",
               text: $text,
-              status: .textualError(message: .rich(AttributedString(markdown: "This email is **not valid**")))) // Manage in your side errors for init
+              status: .error(message: .rich(AttributedString(markdown: "This email is **not valid**")))) // Manage in your side errors for init
 
 // With helper link
 @Environment(\.openURL) private var openUrl
