@@ -162,7 +162,7 @@ public struct OUDSListItemAvatar: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.oudsListItemSize) private var itemSize
+    @Environment(\.listItemSize) private var itemSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     // MARK: Initializer

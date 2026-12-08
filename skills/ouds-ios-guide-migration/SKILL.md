@@ -1292,6 +1292,17 @@ The `OUDSNavigationLink(title:...)` and `OUDSNavigationLink(_ key: LocalizedStri
 
 Move `hasBoldLabel:` to `isBold:` inside `.textual(...)` and keep `indicatorType:`, `style:`, and the destination closure on the link.
 
+### List items — internal environment keys renamed
+
+| v3 key | v4 key |
+|---|---|
+| `oudsListItemContainersAlignment` | `listItemContrainersAlignment` |
+| `oudsListItemContentStyle` | `listItemContentStyle` |
+| `oudsListItemRoundedMedia` | `listItemRoundedMedia` |
+| `oudsListItemSize` | `listItemSize` |
+
+These `EnvironmentValues` keys are internal. No application migration is required. Do not rename the public view modifiers, such as `.oudsListItemContainerAlignment(...)`, `.oudsListContentStyle(...)`, `.oudsListItemRoundedMedia(...)`, and `.oudsListItemSize(...)`.
+
 ### List item and PIN code input — deprecated aliases removed
 
 | Removed in v4.0.0 | Use instead (available since v3.3.0) |

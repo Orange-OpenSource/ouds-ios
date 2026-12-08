@@ -108,9 +108,9 @@ public struct OUDSListItemImage: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.oudsListItemSize) private var itemSize
+    @Environment(\.listItemSize) private var itemSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.oudsListItemRoundedMedia) private var roundedMedia
+    @Environment(\.listItemRoundedMedia) private var roundedMedia
 
     // MARK: Initializers
 

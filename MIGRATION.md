@@ -275,6 +275,17 @@ OUDSNavigationLink(data: .init(label: .textual(.raw(title), isBold: true)), indi
 OUDSNavigationLink(data: .init(label: .textual(.localized(key, tableName: table, bundle: bundle))), style: style) { DetailsView() }
 ```
 
+### List items — internal environment keys renamed
+
+| v3 key | v4 key |
+|---|---|
+| `oudsListItemContainersAlignment` | `listItemContrainersAlignment` |
+| `oudsListItemContentStyle` | `listItemContentStyle` |
+| `oudsListItemRoundedMedia` | `listItemRoundedMedia` |
+| `oudsListItemSize` | `listItemSize` |
+
+These are internal `EnvironmentValues` keys. No application changes are required: the public view modifiers, including `.oudsListItemContainerAlignment(...)`, `.oudsListContentStyle(...)`, `.oudsListItemRoundedMedia(...)`, and `.oudsListItemSize(...)`, keep their names.
+
 ### List item and PIN code input tokens — deprecated aliases removed
 
 The following tokens were renamed in [v3.3.0](#v320--v330). Only the deprecated aliases are removed in v4.0.0. If you already use the new names, no change is needed.

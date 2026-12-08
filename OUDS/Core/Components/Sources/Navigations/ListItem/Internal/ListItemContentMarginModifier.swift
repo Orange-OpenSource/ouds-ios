@@ -21,7 +21,7 @@ struct ListItemContentMarginModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.isEdgeToEdge) private var edgeToEdge
-    @Environment(\.oudsListItemContentStyle) private var style
+    @Environment(\.listItemContentStyle) private var style
 
     // MARK: - Body
 

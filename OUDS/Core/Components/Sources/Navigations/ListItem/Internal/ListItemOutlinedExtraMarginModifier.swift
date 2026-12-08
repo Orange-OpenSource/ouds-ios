@@ -18,7 +18,7 @@ struct ListItemOutlinedExtraMarginModifier: ViewModifier {
     // MARK: Properties
 
     @Environment(\.isEdgeToEdge) private var edgeToEdge
-    @Environment(\.oudsListItemContentStyle) private var style
+    @Environment(\.listItemContentStyle) private var style
 
     // MARK: Body
 

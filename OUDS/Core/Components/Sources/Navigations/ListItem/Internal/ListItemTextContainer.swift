@@ -37,10 +37,10 @@ struct ListItemTextContainer: View {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsListItemSize) private var itemSize
+    @Environment(\.listItemSize) private var itemSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @Environment(\.oudsListItemContainersAlignment) private var alignment
+    @Environment(\.listItemContrainersAlignment) private var alignment
 
     // MARK: Body
 

@@ -28,8 +28,8 @@ struct ListItemContent: View {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsListItemSize) private var itemSize
-    @Environment(\.oudsListItemContainersAlignment) private var containersAlignment
+    @Environment(\.listItemSize) private var itemSize
+    @Environment(\.listItemContrainersAlignment) private var containersAlignment
 
     // MARK: Body
 
