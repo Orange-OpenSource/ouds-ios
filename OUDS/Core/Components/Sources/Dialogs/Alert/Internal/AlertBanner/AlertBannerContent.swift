@@ -27,7 +27,7 @@ struct AlertBannerContent: View {
     let description: OUDSTextualContent?
     let actionLink: OUDSAlertBanner.ActionLink?
     let disableVoiceOverAnnouncement: Bool
-    let onClose: (() -> Void)?
+    let onClose: (() -> Void)? // NOTE: Seen as unused by Periphery, but is not
 
     @Environment(\.theme) private var theme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

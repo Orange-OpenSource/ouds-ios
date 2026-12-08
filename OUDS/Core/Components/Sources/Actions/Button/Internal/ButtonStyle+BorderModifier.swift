@@ -21,7 +21,6 @@ struct ButtonBorderModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.oudsUseMonochrome) private var useMonochrome
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
 

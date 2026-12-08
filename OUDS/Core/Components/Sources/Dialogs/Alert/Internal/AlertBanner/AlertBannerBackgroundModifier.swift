@@ -22,7 +22,6 @@ struct AlertBannerBackgroundModifier: ViewModifier {
     let status: OUDSAlertStatus
 
     @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
 
     // MARK: - Body
 
