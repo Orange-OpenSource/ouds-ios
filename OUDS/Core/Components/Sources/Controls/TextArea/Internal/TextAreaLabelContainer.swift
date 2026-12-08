@@ -65,7 +65,7 @@ struct TextAreaLabelContainer: View {
         return switch status {
         case .enabled, .readOnly, .loading:
             theme.colors.contentMuted
-        case .error, .richError, .textualError:
+        case .error:
             switch interactionState {
             case .idle:
                 theme.colors.actionNegativeEnabled

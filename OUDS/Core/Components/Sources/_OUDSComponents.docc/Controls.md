@@ -655,12 +655,12 @@ OUDSTextArea(label: "Comments", text: $text, helperLink: helperLink)
 // With error status — error message replaces the helper text
 OUDSTextArea(label: "Comments",
              text: $text,
-             status: .textualError(message: "This field cannot be empty."))
+             status: .error(message: "This field cannot be empty."))
 
 // The error message can also be localized or rich text
 OUDSTextArea(label: "Comments",
              text: $text,
-             status: .textualError(message: .rich(AttributedString(markdown: "This field **must be defined**.")))) // Manage in your side errors for init
+             status: .error(message: .rich(AttributedString(markdown: "This field **must be defined**.")))) // Manage in your side errors for init
 ```
 
 ### Text input

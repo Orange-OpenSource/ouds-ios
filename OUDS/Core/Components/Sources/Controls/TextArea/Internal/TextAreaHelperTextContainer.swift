@@ -67,7 +67,7 @@ struct TextAreaHelperErrorTextContainer: View {
         switch status {
         case .enabled, .readOnly, .loading:
             return theme.colors.contentMuted
-        case .error, .richError, .textualError:
+        case .error:
             return theme.colors.contentStatusNegative
         case .disabled:
             return theme.colors.actionDisabled

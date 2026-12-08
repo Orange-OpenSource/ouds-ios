@@ -939,9 +939,11 @@ Its `status` is `OUDSTextInput.Status`: use `.textualError(message:)` (see the `
 
 ### OUDSTextArea — `textual` helper text and `textualError` status
 
+> In v4.0.0, the deprecated error status cases described below were removed and `.textualError(message:)` was renamed `.error(message:)`.
+
 `OUDSTextArea` has no initializer to deprecate, but its enums changed:
 - `HelperText.plain(String)` and `.rich(AttributedString)` are deprecated and replaced by `HelperText.textual(OUDSTextualContent)` (`.charactersMaxCount(_:)` is unchanged).
-- `Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by `Status.textualError(message: OUDSTextualContent)` (renamed `.error` in v4).
+- `Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by `Status.textualError(message: OUDSTextualContent)` in v3.2.
 
 | Old (deprecated) | New (v3.2) |
 |---|---|
@@ -1248,6 +1250,16 @@ v4.0.0 removes four overloads each from `OUDSPasswordInput` and `OUDSTextInput` 
 - `AttributedString` → `helperText: .rich(message)`.
 
 String literals, `nil`, and omitted helper text still work unchanged. This removal does not change `status:`.
+
+### Text area — error status unified
+
+v4.0.0 removes the `OUDSTextArea.Status` error cases deprecated in v3.2.0 and renames `.textualError(message:)` to `.error(message: OUDSTextualContent)`:
+
+- `.error(message: stringVariable)` → `.error(message: .raw(stringVariable))`; a string literal still works directly.
+- `.richError(message: attributedMessage)` → `.error(message: .rich(attributedMessage))`.
+- `.textualError(message: content)` → `.error(message: content)`; keep the existing raw, localized, or rich payload.
+
+In switches, consolidate the error branches into `case let .error(message)`, whose payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases and `OUDSTextArea.HelperText` are unchanged by this migration.
 
 ### List item data — deprecated initializers removed
 

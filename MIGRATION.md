@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also unifies the error cases on `OUDSPinCodeInput.Status` and `OUDSTextArea.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -219,6 +219,19 @@ v4.0.0 removes four initializers each from `OUDSPasswordInput` and `OUDSTextInpu
 | A string literal, `nil`, or omitted `helperText:` | Unchanged |
 
 This initializer removal does not change `status:`.
+
+### Text area — error status unified
+
+v4.0.0 removes the `OUDSTextArea.Status` cases `.error(message: String)` and `.richError(message: AttributedString)`, deprecated in [v3.2.0](#v300--v320). The former `.textualError(message:)` case is now `.error(message: OUDSTextualContent)`.
+
+| v3 status | v4 status |
+|---|---|
+| `.error(message: "Invalid input")` | Unchanged: the literal becomes `OUDSTextualContent` |
+| `.error(message: message)` (`message: String`) | `.error(message: .raw(message))` |
+| `.richError(message: message)` (`message: AttributedString`) | `.error(message: .rich(message))` |
+| `.textualError(message: content)` | `.error(message: content)` |
+
+In switches over `OUDSTextArea.Status`, replace the former error branches with one `case let .error(message)` branch. Its payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases and `OUDSTextArea.HelperText` are unchanged by this change.
 
 ### List item data — deprecated initializers removed
 
@@ -906,11 +919,13 @@ Its `status` is the `OUDSTextInput.Status`: see the `OUDSTextInput` section abov
 
 ### `OUDSTextArea` — `textual` helper text and `textualError` status
 
+> In [v4.0.0](#v330--v400), the deprecated error status cases described below were removed and `.textualError(message:)` was renamed `.error(message:)`.
+
 `OUDSTextArea` has no initializer to deprecate, but its two enums changed:
 - `OUDSTextArea.HelperText.plain(String)` and `.rich(AttributedString)` are deprecated and replaced by `.textual(_: OUDSTextualContent)`.
   `.charactersMaxCount(_:)` is unchanged.
 - `OUDSTextArea.Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by
-  `.textualError(message: OUDSTextualContent)`. In v4, `.textualError` will be renamed `.error`.
+  `.textualError(message: OUDSTextualContent)` in v3.2.
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.
 
