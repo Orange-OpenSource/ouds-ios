@@ -805,6 +805,8 @@ String literals are converted to `.raw(…)` without warning (`description: "Foo
 
 ### OUDSSwitchItem — unified initializers with `OUDSTextualContent`
 
+> The deprecated overloads described below were removed in v4.0.0.
+
 The four initializers of `OUDSSwitchItem` (label `String` / `LocalizedStringKey` × `errorText` `String?` / `AttributedString`) are deprecated and replaced by two taking `errorText: OUDSTextualContent? = nil`.
 
 | Old (deprecated) | New (v3.2) |
@@ -1207,9 +1209,9 @@ v4.0.0 removes the error-text overloads deprecated in v3.2.0: four on `OUDSCheck
 
 String literals, `nil`, and omitted error text still work unchanged.
 
-### Radio item — deprecated error text initializers removed
+### Radio and switch items — deprecated error text initializers removed
 
-v4.0.0 removes the four `OUDSRadioItem` overloads deprecated in v3.2.0 that took `String?` or `AttributedString` as `errorText:`. Use the `errorText: OUDSTextualContent?` initializers for both plain and localized labels:
+v4.0.0 removes four overloads each from `OUDSRadioItem` and `OUDSSwitchItem` that were deprecated in v3.2.0 and took `String?` or `AttributedString` as `errorText:`. Use the `errorText: OUDSTextualContent?` initializers for both plain and localized labels:
 
 - `String` variable → `errorText: .raw(message)`.
 - `String?` variable → `errorText: message.map(OUDSTextualContent.raw)` to preserve `nil`.
