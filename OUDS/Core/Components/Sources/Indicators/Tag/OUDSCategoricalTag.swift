@@ -97,22 +97,12 @@ public struct OUDSCategoricalTag: View {
 
     // MARK: - Properties
 
-    private let label: String
-
     let category: Category
     let shape: OUDSTag.Shape
     let size: OUDSTag.Size
-    let leading: Leading
-    let loadingType: LoadingType
+    let content: TagContent<Leading>
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize: DynamicTypeSize
-
-    // MARK: - Internal types
-
-    enum LoadingType { // TODO: v4 - Mutualize with OUDSTag
-        case none
-        case loading(label: String, progress: Double?)
-    }
 
     // MARK: - Configuration enums
 
@@ -140,7 +130,7 @@ public struct OUDSCategoricalTag: View {
     /// The leading element of a `OUDSCategoricalTag`.
     ///
     /// - Since: 3.2.0
-    @frozen public enum Leading { // TODO: v4 - Mutualize with OUDSTag
+    @frozen public enum Leading {
 
         /// No leading element
         case none
@@ -172,12 +162,10 @@ public struct OUDSCategoricalTag: View {
                 shape: OUDSTag.Shape = .rounded,
                 size: OUDSTag.Size = .default)
     {
-        self.label = label
         self.category = category
-        self.leading = leading
         self.shape = shape
         self.size = size
-        loadingType = .none
+        content = .regular(label: label, configuration: leading)
     }
 
     /// Creates a categorical tag in the loading state indicates that the system is processing or retrieving data.
@@ -202,12 +190,10 @@ public struct OUDSCategoricalTag: View {
                 shape: OUDSTag.Shape = .rounded,
                 size: OUDSTag.Size = .default)
     {
-        label = loadingLabel
         self.category = category
-        leading = .none
         self.shape = shape
         self.size = size
-        loadingType = .loading(label: loadingLabel, progress: progress)
+        content = .loading(label: loadingLabel, progress: progress)
     }
 
     /// Creates a categorical tag in the loading state with a localized label, looking up the key in the given bundle.
@@ -272,20 +258,20 @@ public struct OUDSCategoricalTag: View {
             iconView
                 .frame(width: assetSize, height: assetSize, alignment: .center)
 
-            CategoricalTagLabel(size: size, label: label, isLoading: isLoading)
+            CategoricalTagLabel(size: size, label: content.label, isLoading: content.isLoading)
         }
         .modifier(TagPaddingsAndSizeModifier(size: size, hasIcon: hasIcon))
-        .modifier(CategoricalTagBackgroundModifier(category: category, isLoading: isLoading))
+        .modifier(CategoricalTagBackgroundModifier(category: category, isLoading: content.isLoading))
         .modifier(CategoricalTagShapeModifier(shape: shape))
-        .accessibilityLabel(accessibilityLabel)
+        .accessibilityLabel(content.accessibilityLabel)
     }
 
     // MARK: - Helpers
 
     @ViewBuilder
     private var iconView: some View {
-        switch loadingType {
-        case .none:
+        switch content {
+        case let .regular(_, leading):
             CategoricalTagIcon(size: size, leading: leading)
         case let .loading(_, progress):
             if let progress {
@@ -324,16 +310,9 @@ public struct OUDSCategoricalTag: View {
         }
     }
 
-    private var isLoading: Bool {
-        if case .loading = loadingType {
-            return true
-        }
-        return false
-    }
-
     private var hasIcon: Bool {
-        switch loadingType {
-        case .none:
+        switch content {
+        case let .regular(_, leading):
             switch leading {
             case .icon, .bullet:
                 true
@@ -343,12 +322,5 @@ public struct OUDSCategoricalTag: View {
         case .loading:
             true
         }
-    }
-
-    private var accessibilityLabel: String {
-        if case .loading = loadingType {
-            return label + ", " + "core_common_loading_a11y".localized()
-        }
-        return label
     }
 }

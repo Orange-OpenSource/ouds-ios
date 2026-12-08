@@ -21,7 +21,7 @@ struct TagLabel: View {
 
     let appearance: OUDSTag.Appearance
     let size: OUDSTag.Size
-    let type: OUDSTag.`Type`
+    let type: TagContent<OUDSTag.Status>
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -46,7 +46,7 @@ struct TagLabel: View {
 
     private var color: MultipleColorSemanticToken {
         switch type {
-        case let .status(_, status):
+        case let .regular(_, status):
             if isEnabled {
                 switch appearance {
                 case .emphasized:
@@ -57,7 +57,7 @@ struct TagLabel: View {
             } else {
                 theme.colors.contentOnActionDisabled
             }
-        case .loader:
+        case .loading:
             theme.colors.contentDefault
         }
     }

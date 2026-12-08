@@ -45,7 +45,7 @@ struct IndicatorDefaultsTests {
             #expect(tag.appearance == .muted)
             #expect(tag.shape == .rounded)
             #expect(tag.size == .default)
-            guard case let .status(_, status) = tag.type else {
+            guard case let .regular(_, status) = tag.type else {
                 Issue.record("Expected a status tag")
                 continue
             }
@@ -59,7 +59,7 @@ struct IndicatorDefaultsTests {
             #expect(tag.appearance == .emphasized)
             #expect(tag.shape == .rounded)
             #expect(tag.size == .default)
-            guard case let .loader(_, progress) = tag.type else {
+            guard case let .loading(_, progress) = tag.type else {
                 Issue.record("Expected a loading tag")
                 continue
             }
@@ -80,7 +80,7 @@ struct IndicatorDefaultsTests {
             #expect(tag.category == .category1)
             #expect(tag.shape == .rounded)
             #expect(tag.size == .default)
-            guard case .none = tag.leading, case .none = tag.loadingType else {
+            guard case .regular(_, configuration: .none) = tag.content else {
                 Issue.record("Expected no leading element or loading state")
                 continue
             }
@@ -92,11 +92,36 @@ struct IndicatorDefaultsTests {
             #expect(tag.category == .category1)
             #expect(tag.shape == .rounded)
             #expect(tag.size == .default)
-            guard case .loading(_, progress: nil) = tag.loadingType else {
+            guard case .loading(_, progress: nil) = tag.content else {
                 Issue.record("Expected an indeterminate loading tag")
                 continue
             }
         }
+    }
+
+    @Test(arguments: [0.0, 0.75])
+    func tagsPreserveDeterminateLoadingProgress(_ progress: Double) {
+        for tag in [OUDSTag(loadingLabel: "Label", progress: progress), OUDSTag(loadingKey: title, progress: progress)] {
+            expectLoadingContent(tag.type, progress: progress)
+        }
+
+        let categoricalTags = [
+            OUDSCategoricalTag(loadingLabel: "Label", progress: progress, category: .category2),
+            OUDSCategoricalTag(loadingKey: title, progress: progress, category: .category2),
+        ]
+        for tag in categoricalTags {
+            #expect(tag.category == .category2)
+            expectLoadingContent(tag.content, progress: progress)
+        }
+    }
+
+    private func expectLoadingContent(_ content: TagContent<some Any>, progress: Double) {
+        guard case let .loading(label, actualProgress) = content else {
+            Issue.record("Expected a loading tag")
+            return
+        }
+        #expect(label == "Label")
+        #expect(actualProgress == progress)
     }
 
     @Test func circularProgressDefaults() {

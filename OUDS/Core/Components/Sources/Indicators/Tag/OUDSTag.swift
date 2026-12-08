@@ -152,28 +152,11 @@ public struct OUDSTag: View {
     // MARK: Stored Properties
 
     let appearance: Appearance
-    let shape: Shape
-    let size: Size
-    let type: `Type`
+    let shape: OUDSTag.Shape
+    let size: OUDSTag.Size
+    let type: TagContent<Status>
 
     // MARK: - Configuration enums
-
-    /// The internal type of tag
-    enum `Type` { // TODO: v4 - Mutualize with OUDSCategoricalTag
-        /// Tag with label and status
-        case status(label: String, status: Status)
-
-        /// Tag with label in loading state
-        case loader(label: String, progress: Double? = nil)
-
-        /// Label of the tag
-        var label: String {
-            switch self {
-            case let .status(label, _), let .loader(label, _):
-                label
-            }
-        }
-    }
 
     /// The status of an `OUDSTag` determines the leading element, the background
     /// and the content colors of the tag according to the category.
@@ -186,7 +169,7 @@ public struct OUDSTag: View {
 
         /// The leading element of the tag
         /// - Since: 0.18.0
-        @frozen public enum Leading { // TODO: v4 - Mutualize with OUDSCategoricalTag
+        @frozen public enum Leading {
             /// Means no element
             case none
 
@@ -320,28 +303,6 @@ public struct OUDSTag: View {
         case muted
     }
 
-    /// Defines the shape of an `OUDSTag`
-    /// - Since: 0.18.0
-    @frozen public enum Shape { // TODO: v4 - Mutualize with OUDSCategoricalTag
-        /// A tag with sharp, square corners.
-        /// Squared tags provide a more formal, structured, or technical feel. They are often used in business contexts to label promotions, offers, or important notices.
-        case square
-
-        /// A tag with fully rounded corners, creating a pill-shaped appearance.
-        /// Rounded tags offer a softer and more approachable look, suitable for most modern interfaces.
-        case rounded
-    }
-
-    /// Defines the size of an `OUDSTag`
-    /// - Since: 0.18.0
-    @frozen public enum Size { // TODO: v4 - Mutualize with OUDSCategoricalTag
-        /// The standard tag size, suitable for most use cases and offering good readability.
-        case `default`
-
-        /// A compact tag with reduced height and font size. Used when saving space is important or when grouping elements visually.
-        case small
-    }
-
     // MARK: - Initializer
 
     /// Creates a tag with simple label and maybe with leading element (bullet or icon).
@@ -364,13 +325,13 @@ public struct OUDSTag: View {
     public init(label: String,
                 status: Status = .neutral(),
                 appearance: Appearance = .muted,
-                shape: Shape = .rounded,
-                size: Size = .default)
+                shape: OUDSTag.Shape = .rounded,
+                size: OUDSTag.Size = .default)
     {
         self.appearance = appearance
         self.shape = shape
         self.size = size
-        type = .status(label: label, status: status)
+        type = .regular(label: label, configuration: status)
     }
 
     /// Creates a tag with a localized label, looking up the key in the given bundle.
@@ -392,8 +353,8 @@ public struct OUDSTag: View {
                 bundle: Bundle = .main,
                 status: Status = .neutral(),
                 appearance: Appearance = .muted,
-                shape: Shape = .rounded,
-                size: Size = .default)
+                shape: OUDSTag.Shape = .rounded,
+                size: OUDSTag.Size = .default)
     {
         let resolvedLabel = key.resolved(tableName: tableName, bundle: bundle)
         self.init(label: resolvedLabel, status: status, appearance: appearance, shape: shape, size: size)
@@ -416,13 +377,13 @@ public struct OUDSTag: View {
     ///    - size: The size of the tag, default set to *default*.
     public init(loadingLabel: String,
                 progress: Double? = nil,
-                shape: Shape = .rounded,
-                size: Size = .default)
+                shape: OUDSTag.Shape = .rounded,
+                size: OUDSTag.Size = .default)
     {
         appearance = .emphasized
         self.shape = shape
         self.size = size
-        type = .loader(label: loadingLabel, progress: progress)
+        type = .loading(label: loadingLabel, progress: progress)
         // "loadingLabel" instead of "label" to avoid doubts for users with init(label:status:appearance=shape:size:hasLoader) with default values
     }
 
@@ -444,8 +405,8 @@ public struct OUDSTag: View {
                 tableName: String? = nil,
                 bundle: Bundle = .main,
                 progress: Double? = nil,
-                shape: Shape = .rounded,
-                size: Size = .default)
+                shape: OUDSTag.Shape = .rounded,
+                size: OUDSTag.Size = .default)
     {
         let resolvedLabel = loadingKey.resolved(tableName: tableName, bundle: bundle)
         self.init(loadingLabel: resolvedLabel, progress: progress, shape: shape, size: size)
@@ -460,18 +421,7 @@ public struct OUDSTag: View {
             TagIcon(appearance: appearance, size: size, type: type)
         }
         .labelStyle(TagLabelStyle(appearance: appearance, shape: shape, size: size, type: type))
-        .accessibilityLabel(accessibilityLabel)
-    }
-
-    // MARK: - Helpers
-
-    /// Forges a string to vocalize with *Voice Over* describing the tag dependign to if loading state or not.
-    private var accessibilityLabel: String {
-        if case .loader = type {
-            type.label + ", " + "core_common_loading_a11y".localized()
-        } else {
-            type.label
-        }
+        .accessibilityLabel(type.accessibilityLabel)
     }
 }
 

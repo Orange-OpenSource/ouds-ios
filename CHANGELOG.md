@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `shape` and `size` mutualized within `tag` components 
 - **BREAKING**: Rename the four OUDS list styles environment values
 - Default brand style for `bullet list` component (Orange-OpenSource/ouds-ios#1877)
 - Default status for `alert message` component (Orange-OpenSource/ouds-ios#1875)

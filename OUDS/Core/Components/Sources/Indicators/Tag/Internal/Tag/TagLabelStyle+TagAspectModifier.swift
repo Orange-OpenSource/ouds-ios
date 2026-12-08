@@ -19,7 +19,7 @@ struct TagAspectModifier: ViewModifier {
 
     let appearance: OUDSTag.Appearance
     let shape: OUDSTag.Shape
-    let type: OUDSTag.`Type`
+    let type: TagContent<OUDSTag.Status>
 
     @Environment(\.theme) private var theme
     @Environment(\.skeletonState) private var skeletonState
