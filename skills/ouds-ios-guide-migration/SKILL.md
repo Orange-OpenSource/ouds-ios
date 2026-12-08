@@ -782,6 +782,8 @@ A string literal is converted to `.raw(…)` without any warning: `OUDSBulletLis
 
 ### OUDSAlertMessage — unified initializers with `OUDSTextualContent`
 
+> The eight deprecated initializer overloads described below were removed in v4.0.0.
+
 The eight initializers of `OUDSAlertMessage` (label `String` / `LocalizedStringKey` × `description` `String` / `AttributedString` × `bulletList` `[String]` / `[AttributedString]`) are deprecated and replaced by two:
 - `init(label: String, status:, description: OUDSTextualContent?, bulletList: [OUDSTextualContent], link:, onClose:)`
 - `init(_ key: LocalizedStringKey, tableName:, bundle:, status:, description: OUDSTextualContent?, bulletList: [OUDSTextualContent], link:, onClose:)`
@@ -1182,6 +1184,18 @@ In v4.0.0, `OUDSBadgeStandard` and `OUDSBadgeIcon` default to `size: .extraSmall
 ### Alert message — neutral status by default
 
 In v4.0.0, `OUDSAlertMessage` defaults to `status: .neutral(image: nil)` instead of `.positive`, for both plain and localized labels. Calls that omit `status:` still compile but display a neutral alert without an icon. Pass `status: .positive` explicitly to preserve the v3.3 appearance.
+
+### Alert message — deprecated description and bullet list initializers removed
+
+v4.0.0 removes the eight `OUDSAlertMessage` overloads deprecated in v3.2.0. For either a plain or localized label, use the initializers taking `description: OUDSTextualContent?` and `bulletList: [OUDSTextualContent]`:
+
+- `String` description → `description: .raw(details)`.
+- `String?` description → `description: details.map(OUDSTextualContent.raw)` to preserve `nil`.
+- `AttributedString` description → `description: .rich(details)`.
+- `[String]` bullets → `bulletList: items.map(OUDSTextualContent.raw)`.
+- `[AttributedString]` bullets → `bulletList: items.map(OUDSTextualContent.rich)`.
+
+String literals and arrays of string literals still work unchanged. So do omitted arguments, `description: nil`, and `bulletList: []`. This removal does not change `status:`; see the separate default change above.
 
 ### Skeleton — vertical padding by default
 

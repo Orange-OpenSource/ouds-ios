@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also simplifies `OUDSPinCodeInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -124,6 +124,20 @@ OUDSAlertMessage(label: "Changes saved")
 // v4 — keep the positive status
 OUDSAlertMessage(label: "Changes saved", status: .positive)
 ```
+
+### Alert message — deprecated description and bullet list initializers removed
+
+v4.0.0 removes the eight `OUDSAlertMessage` initializers deprecated in [v3.2.0](#v300--v320). The two remaining initializers, for plain and localized labels, take `description: OUDSTextualContent?` and `bulletList: [OUDSTextualContent]`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `description: details` (`details: String`) | `description: .raw(details)` |
+| `description: details` (`details: String?`) | `description: details.map(OUDSTextualContent.raw)` |
+| `description: details` (`details: AttributedString`) | `description: .rich(details)` |
+| `bulletList: items` (`items: [String]`) | `bulletList: items.map(OUDSTextualContent.raw)` |
+| `bulletList: items` (`items: [AttributedString]`) | `bulletList: items.map(OUDSTextualContent.rich)` |
+
+String literals such as `description: "Details"` and `bulletList: ["A", "B"]` still work unchanged with either label initializer. Omitted arguments, `description: nil`, and `bulletList: []` are unchanged. This removal does not change `status:`; see the separate default change above.
 
 ### Skeleton — vertical padding by default
 
@@ -627,6 +641,8 @@ String literals still work as is (`OUDSBulletList.Item("Label")` is `.raw("Label
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads.
 
 ### `OUDSAlertMessage` — unified initializers
+
+> The eight deprecated initializer overloads described below were removed in [v4.0.0](#v330--v400).
 
 The eight initializers of `OUDSAlertMessage` (label as `String` or `LocalizedStringKey` × `description` as `String` or
 `AttributedString` × `bulletList` as `[String]` or `[AttributedString]`) are deprecated and replaced by two unified ones:
