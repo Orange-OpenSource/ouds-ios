@@ -62,15 +62,6 @@ struct ListItemTextContainer: View {
 
                 HStack {
                     switch data.labelContent {
-                    case let .text(labelText, isBold): // TODO: v4 - Remove this case as manager by .textual
-                        Group {
-                            if isBold {
-                                Text(labelText).labelStrongLarge(theme)
-                            } else {
-                                Text(labelText).labelDefaultLarge(theme)
-                            }
-                        }
-                        .frame(maxWidth: maxWidth, alignment: .leading)
                     case let .textual(content, isBold: isBold):
                         Group {
                             if isBold {

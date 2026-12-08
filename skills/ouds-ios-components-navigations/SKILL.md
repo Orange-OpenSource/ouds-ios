@@ -158,7 +158,7 @@ OUDSToolBarItem { Menu("More") { Button("Option 1") {} } }
 | Type | Purpose |
 |------|---------|
 | `OUDSListItemData` | Textual data: label, description, overline, extraLabel, helperText, textSlot, bottomSlot |
-| `OUDSListItemData.Label` | Label content: `.textual(OUDSTextualContent, isBold:)`, `.custom(AnyView, accessibilityLabel:)` (`.text` is deprecated); string-literal convertible |
+| `OUDSListItemData.Label` | Label content: `.textual(OUDSTextualContent, isBold:)` or `.custom(AnyView, accessibilityLabel:)`; string-literal convertible |
 | `OUDSTextualContent` | Shared text payload for `description` / `overline` / `extraLabel` / `helperText`: `.raw(String)`, `.localized(LocalizedStringKey, tableName:, bundle:)` or `.rich(AttributedString)`; string-literal convertible |
 | `OUDSListItemLeading` | Leading element: icon, image, flag, avatar, custom view |
 | `OUDSListItemTrailing` | Trailing element: text, badge, tag, icon, image, flag, avatar, custom view |
@@ -169,9 +169,8 @@ OUDSToolBarItem { Menu("More") { Button("Option 1") {} } }
 > **Rich text**: every textual field (label, description, overline, extraLabel, helperText) accepts
 > a raw `String`, a localized string or a styled `AttributedString`. Pass string literals directly
 > (`label: "Label", description: "Desc"`), or use `.textual(.rich(...))` for the label and
-> `.rich(...)` / `.localized(...)` for the other fields. Never use the deprecated `Label.text`.
-> **Literal pitfall**: a bare literal label with no textual field (`OUDSListItemData(label: "Label")`, or with only `textSlot` / `bottomSlot`)
-> may select a deprecated initializer (warning): write `label: .textual("Label")`. Same for a custom view label with a literal `overline`: write `overline: .raw("…")`.
+> `.rich(...)` / `.localized(...)` for the other fields. `Label.text` was removed in v4.0.0;
+> use `.textual(.raw(title), isBold: bold)` for a `String` variable.
 
 **Shared view modifiers:**
 

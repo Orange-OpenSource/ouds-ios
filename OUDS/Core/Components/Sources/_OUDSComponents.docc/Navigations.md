@@ -342,13 +342,10 @@ OUDSStaticListItem(
 Every textual field (`label`, `description`, `overline`, `extraLabel`, `helperText`) accepts
 a raw `String`, a localized string or an `AttributedString`. The optional fields use ``OUDSTextualContent``
 (`.raw` / `.localized` / `.rich`) while the label uses ``OUDSListItemData/Label``
-(`.textual` / `.custom`, the `.text` case being deprecated since 3.2.0).
+(`.textual` / `.custom`). The former `.text` case was removed in 4.0.0; use `.textual(.raw(title), isBold: bold)` for a `String` variable.
 
 String literals are accepted thanks to `ExpressibleByStringLiteral` on both types, so plain
 text call sites remain concise: `label: "Label", description: "Description"`.
-
-> Note: a bare literal label with no textual field (`OUDSListItemData(label: "Label")`, or with only `textSlot` / `bottomSlot`) may select a
-> deprecated initializer and emit a deprecation warning. Write `label: .textual("Label")` in that case.
 
 ```swift
 // Fully styled label and overline (user controls fonts, colors, markdown…)

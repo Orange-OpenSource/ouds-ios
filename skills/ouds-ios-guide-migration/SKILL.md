@@ -668,7 +668,7 @@ OUDSLink(text: "Back", indicator: .previous, size: .default) { }
 
 ### OUDSListItemData — unified initializers with `OUDSTextualContent` and `.textual` label
 
-> The six deprecated initializer overloads described below were removed in v4.0.0.
+> The six deprecated initializer overloads and `Label.text` were removed in v4.0.0. `Label.textual` keeps its name.
 
 The six initializers of `OUDSListItemData` (one per combination of `String` / `some View` / `LocalizedStringKey` label × raw / `AttributedString` overline) are deprecated and replaced by two unified initializers:
 - `init(label: Label, description:, overline:, extraLabel:, helperText:, textSlot:, bottomSlot:)`
@@ -678,7 +678,7 @@ They accept:
 - a `OUDSListItemData.Label` for the label, with cases `.textual(OUDSTextualContent, isBold:)`, `.custom(AnyView, accessibilityLabel:)` and the **deprecated** `.text(String, isBold:)`;
 - a `OUDSTextualContent?` (public, `@frozen` enum with `.raw(String)`, `.localized(LocalizedStringKey, tableName:, bundle:)` and `.rich(AttributedString)`) for each of `description`, `overline`, `extraLabel`, `helperText`.
 
-Both `OUDSTextualContent` and `Label` conform to `ExpressibleByStringLiteral`: `label: "Foo"` is `.textual(.raw("Foo"), isBold: false)` and `description: "Bar"` is `.raw("Bar")`. **Never use `.text(…)` on a `Label` in new code.** In v4, `.textual` will be renamed `.text`.
+Both `OUDSTextualContent` and `Label` conform to `ExpressibleByStringLiteral`: `label: "Foo"` is `.textual(.raw("Foo"), isBold: false)` and `description: "Bar"` is `.raw("Bar")`. Use `.textual(…)` rather than the deprecated `.text(…)` when targeting v3.2 or newer.
 
 | Old (v3.0 — deprecated) | New (v3.2) |
 |---|---|
@@ -1271,14 +1271,17 @@ v4.0.0 removes `OUDSTextArea.HelperText.plain(String)` and `.rich(AttributedStri
 
 In switches over `HelperText`, use `case let .textual(content)` for all textual formats. `.charactersMaxCount(UInt16)` is unchanged.
 
-### List item data — deprecated initializers removed
+### List item data — deprecated initializers and `Label.text` removed
 
 The six `OUDSListItemData` initializers deprecated in v3.2.0 are removed in v4.0.0. Use the `Label` initializer for textual labels or keep `label: view, accessibilityLabel: label` for custom views:
 
 - `label: title, hasBoldLabel: bold` → `label: .textual(.raw(title), isBold: bold)` for `title: String`. A string literal alone remains valid.
+- `label: .text(title, isBold: bold)` → `label: .textual(.raw(title), isBold: bold)`; `Label.text` was also deprecated in v3.2.0 and removed in v4.0.0.
 - `key: key, tableName: table, bundle: bundle, hasBoldLabel: bold` → `label: .textual(.localized(key, tableName: table, bundle: bundle), isBold: bold)`.
 - For `description:`, `overline:`, `extraLabel:`, and `helperText:`, use `.raw(value)` for a `String` or `value.map(OUDSTextualContent.raw)` for a `String?`. For an `AttributedString` overline, use `.rich(value)`.
-- Pass `description:` before `overline:` when supplying both. Slots and `Label` cases are unchanged by this removal.
+- Pass `description:` before `overline:` when supplying both. Slots are unchanged.
+
+`.textual` keeps its name and `.custom` is unchanged. In switches over `Label`, remove the `.text` branch and handle textual values in `case let .textual(content, isBold)`. Use `content.rawValue` if a plain string is needed.
 
 ### Navigation link — deprecated initializers removed
 
