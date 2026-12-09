@@ -91,7 +91,7 @@ import SwiftUI
 ///
 /// - Version: 1.0.0 (Figma component design version)
 /// - Since: 4.0.0
-@available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
+@available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
 public struct OUDSCard<Content: View>: View {
 
     // MARK: Properties

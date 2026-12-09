@@ -17,7 +17,7 @@ import SwiftUI
 /// Could be a determinate or indeterminate progress indicator.
 ///
 /// - Since: 4.0.0
-@available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
+@available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
 @frozen public struct OUDSActionCardLoader: View {
 
     // MARK: Properties

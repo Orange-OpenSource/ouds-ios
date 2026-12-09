@@ -18,7 +18,7 @@ import SwiftUI
 /// and elevation are rendered.
 ///
 /// - Since: 4.0.0
-@available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
+@available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
 @frozen public enum OUDSCardStyle {
 
     /// A card with a filled background, with no border and no elevation.
