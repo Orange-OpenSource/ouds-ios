@@ -180,6 +180,10 @@ You cannot derivate the *Orange Compact* theme.
 
 ![A bullet list component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_OrangeCompact.png)
 
+#### Card
+
+![A card component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_OrangeCompact.png)
+
 ### Controls
 
 #### Checkboxes

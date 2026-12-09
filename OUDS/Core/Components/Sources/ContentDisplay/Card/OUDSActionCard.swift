@@ -84,19 +84,19 @@ import SwiftUI
 ///
 /// ### Orange
 ///
-/// ![A custom view inside a card with Orange theme](component_card_Orange)
+/// ![A custom view inside a card in light and dark mode with Orange theme](component_card_Orange)
 ///
 /// ### Orange Compact
 ///
-/// ![A custom view inside a card with Orange Compact theme](component_card_OrangeCompact)
+/// ![A custom view inside a card in light and dark mode with Orange Compact theme](component_card_OrangeCompact)
 ///
 /// ### Sosh
 ///
-/// ![A custom view inside a card with Sosh theme](component_card_Sosh)
+/// ![A custom view inside a card in light and dark mode with Sosh theme](component_card_Sosh)
 ///
 /// ### Wireframe
 ///
-/// ![A custom view inside a card with Wireframe theme](component_card_Wireframe)
+/// ![A custom view inside a card in light and dark mode with Wireframe theme](component_card_Wireframe)
 ///
 /// - Version: 1.0.0 (Figma component design version)
 /// - Since: 4.0.0

@@ -17,7 +17,7 @@
 
 ### Overview
 
-It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, and deprecated list item and PIN code input token aliases. It also unifies the error cases on `OUDSPinCodeInput.Status`, `OUDSTextArea.Status`, and `OUDSTextInput.Status`, consolidates switch cursor sizes, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, along with deprecated list item, PIN code input, and text input token names. It also unifies the error cases on `OUDSPinCodeInput.Status`, `OUDSTextArea.Status`, and `OUDSTextInput.Status`, consolidates switch cursor sizes and colored surface environment keys, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
 
 ### Typography — new default values
 
@@ -286,17 +286,19 @@ OUDSNavigationLink(data: .init(label: .textual(.localized(key, tableName: table,
 
 These are internal `EnvironmentValues` keys. No application changes are required: the public view modifiers, including `.oudsListItemContainerAlignment(...)`, `.oudsListContentStyle(...)`, `.oudsListItemRoundedMedia(...)`, and `.oudsListItemSize(...)`, keep their names.
 
-### List item and PIN code input tokens — deprecated aliases removed
+### List item, PIN code input, and text input tokens — deprecated names removed
 
-The following tokens were renamed in [v3.3.0](#v320--v330). Only the deprecated aliases are removed in v4.0.0. If you already use the new names, no change is needed.
+The following tokens were renamed in [v3.3.0](#v320--v330). The deprecated names are removed in v4.0.0. If you already use the new names, no change is needed.
 
 | Removed in v4.0.0 | Use instead |
 |---|---|
 | `theme.listItem.colorBgBadgeSafetyArea` | `theme.listItem.colorBadgeSafetyArea` |
 | `theme.pinCodeInput.sizeMinWidth` | `theme.pinCodeInput.sizeMinWidthDigitInput` |
 | `theme.pinCodeInput.sizeMaxWidth` | `theme.pinCodeInput.sizeMaxWidthDigitInput` |
+| `theme.textInput.spacePaddingBlockTopHelperText` | `theme.textInput.spacePaddingBlockHelperText` |
+| `theme.textInput.spacePaddingInlineTrailingAction` | `theme.textInput.spacePaddingInlineLeadingTrailingAction` |
 
-**Required action**: Update usages, custom provider declarations and overrides, and associated tests. Do not rename `sizeMinWidth` or `sizeMaxWidth` globally: other components still use these names.
+**Required action**: Update usages, custom provider declarations and overrides, and associated tests. Scope the renames to the namespaces shown: other components still use some of the old names.
 
 ### Switch — unified cursor size tokens
 
@@ -340,6 +342,8 @@ The three old property names are removed in v4.0.0. Apply the same renames to pr
 | `hasRoundedListItems` | `hasRoundedCardItems` |
 
 The full v4 parameter order is `hasRoundedAlerts`, `hasRoundedButtons`, `hasRoundedCardItems`, `hasRoundedChatInputs`, `hasRoundedInputs`, `hasRoundedModals`, `hasRoundedProgressIndicators`. Every parameter still defaults to `false`, so `Tuning()` is unchanged.
+
+`hasRoundedCardItems` controls corners on `OUDSCard`, `OUDSActionCard`, and list items using a card style. `hasRoundedButtons` does not control action card corners.
 
 ```swift
 // Before
@@ -414,6 +418,10 @@ var body: some View {
 }
 ```
 
+### New in v4.0.0 — cards
+
+`OUDSCard` is a non-interactive container that can hold independent controls. Use `OUDSActionCard` when the entire card performs one action; providing a loader disables that action until loading ends. These are new components, not mandatory replacements for existing list items. See the [Content Display usage skill](skills/ouds-ios-components-content-display/SKILL.md#cards-since-ouds-400) for examples.
+
 ### Compatibility
 
 - **Source compatibility**: No. Deprecated APIs and public environment keys were removed, and some defaults changed even for code that still compiles.
@@ -485,7 +493,7 @@ theme.textInput.spacePaddingBlockHelperText
 theme.textInput.spacePaddingInlineLeadingTrailingAction
 ```
 
-The former names are deprecated in `TextInputComponentTokens`, not removed from the protocol.
+The former names are deprecated in `TextInputComponentTokens` in v3.3.0 and removed in v4.0.0.
 
 **Required action**: Rename these tokens in text input usages, custom provider declarations,
 overrides and associated tests. Components now read the new tokens, so custom providers must

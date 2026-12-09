@@ -39,6 +39,7 @@ OUDSBulletList {
 - Use `OUDSCard(style:content:)` when the card itself isn't interactive. It can contain separate controls, such as a button or a link.
 - Use `OUDSActionCard(style:loader:action:content:)` when activating the whole card triggers one action. It is already a button: don't wrap it in another button or put independent controls in its content.
 - Both cards take a SwiftUI `@ViewBuilder`. They style and clip the content, but you supply its layout and padding. Use the examples below inside a view with `import SwiftUI` and `import OUDSSwiftUI`.
+- Both cards use `theme.tuning.hasRoundedCardItems` for their corners, not `hasRoundedButtons`. The same flag applies to list items using a card style.
 
 ### Shared styles (`OUDSCardStyle`)
 
@@ -107,7 +108,7 @@ OUDSActionCard(style: .filled(), action: openPlanDetails) { _ in
 
 - `.disabled(_:)` applies disabled styling to both card types and prevents the action card from activating.
 - `.showSkeleton(isVisible:)` shows a placeholder on either card while content is unavailable. An action card does not run its action while the skeleton is visible.
-- `loader:` is available only on `OUDSActionCard`. Pass `nil` to show the content, `OUDSActionCardLoader()` for an indeterminate spinner, or `OUDSActionCardLoader(progress: 0.75)` for determinate progress (`0...1`). The loader hides the content without removing it from the layout. **It does not prevent activation on its own**: use `.disabled(isLoading)` if repeated activation should be blocked.
+- `loader:` is available only on `OUDSActionCard`. Pass `nil` to show the content, `OUDSActionCardLoader()` for an indeterminate spinner, or `OUDSActionCardLoader(progress: 0.75)` for determinate progress (`0...1`). The loader hides the content without removing it from the layout and disables activation while present. VoiceOver reads the localized loading label, the percentage when available, and the button's disabled state. No additional `.disabled(isLoading)` or loading accessibility label is needed.
 
 ```swift
 OUDSCard(style: .filled()) {
@@ -124,8 +125,6 @@ OUDSActionCard(
     Text("Download bill")
         .padding()
 }
-.accessibilityLabel(isDownloading ? Text("Downloading bill") : Text("Download bill"))
-.disabled(isDownloading)
 ```
 
 In this example, `downloadProgress` is an optional `Double`: keep it `nil` until the download can report progress.
