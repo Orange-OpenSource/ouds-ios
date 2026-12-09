@@ -32,6 +32,7 @@ struct CardStyleModifier: ViewModifier {
         ZStack {
             if let loader {
                 loader
+                    .accessibilityHidden(true) // The action card provides the loading label.
                 content.hidden()
             } else {
                 content

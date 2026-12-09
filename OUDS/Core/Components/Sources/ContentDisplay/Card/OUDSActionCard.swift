@@ -54,7 +54,7 @@ import SwiftUI
 ///
 ///
 ///    // Set the card in loading state with progress
-///    OUDSActionCard(style: .filled(), lodader: .init(progress: 0.75)) {
+///    OUDSActionCard(style: .filled(), loader: .init(progress: 0.75)) {
 ///        // Do some action here
 ///    } content: { interactionState in
 ///         CardContent()
@@ -66,6 +66,7 @@ import SwiftUI
 /// The card automatically reacts to the `View/disabled(_:)` method to adjust its background
 /// and borders rendering (e.g. for a disabled interaction state), and supports skeleton loading
 /// through the `View/showSkeleton(isVisible:isAnimated:)` modifier applied around its clipped shape.
+/// Providing a loader disables the card's action until the loader is removed.
 ///
 /// ## Accessibility considerations
 ///
@@ -73,6 +74,7 @@ import SwiftUI
 /// If the `View` with the ``OUDSActionCard`` has actions (at least one, otherwise use ``OUDSCard`` instead), you will have to
 /// use [the accessibility actions from Voice Over](https://developer.apple.com/documentation/swiftui/view/accessibilityactions(_:)).
 /// In addition, you should priorize [the order of the focus Voice Over must follow](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)).
+/// While the loader is visible, VoiceOver reads the localized loading state and the percentage if progress is available.
 ///
 /// ## Design documentation
 ///
@@ -108,15 +110,17 @@ public struct OUDSActionCard<Content: View>: View {
     private let content: (_ interactionState: OUDSButtonInteractionState) -> Content
     private let action: () -> Void
 
+    @Environment(\.skeletonState) private var skeletonState
+
     // MARK: Initializer
 
     /// Creates a card with the given style and content.
     ///
-    /// Use the `View/disabled(_:)` method to have component in disabled state.
+    /// Use the `View/disabled(_:)` method to disable the card independently of loading.
     ///
     /// - Parameters:
     ///    - style: The ``OUDSCardStyle`` applied to the card, defining its background, borders and elevation.
-    ///    - loader: A lodaer description if card is in loading state, Ignored if card is disabled.  Default `nil`.
+    ///    - loader: The loading indicator to display while the card's action is disabled. Defaults to `nil`.
     ///    - action: The action called when card is clicked.
     ///    - content: A view builder that produces the content to display inside the card. The ``OUDSButtonInteractionState``
     ///    can be used by builder to adjust its content according to state value.
@@ -134,7 +138,7 @@ public struct OUDSActionCard<Content: View>: View {
     // MARK: Body
 
     public var body: some View {
-        OUDSInteractionButton(action: action) { interactionState in
+        let button = OUDSInteractionButton(action: action) { interactionState in
             let styledContent = content(interactionState)
                 .modifier(CardStyleModifier(style: style,
                                             loader: loader,
@@ -146,6 +150,16 @@ public struct OUDSActionCard<Content: View>: View {
             } else {
                 styledContent
             }
+        }
+        .disabled(loader != nil)
+
+        let loadingLabel = skeletonState == nil ? loader?.loadingAccessibilityLabel : nil
+        if #available(iOS 18, macOS 15, visionOS 2, tvOS 18, *) {
+            button.accessibilityLabel(Text(verbatim: loadingLabel ?? ""), isEnabled: loadingLabel != nil)
+        } else if let loadingLabel {
+            button.accessibilityLabel(Text(verbatim: loadingLabel))
+        } else {
+            button
         }
     }
 }

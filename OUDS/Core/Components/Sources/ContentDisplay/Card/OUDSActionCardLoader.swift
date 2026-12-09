@@ -16,13 +16,15 @@ import SwiftUI
 /// Describes the loader of an ``OUDSActionCard`` in loading state.
 /// Could be a determinate or indeterminate progress indicator.
 ///
-/// - Since: 3.4.0
+/// - Since: 4.0.0
 @available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
 @frozen public struct OUDSActionCardLoader: View {
 
-    // MARK: Store properties
+    // MARK: Properties
 
     private let progress: Double?
+
+    private static let progressIndicatorSize: CGFloat = 40
 
     // MARK: Initializer
 
@@ -41,13 +43,19 @@ import SwiftUI
             OUDSCircularProgressIndicator(progress: progress,
                                           status: .accent,
                                           track: false,
-//                                          animated: false,
-                                          size: 40)
+                                          animated: true,
+                                          size: Self.progressIndicatorSize)
         } else {
             OUDSCircularProgressIndicator(status: .accent,
                                           track: false,
                                           gapSize: .default,
-                                          size: 40)
+                                          size: Self.progressIndicatorSize)
         }
+    }
+
+    // MARK: - Helpers
+
+    var loadingAccessibilityLabel: String {
+        LoadingAccessibility.label(progress: progress)
     }
 }

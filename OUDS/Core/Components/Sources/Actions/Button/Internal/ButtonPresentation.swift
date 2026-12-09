@@ -48,19 +48,13 @@ struct ButtonPresentation: ViewModifier {
         #endif
     }
 
+    // MARK: - Helper
+
     private var resolvedAccessibilityLabel: Text {
         guard case let .loading(progress) = style else {
             return accessibilityLabel
         }
 
-        let loadingLabel = "core_common_loading_a11y".localized()
-        guard let progress else {
-            return Text(verbatim: loadingLabel)
-        }
-
-        let clamped = min(max(progress, 0.0), 1.0)
-        let percent = Int((clamped * 100).rounded())
-        let percentValue = "core_progressIndicator_percent_value".localized(with: percent)
-        return Text(verbatim: "\(loadingLabel), \(percentValue)")
+        return Text(verbatim: LoadingAccessibility.label(progress: progress))
     }
 }
