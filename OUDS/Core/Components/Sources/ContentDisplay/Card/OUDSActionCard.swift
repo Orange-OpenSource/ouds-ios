@@ -70,7 +70,7 @@ import SwiftUI
 /// ## Accessibility considerations
 ///
 /// Always check the results of rich text mode with high contrast, light and dark modes, and Voice Over vocalization.
-/// If the `View` with the ``OUDSActionCard`` as actions (at least one, otherwise use ``OUDSCard`` instead), you will have to
+/// If the `View` with the ``OUDSActionCard`` has actions (at least one, otherwise use ``OUDSCard`` instead), you will have to
 /// use [the accessibility actions from Voice Over](https://developer.apple.com/documentation/swiftui/view/accessibilityactions(_:)).
 /// In addition, you should priorize [the order of the focus Voice Over must follow](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)).
 ///
@@ -135,10 +135,17 @@ public struct OUDSActionCard<Content: View>: View {
 
     public var body: some View {
         OUDSInteractionButton(action: action) { interactionState in
-            content(interactionState)
+            let styledContent = content(interactionState)
                 .modifier(CardStyleModifier(style: style,
                                             loader: loader,
                                             interactionState: interactionState))
+
+            if case .outlined = style {
+                // The outlined style has no fill, but its transparent area must still respond to presses.
+                styledContent.contentShape(Rectangle())
+            } else {
+                styledContent
+            }
         }
     }
 }

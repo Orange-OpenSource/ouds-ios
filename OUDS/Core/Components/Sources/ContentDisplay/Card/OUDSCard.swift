@@ -34,7 +34,7 @@ import SwiftUI
 ///
 /// To do so, the card can be wrapped in the ``OUDSColoredSurface`` with the desired color within the supported ones. The other colors has same behavior as the `onBgPrimary`.
 ///
-/// ```
+/// ```swift
 /// OUDSColoresdSurface(.bgPrimary) {
 ///    OUDSCard(style: .elevated()) {
 ///       CardContent()
@@ -63,7 +63,9 @@ import SwiftUI
 /// ## Accessibility considerations
 ///
 /// Always check the results of rich text mode with high contrast, light and dark modes, and Voice Over vocalization.
-/// You should priorize [the order of the focus Voice Over must follow](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)).
+/// If the `View` has actions, you will have to
+/// use [the accessibility actions from Voice Over](https://developer.apple.com/documentation/swiftui/view/accessibilityactions(_:)).
+/// In addition, you should priorize [the order of the focus Voice Over must follow](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)).
 ///
 /// ## Design documentation
 ///
