@@ -115,7 +115,7 @@ VStack {
        CardContent()
    }
 }
-.background(theme.color.bgPrimary)
+.background(theme.colors.bgPrimary)
 
 // An elevated (static) card displayed on `primary` background using OUDSColoredSurface
 OUDSColoredSurface(color: theme.colorModes.onBgPrimary) {
