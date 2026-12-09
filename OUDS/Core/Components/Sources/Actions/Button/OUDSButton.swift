@@ -388,7 +388,7 @@ public struct OUDSButton: View {
         if coloredSurfaceMode != nil,
            appearance == .negative || appearance == .brand
         {
-            OL.fatal("An OUDSButton with OUDSButton.Appearance.{Negative | Brand} appearance has been detected as a direct or indirect child of an OUDSColoredSurface, which is not allowed.")
+            OL.fatal("An OUDSButton with negative or brand appearance has been detected within OUDSColoredSurface, which is not allowed.")
         }
 
         Button {
@@ -399,7 +399,8 @@ public struct OUDSButton: View {
             buttonLabel
         }
         .modifier(ButtonPresentation(appearance: appearance,
-                                     style: style, size: size,
+                                     style: style,
+                                     size: size,
                                      isFullWidth: isFullWidth,
                                      accessibilityLabel: Text(verbatim: accessibilityLabel)))
     }

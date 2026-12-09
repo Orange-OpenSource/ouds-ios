@@ -23,7 +23,7 @@ struct ButtonBorderModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
-    
+
     // MARK: Stored Properties
 
     let appearance: OUDSButton.Appearance

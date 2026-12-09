@@ -39,7 +39,7 @@ struct CardBordersModifier: ViewModifier {
         case .elevated:
             content
                 .background {
-                    RoundedRectangle(cornerRadius: theme.cardRadius)
+                    RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault)
                         .fill(theme.colors.surfacePrimary)
                         .shadow(theme.elevations.raised)
                 }
@@ -68,7 +68,7 @@ struct CardBordersModifier: ViewModifier {
         content
             .border(style: theme.borders.styleDefault,
                     width: theme.borders.widthDefault,
-                    radius: theme.cardRadius,
+                    radius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault,
                     color: borderColor)
     }
 
@@ -81,9 +81,9 @@ struct CardBordersModifier: ViewModifier {
                     .frame(height: theme.borders.widthDefault)
                     .overlay(theme.colors.borderMuted.color(for: colorScheme))
             }
-            .clipShape(RoundedRectangle(cornerRadius: theme.cardRadius))
+            .clipShape(RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
         } else {
-            content.clipShape(RoundedRectangle(cornerRadius: theme.cardRadius))
+            content.clipShape(RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
         }
     }
 }

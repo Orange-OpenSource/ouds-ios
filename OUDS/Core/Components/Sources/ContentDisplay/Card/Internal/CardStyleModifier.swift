@@ -40,10 +40,10 @@ struct CardStyleModifier: ViewModifier {
         .modifier(CardBackgroundModifier(style: style,
                                          isLoading: loader != nil,
                                          interactionState: interactionState))
-        .clipShape(RoundedRectangle(cornerRadius: theme.cardRadius))
+        .clipShape(RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
         .modifier(CardBordersModifier(style: style,
                                       isLoading: loader != nil,
                                       interactionState: interactionState))
-        .skeleton(shape: RoundedRectangle(cornerRadius: theme.cardRadius))
+        .skeleton(shape: RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
     }
 }

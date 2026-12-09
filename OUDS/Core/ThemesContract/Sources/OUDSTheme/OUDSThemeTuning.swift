@@ -94,8 +94,6 @@ extension Tuning: Equatable {
     public static func == (lhs: Tuning, rhs: Tuning) -> Bool {
         (lhs.hasRoundedAlerts == rhs.hasRoundedAlerts)
             && (lhs.hasRoundedButtons == rhs.hasRoundedButtons)
-            && (lhs.hasRoundedListItems == rhs.hasRoundedListItems)
-            && (lhs.hasRoundedCard == rhs.hasRoundedCard)
             && (lhs.hasRoundedCardItems == rhs.hasRoundedCardItems)
             && (lhs.hasRoundedChatInputs == rhs.hasRoundedChatInputs)
             && (lhs.hasRoundedInputs == rhs.hasRoundedInputs)
@@ -107,10 +105,10 @@ extension Tuning: Equatable {
 // MARK: - Predefine tunings
 
 extension Tuning {
-    
+
     /// By default a theme does not have rounded corners at all
     public static let `default` = Tuning()
-    
+
     /// The theme tuning for *Orange France* has nothing rounded but *chat input* based components.
     public static let OrangeFrance = Tuning(hasRoundedAlerts: false,
                                             hasRoundedButtons: false,
@@ -119,13 +117,13 @@ extension Tuning {
                                             hasRoundedInputs: false,
                                             hasRoundedModals: false,
                                             hasRoundedProgressIndicators: false)
-    
+
     /// The theme tuning for *Orange Business* defines everything with rounded corners.
     public static let OrangeBusiness = Tuning.allRounded
-    
+
     /// The theme tuning for *Max It* defines everything with rounded corners.
     public static let MaxIt = Tuning.allRounded
-    
+
     /// Predefined tuning making everything rounded.
     public static let allRounded = Tuning(hasRoundedAlerts: true,
                                           hasRoundedButtons: true,
@@ -134,7 +132,7 @@ extension Tuning {
                                           hasRoundedInputs: true,
                                           hasRoundedModals: true,
                                           hasRoundedProgressIndicators: true)
-    
+
     /// Predefined tuning making everything not rounded.
     public static let nothingRounded = Tuning(hasRoundedAlerts: false,
                                               hasRoundedButtons: false,

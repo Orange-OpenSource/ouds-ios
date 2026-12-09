@@ -12,6 +12,7 @@
 //
 
 import OUDSFoundations
+import OUDSTokensSemantic
 import SwiftUI
 
 /// Applies the same presentation and accessibility to the closure and intent buttons.
@@ -27,12 +28,12 @@ struct ButtonPresentation: ViewModifier {
 
     @State private var isHover = false
 
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
+    @Environment(\.oudsColoredSurfaceMode) private var onColoredSurface
 
     // MARK: - View Modifier
 
     func body(content: Content) -> some View {
-        if onColoredSurface, appearance == .negative || appearance == .brand {
+        if onColoredSurface != nil, appearance == .negative || appearance == .brand {
             OL.fatal("An OUDS button with a negative or brand appearance is not allowed on an OUDSColoredSurface.")
         }
 

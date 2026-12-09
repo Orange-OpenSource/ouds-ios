@@ -132,7 +132,7 @@ struct CardBackgroundModifier: ViewModifier {
             color == theme.colorModes.onBgTertiary ||
             color == theme.colorModes.onBgInverseLow ||
             color == theme.colorModes.onBgInverseHigh ||
-            color == theme.colorModes.onOverlayModal
+            color == theme.colorModes.onOverlaySurface
         {
             true
         } else {
