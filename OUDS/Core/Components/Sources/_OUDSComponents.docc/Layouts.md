@@ -33,7 +33,7 @@ To do so, some tokens associated with these specific colors can be customized an
 
 #### How it works
 
-The `OUDSColoredSurface` component adds in SwiftUI environment the actual `oudsColoredSurfaceMode`. From its value two properties are available:
+The `OUDSColoredSurface` component adds in SwiftUI environment the actual `coloredSurfaceMode`. From its value two properties are available:
 - `useMonochrome`: to inform a component that needs to use mono version of tokens 
 - `colorToken`: to inform a component it is placed on surface colored with colored find in the token according to current color scheme 
 As some modes can inverse the color shceme, the original one is added in the SwiftUI environement. It could be usefull to get the color applied to the surface from token.   
@@ -91,7 +91,7 @@ OUDSWCAG21Ratios.oudsDebugWCAG21Colors = true
 // Supposing we are in your component View / ViewModifer struct
 
 // Get the applied surface color mode
-@Environment(\.oudsColoredSurfaceMode) var surfaceColorMode
+@Environment(\.coloredSurfaceMode) var surfaceColorMode
 
 // In the function defining the color to apply, add the line below
 // where colorTokenToApply is the color to apply from a theme:

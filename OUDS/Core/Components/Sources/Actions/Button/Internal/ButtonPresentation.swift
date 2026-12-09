@@ -28,7 +28,7 @@ struct ButtonPresentation: ViewModifier {
 
     @State private var isHover = false
 
-    @Environment(\.oudsColoredSurfaceMode) private var onColoredSurface
+    @Environment(\.coloredSurfaceMode) private var onColoredSurface
 
     // MARK: - View Modifier
 

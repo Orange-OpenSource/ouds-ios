@@ -25,6 +25,7 @@ struct CardBordersModifier: ViewModifier {
     let style: OUDSCardStyle
     let isLoading: Bool
     let interactionState: OUDSButtonInteractionState
+
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
 
@@ -39,14 +40,19 @@ struct CardBordersModifier: ViewModifier {
         case .elevated:
             content
                 .background {
-                    RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault)
+                    RoundedRectangle(cornerRadius: borderRadius)
                         .fill(theme.colors.surfacePrimary)
                         .shadow(theme.elevations.raised)
                 }
         }
     }
 
-    // MARK: Border modifiers
+    // MARK: Helpers
+
+    private var borderRadius: BorderRadiusSemanticToken {
+        theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault
+    }
+
     @ViewBuilder
     private func outlined(content: Content) -> some View {
         let color = switch interactionState {
@@ -59,7 +65,7 @@ struct CardBordersModifier: ViewModifier {
         case .disabled:
             theme.colors.actionDisabled
         case .readOnly:
-            // should no appear
+            // Should not appear
             theme.colors.actionDisabled
         }
 
@@ -68,7 +74,7 @@ struct CardBordersModifier: ViewModifier {
         content
             .border(style: theme.borders.styleDefault,
                     width: theme.borders.widthDefault,
-                    radius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault,
+                    radius: borderRadius,
                     color: borderColor)
     }
 
@@ -81,9 +87,9 @@ struct CardBordersModifier: ViewModifier {
                     .frame(height: theme.borders.widthDefault)
                     .overlay(theme.colors.borderMuted.color(for: colorScheme))
             }
-            .clipShape(RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
+            .clipShape(RoundedRectangle(cornerRadius: borderRadius))
         } else {
-            content.clipShape(RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
+            content.clipShape(RoundedRectangle(cornerRadius: borderRadius))
         }
     }
 }

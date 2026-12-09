@@ -372,27 +372,13 @@ let roundsInputs = tuning.hasRoundedInputs
 `OrangeTheme` and `OrangeCompactTheme` now use `Tuning.OrangeFrance` by default instead of `Tuning.default`.
 Pass `tuning: Tuning.default` explicitly to keep the previous behavior.
 
-<<<<<<< HEAD
-### Compatibility
-
-- **Backward Compatibility**: No
-- **v3.x Support**: None
-=======
-
 ### `OUDSColoredSurface` — consolidated environment values
 
-Instead of exposing several separate environment values (a flag telling if the view is on a colored surface, the
-surface color token, and a flag telling if monochrome must be used), `OUDSColoredSurface` now exposes a single
-`oudsColoredSurfaceMode` environment value holding the `OUDSColoredSurface.SurfaceColor?` mode currently applied
-(`nil` when not on a colored surface). All the previously separate information (surface color token, monochrome flag)
-can be derived from this single mode.
+The three public environment keys `oudsOnColoredSurface`, `oudsSurfaceColor`, and `oudsUseMonochrome` are removed in v4.0.0. Use the public `coloredSurfaceMode` key instead. It contains an `OUDSColoredSurface.SurfaceColor?` (`nil` outside a colored surface). When it is present, the public helpers `mode.colorToken(in: theme)` and `mode.useMonochrome(in: theme)` give you the surface color token and monochrome flag.
 
-A second environment value, `oudsColoredSurfaceOriginalColorScheme`, is also exposed: it carries the `ColorScheme`
-as it was *before* `OUDSColoredSurface` possibly inverted it, which is useful to resolve a `MultipleColorSemanticToken`
-consistently with the color actually applied on the surface (see `OUDSCard` for an example of use).
+The public `coloredSurfaceOriginalColorScheme: ColorScheme?` key holds the scheme before the enclosing surface applied its own scheme. Use it when you need the exact light/dark variant painted by that surface. Use the current `colorScheme` for content that should follow the surface's scheme.
 
-**Impact**: Low — this only affects custom components reading the internal colored surface environment values directly;
-it does not impact simple usages of `OUDSColoredSurface(color:content:)` or `.coloredSurface(_:)`.
+**Required action**: Update custom views that read the removed keys. If you only use `OUDSColoredSurface(color:content:)` or `.coloredSurface(_:)`, those signatures are unchanged; check the separate overlay color mode rename above if you pass `onOverlayModal`.
 
 **Before**:
 ```swift
@@ -402,26 +388,35 @@ it does not impact simple usages of `OUDSColoredSurface(color:content:)` or `.co
 
 var body: some View {
     if onColoredSurface {
-        // use surfaceColor, useMonochrome, ...
+        Text(useMonochrome ? "Monochrome" : "Color")
+            .background(surfaceColor)
+    } else {
+        Text("No colored surface")
     }
 }
 ```
 
-**After**:
+**After** (inside a SwiftUI view that imports `OUDSSwiftUI`):
 ```swift
 @Environment(\.theme) private var theme
-@Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?
-@Environment(\.oudsColoredSurfaceOriginalColorScheme) private var originalColorScheme: ColorScheme?
+@Environment(\.coloredSurfaceMode) private var surfaceMode
+@Environment(\.coloredSurfaceOriginalColorScheme) private var originalColorScheme
 
 var body: some View {
-    if let coloredSurfaceMode {
-        let surfaceColor = coloredSurfaceMode.colorToken(in: theme)
-        let useMonochrome = coloredSurfaceMode.useMonochrome(in: theme)
-        // ...
+    if let surfaceMode, let originalColorScheme {
+        let surfaceColor = surfaceMode.colorToken(in: theme).color(for: originalColorScheme)
+        let useMonochrome = surfaceMode.useMonochrome(in: theme)
+        Text(useMonochrome ? "Monochrome" : "Color")
+            .background(surfaceColor)
+    } else {
+        Text("No colored surface")
     }
 }
 ```
->>>>>>> 6a4eef783c (feat: update environemnt variable of OUDSColoredSurface)
+
+### Compatibility
+
+- **Source compatibility**: No. Deprecated APIs and public environment keys were removed, and some defaults changed even for code that still compiles.
 
 ## v3.2.0 → v3.3.0
 

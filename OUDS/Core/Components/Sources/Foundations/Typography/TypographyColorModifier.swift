@@ -15,8 +15,7 @@ import OUDSThemesContract
 import OUDSTokensSemantic
 import SwiftUI
 
-// Apply the correct color according to the `isEnabled` flag
-
+/// Applies the correct color according to the `isEnabled` flag
 struct TypographyColorModifier: ViewModifier {
 
     // MARK: Properties

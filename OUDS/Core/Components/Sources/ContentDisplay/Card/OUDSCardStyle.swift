@@ -13,10 +13,11 @@
 
 import SwiftUI
 
-/// Describes the visual style of an ``OUDSCard`` and ``OUDSActionCard``, defining how its background, borders
+// MARK: - OUDS Card Style
+/// Describes the visual style of an ``OUDSCard`` and ``OUDSActionCard``, defining how their background, borders
 /// and elevation are rendered.
 ///
-/// - Since: 3.4.0
+/// - Since: 4.0.0
 @available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
 @frozen public enum OUDSCardStyle {
 
@@ -34,15 +35,17 @@ import SwiftUI
     /// A card with an elevation (shadow) effect, with no visible border.
     ///
     /// - Parameters
-    ///     - useAlternativeBackground: Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
-    ///     - onBackground: The background color on which the card is displayed. `coloredSurface` by default.
+    ///    - useAlternativeBackground: Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
+    ///    - onBackground: The background color on which the card is displayed. `coloredSurface` by default.
     case elevated(useAlternativeBackground: Bool = false,
                   onBackground: OUDSElevatedCardOnBackgroundColor = .coloredSurface)
 }
 
-/// Represents the possible background colors on which an ``OUDSCard`` or  an ``OUDSActionCard``in elevated style can be displayed.
+// MARK: - OUDS Elevated Card On Background Color
+
+/// Represents the possible background colors on which an ``OUDSCard`` and  an ``OUDSActionCard`` in elevated style can be displayed.
 ///
-/// - Since: 3.4.0
+/// - Since: 4.0.0
 @available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
 @frozen public enum OUDSElevatedCardOnBackgroundColor {
     /// Card is on surface with `primary` color

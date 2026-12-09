@@ -155,7 +155,7 @@ public struct OUDSButton: View {
     let isFullWidth: Bool
 
     @Environment(\.skeletonState) private var skeletonState
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
 
     private enum `Type` {
         case text(String)

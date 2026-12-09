@@ -15,13 +15,13 @@ import OUDSTokensSemantic
 import SwiftUI
 
 extension EnvironmentValues {
+
     /// Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) is on colored surface and
     /// which mode is applied.
-    /// From this mode it is possible to get some properties to let component adjust its content.
-    /// - the color applied on surface from token : See `OUDSColoredSurface.SurfaceColor/colorToken(in:)` or `OUDSThme/colorToken(from:)`
-    /// - the use monochrome flag : See `OUDSColoredSurface.SurfaceColor/useMonochrome(in:)` or `OUDSThme/useMonochrome(from:)
-    @Entry public var oudsColoredSurfaceMode: OUDSColoredSurface.SurfaceColor? // TODO: #533 - Pas de prefix "oudus"
+    /// From this mode it is possible to get some properties to let component adjust its conten like the color applied on surface from token
+    /// or if monochrome must be used.
+    @Entry public var coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?
 
-    /// The original `SwifTUI.ColorScheme`before to be modified by the ``OUDSColoredSurface`` if needed.
-    @Entry public var oudsColoredSurfaceOriginalColorScheme: ColorScheme?
+    /// The original `SwiftUI.ColorScheme`before to be modified by the ``OUDSColoredSurface`` if needed.
+    @Entry public var coloredSurfaceOriginalColorScheme: ColorScheme?
 }

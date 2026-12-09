@@ -36,7 +36,7 @@ struct LinkTextAndIndicatorView: View {
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.layoutDirection) private var layoutDirection
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass

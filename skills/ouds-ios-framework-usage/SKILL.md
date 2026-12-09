@@ -476,7 +476,6 @@ Load the matching skill for the component family you need. Each family skill mir
 | Navigations | `ouds-ios-components-navigations` | OUDSLink, list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSTabBar, OUDSToolBarItem / `toolBarTop` / `toolBarBottom` |
 
 ---
-=======
 ## Detection grep commands
 
 ```bash
@@ -514,7 +513,7 @@ grep -rnE 'OUDSNavigationLink[(](title:|"|_ )' --include="*.swift" .
 grep -rnE '[.]hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_:]|$)' \
   --include="*.swift" .
 
-# Deprecated OUDSColoredSurface separate environment values (v3.4.0) — replaced by oudsColoredSurfaceMode.
+# Deprecated OUDSColoredSurface separate environment values (v3.4.0) — replaced by coloredSurfaceMode.
 grep -rnE \
   'oudsOnColoredSurface|oudsSurfaceColor|oudsUseMonochrome' \
   --include="*.swift" .
@@ -533,4 +532,3 @@ grep -rn \
 grep -rn \
   "oudsVerticalSizeClass\|UnorderedIcon\|\.free(\|OUDSTabBar(selected:\|\.ouds[A-Z]\|Multiple.*Tokens\b\|OrangeBusinessTools\|buttonBorderRadius\|buttonBorderWidth" \
   --include="*.swift" .
->>>>>>> 6a4eef783c (feat: update environemnt variable of OUDSColoredSurface)

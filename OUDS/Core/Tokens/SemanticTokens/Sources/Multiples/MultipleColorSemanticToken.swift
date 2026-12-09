@@ -160,27 +160,28 @@ extension OUDSWCAG21Ratio {
     /// If some ratios are not reached, displays a warning in logs.
     ///
     /// ```swift
-    /// // Assuming you use a color from a theme
-    /// @Environment(\.theme) var theme
-    /// // Assuming a component is used on a colored surface, get the surface color
-    /// @Environment(\.oudsColoredSurfaceMode) var surfaceColorMode
+    ///     // Assuming you use a color from a theme
+    ///     @Environment(\.theme) var theme
     ///
-    /// // Supposing you want to apply "someColor" on a component on the colored surface
-    /// let colorToApply = theme.colors.someColor
+    ///     // Assuming a component is used on a colored surface, get the surface color
+    ///     @Environment(\.coloredSurfaceMode) var surfaceColorMode
     ///
-    /// // Assuming a component is used on a colored surface, get the surface color
-    /// var surfaceColor:  MultipleColorSemanticToken? {
-    ///    surfaceColorMode?.colorToken(in: theme)
-    /// }
+    ///     // Supposing you want to apply "someColor" on a component on the colored surface
+    ///     let colorToApply = theme.colors.someColor
     ///
-    /// // If you want to check for textual component
-    /// OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor)
+    ///     // Assuming a component is used on a colored surface, get the surface color
+    ///     var surfaceColor:  MultipleColorSemanticToken? {
+    ///         surfaceColorMode?.colorToken(in: theme)
+    ///     }
     ///
-    /// // If you want to check for non-textual component (i.e. images, chevrons, indicators, ...)
-    /// OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor, .nonTextual)
+    ///     // If you want to check for textual component
+    ///     OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor)
     ///
-    /// // If you want to check the AAA requirements instead of AA (by default)
-    /// OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor, .AAA)
+    ///     // If you want to check for non-textual component (i.e. images, chevrons, indicators, ...)
+    ///     OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor, .nonTextual)
+    ///
+    ///     // If you want to check the AAA requirements instead of AA (by default)
+    ///     OUDSWCAG21Ratio.debugContrastRatio(colorToApply, surfaceColor, .AAA)
     /// ```
     ///
     /// - Parameters:

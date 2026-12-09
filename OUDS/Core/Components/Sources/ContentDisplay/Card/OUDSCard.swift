@@ -11,35 +11,28 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-import OUDSThemesContract
-import OUDSTokensSemantic
 import SwiftUI
 
-/// A ``OUDSCard`` is a container component used to group related content (text, images, buttons,  etc.)
+/// An ``OUDSCard`` is a container component used to group related content (text, images, buttons,  etc.)
 /// inside a styled surface with a background, optional borders and optional elevation.
 ///
-/// The card does not impose any particular content layout: you provide the content yourself
-/// through a `@ViewBuilder`, and the card applies the background, borders, corner radius and
-/// skeleton loading behavior according to the given ``OUDSCardStyle``.
+/// The card does not impose any particular content layout: any content can be provided through a `@ViewBuilder`,
+/// and the card applies the background, borders, corner radius and skeleton loading behavior according to the given ``OUDSCardStyle``.
 ///
 /// ## Code samples
 ///
 /// ```swift
-/// // An outlied card
+/// // An outlined card
 /// OUDSCard(style: .outlined) {
 ///     CardContent()
 /// }
-///
 /// ```
 ///
 /// ## Background support
 ///
-/// For elevated style, the card need to know the color of surface where it is placed to adjust its background to apply elevation effect.
+/// For elevated style, the card needs to know the color of surface where it is placed to adjust its background to apply elevation effect.
 ///
-/// Two solution are proposed:
-///
-/// 1. Wrapping the card in the ``OUDSColoredSurface`` with the desired color. In that case the 6 following colors
-/// are supported: (onBgPrimary, onBgSecondary, onBgTertiary, onBgInverseHigh,, onBgInverseLow, onOverModal). The other colors has same behavior as the `onBgPrimary`.
+/// To do so, the card can be wrapped in the ``OUDSColoredSurface`` with the desired color within the supported ones. The other colors has same behavior as the `onBgPrimary`.
 ///
 /// ```
 /// OUDSColoresdSurface(.bgPrimary) {
@@ -49,10 +42,8 @@ import SwiftUI
 /// }
 /// ```
 ///
-/// 2. Applying background on background
-///
-/// In that case the color is applyed to the background of the parent view and the same color is provided to the elevated
-/// style as parmater.
+/// Otherwise a color can be applyed to the background of the parent view and the same color is provided to the elevated
+/// style as parameter.
 ///
 /// ```
 /// VStack {
@@ -60,7 +51,7 @@ import SwiftUI
 ///       CardContent()
 ///    }
 /// }
-/// .backgrtound(.bgPrimary)
+/// .background(theme.colors.bgPrimary)
 /// ```
 ///
 /// ## Special states
@@ -72,6 +63,7 @@ import SwiftUI
 /// ## Accessibility considerations
 ///
 /// Always check the results of rich text mode with high contrast, light and dark modes, and Voice Over vocalization.
+/// You should priorize [the order of the focus Voice Over must follow](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)).
 ///
 /// ## Design documentation
 ///
@@ -81,29 +73,30 @@ import SwiftUI
 ///
 /// ### Orange
 ///
-/// ![A card component in light and dark modes with Orange theme](component_card_Orange)
+/// ![A custom view in card component with Orange theme](component_card_Orange)
 ///
 /// ### Orange Compact
 ///
-/// ![A card component in light and dark modes with Orange Compact theme](component_card_OrangeCompact)
+/// ![A custom view in card component with Orange Compact theme](component_card_OrangeCompact)
 ///
 /// ### Sosh
 ///
-/// ![A card component in light and dark modes with Sosh theme](component_card_Sosh)
+/// ![A custom view in card component  with Sosh theme](component_card_Sosh)
 ///
 /// ### Wireframe
 ///
-/// ![A card component in light and dark modes with Wireframe theme](component_card_Wireframe)
+/// ![A custom view in card component with Wireframe theme](component_card_Wireframe)
 ///
 /// - Version: 1.0.0 (Figma component design version)
-/// - Since: 3.4.0
+/// - Since: 4.0.0
 @available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
 public struct OUDSCard<Content: View>: View {
 
-    // MARK: Stored properties
+    // MARK: Properties
 
     private let style: OUDSCardStyle
     private let content: Content
+
     @Environment(\.isEnabled) private var isEnabled
 
     // MARK: Initializer

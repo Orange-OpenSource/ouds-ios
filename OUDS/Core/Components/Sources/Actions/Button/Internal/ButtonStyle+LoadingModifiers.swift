@@ -24,7 +24,7 @@ import SwiftUI
 /// If the device has the high contrast mode enabled, changes the loader color.
 struct ButtonLoadingContentModifier: ViewModifier {
 
-    // MARK: Stored Properties
+    // MARK: Properties
 
     let appearance: OUDSButton.Appearance
     let size: OUDSButton.Size
@@ -32,9 +32,9 @@ struct ButtonLoadingContentModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
-    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     @Environment(\.skeletonState) private var skeletonState
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
 
     // MARK: Body
 

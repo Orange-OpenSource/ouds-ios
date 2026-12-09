@@ -80,21 +80,21 @@ OUDSBulletList {
 
 ### Card
 
-The ``OUDSCard`` and ``OUDSActionCard`` are UI elements that group related content (text, images, buttons,  etc.)
+The ``OUDSCard`` and ``OUDSActionCard`` are UI elements that group related content (text, images, buttons, etc.)
 inside a styled surface with a background, optional borders and optional elevation. 
 
 @TabNavigator {
     @Tab("Orange") {
-        ![A card in light and dark modes with Orange theme](component_card_Orange)
+        ![A custom view inside a card with Orange theme](component_card_Orange)
     }
     @Tab("Orange Compact") {
-        ![A card in light and dark modes with Orange Compact theme](component_card_OrangeCompact)
+        ![A custom view inside a card with Orange Compact theme](component_card_OrangeCompact)
     }
     @Tab("Sosh") {
-        ![A card in light and dark modes with Sosh theme](component_card_Sosh)
+        ![A custom view inside a card with Sosh theme](component_card_Sosh)
     }
     @Tab("Wireframe") {
-        ![A card in light and dark modes with Wireframe theme](component_card_Wireframe)
+        ![A custom view inside a card with Wireframe theme](component_card_Wireframe)
     }
 }
 
@@ -104,7 +104,7 @@ OUDSCard(style: .outlined) {
     CardContent()
 }
 
-// An filled (static) card with a divider and ussing the default background
+// An filled (static) card with a divider and ssing the default background
 OUDSCard(style: .filled(hadDivider: true, useDefaultBackground: true)) {
     CardContent()
 }
@@ -126,14 +126,14 @@ OUDSColoredSurface(color: theme.colorModes.onBgPrimary) {
 
 // An outlined action card
 OUDSActionCard(style: .outlined) {
-    // Do some staff
+    // Do some actions on click
 } content: { interactionState in
     CardContent(for: interactionState)
 }
 
 // An outlined action card in loading state whith progress
 OUDSActionCard(style: .outlined, loader: .init(progress: 0.75)) {
-    // Do some staff
+    // Do some actions on click
 } content: { interactionState in
     CardContent(for: interactionState)
 }

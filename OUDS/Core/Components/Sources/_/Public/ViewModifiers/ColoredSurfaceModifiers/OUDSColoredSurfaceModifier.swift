@@ -16,12 +16,12 @@ import OUDSTokensSemantic
 import SwiftUI
 
 /// `ViewModifier` which helps to apply a predefined color mode on a view.
-/// This mode is based on `OUDSColoredSurface.SurfaceColor` and defines which tyê of color scheme
+/// This mode is based on `OUDSColoredSurface.SurfaceColor` and defines which type of color scheme
 /// and monochrome must be considered.
 @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
 public struct OUDSColoredSurfaceModifier: ViewModifier {
 
-    // MARK: - Stored properties
+    // MARK: - Properties
 
     let backgroundSurfaceColor: OUDSColoredSurface.SurfaceColor
 
@@ -33,13 +33,11 @@ public struct OUDSColoredSurfaceModifier: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .background(color)
-            .environment(\.oudsColoredSurfaceMode, backgroundSurfaceColor)
-            .environment(\.oudsColoredSurfaceOriginalColorScheme, colorScheme)
+            .environment(\.coloredSurfaceMode, backgroundSurfaceColor)
+            .environment(\.coloredSurfaceOriginalColorScheme, colorScheme)
             .environment(\.colorScheme, newColorScheme)
     }
 
-    // /!\: Do not call .background with token, because the body of this modifier is not called
-    // before the colorScheme is changed here by the newColorScheme variable.
     private var color: Color {
         theme.colorToken(from: backgroundSurfaceColor).color(for: colorScheme)
     }

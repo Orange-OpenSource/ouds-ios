@@ -11,37 +11,34 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-import OUDSThemesContract
-import OUDSTokensSemantic
 import SwiftUI
 
-/// A ``OUDSActionCard`` is a container component used to group related content (text, images, actions, etc.)
-/// inside a styled surface with a background, optional borders and optional elevation. It also handle and interaction
-/// and prose to make some staff when clicked.
+/// An ``OUDSActionCard`` is a container component used to group related content (text, images, actions, etc.)
+/// inside a styled surface with a background, optional borders and optional elevation. It also handles interaction
+/// to make some action when clicked.
 ///
-/// The card does not impose any particular content layout: you provide the content yourself
-/// through a `@ViewBuilder`, and the card applies the background, borders, corner radius and
-/// skeleton loading behavior according to the given ``OUDSCardStyle`` and interaction state.
+/// The card does not impose any particular content layout: any content can be provided through a `@ViewBuilder`,
+/// and the card applies the background, borders, corner radius and skeleton loading behavior according to the given ``OUDSCardStyle`` and interaction state.
 ///
 /// ## Handle action on card
 ///
-/// An action can be provided to make some staff when card is clicked.
-/// Introduce by this interaction, the `@ViewBuilder` propose to the ``OUDSButtonInteractionState`` to adjust card
+/// An action can be provided to make some stuff when card is clicked.
+/// Introduced by this interaction, the `@ViewBuilder` propose to the ``OUDSButtonInteractionState`` to adjust card
 /// content according to its value.
 ///
 /// ## Code samples
 ///
 /// ```swift
-///    // Build a basic action card with content and action in filed style
+///    // Build a basic action card with content and action in filled style
 ///    OUDSActionCard(style: .filled()) {
-///        // Do some staff here
+///        // Do some action here
 ///    } content: { interactionState in
 ///        CardContent()
 ///    }
 ///
-///    // Disable the intaction
+///    // Disable the interaction
 ///    OUDSActionCard(style: .filled()) {
-///        // Do some staff here
+///        // Do some action here
 ///    } content: { interactionState in
 ///         CardContent()
 ///    }
@@ -49,7 +46,7 @@ import SwiftUI
 ///
 ///    // Set the card as skeleon
 ///    OUDSActionCard(style: .filled()) {
-///        // Do some staff here
+///        // Do some action here
 ///    } content: { interactionState in
 ///         CardContent()
 ///    }
@@ -57,12 +54,14 @@ import SwiftUI
 ///
 ///
 ///    // Set the card in loading state with progress
-///    OUDSActionCard(style: .filled(), lodader: .init(progress: 0,75)) {
-///        // Do some staff here
+///    OUDSActionCard(style: .filled(), lodader: .init(progress: 0.75)) {
+///        // Do some action here
 ///    } content: { interactionState in
 ///         CardContent()
 ///    }
 /// ```
+///
+/// ## Special states
 ///
 /// The card automatically reacts to the `View/disabled(_:)` method to adjust its background
 /// and borders rendering (e.g. for a disabled interaction state), and supports skeleton loading
@@ -71,6 +70,9 @@ import SwiftUI
 /// ## Accessibility considerations
 ///
 /// Always check the results of rich text mode with high contrast, light and dark modes, and Voice Over vocalization.
+/// If the `View` with the ``OUDSActionCard`` as actions (at least one, otherwise use ``OUDSCard`` instead), you will have to
+/// use [the accessibility actions from Voice Over](https://developer.apple.com/documentation/swiftui/view/accessibilityactions(_:)).
+/// In addition, you should priorize [the order of the focus Voice Over must follow](https://developer.apple.com/documentation/swiftui/view/accessibilitysortpriority(_:)).
 ///
 /// ## Design documentation
 ///
@@ -80,33 +82,31 @@ import SwiftUI
 ///
 /// ### Orange
 ///
-/// ![A card component in light and dark modes with Orange theme](component_card_Orange)
+/// ![A custom view inside a card with Orange theme](component_card_Orange)
 ///
 /// ### Orange Compact
 ///
-/// ![A card component in light and dark modes with Orange Compact theme](component_card_OrangeCompact)
+/// ![A custom view inside a card with Orange Compact theme](component_card_OrangeCompact)
 ///
 /// ### Sosh
 ///
-/// ![A card component in light and dark modes with Sosh theme](component_card_Sosh)
+/// ![A custom view inside a card with Sosh theme](component_card_Sosh)
 ///
 /// ### Wireframe
 ///
-/// ![A card component in light and dark modes with Wireframe theme](component_card_Wireframe)
+/// ![A custom view inside a card with Wireframe theme](component_card_Wireframe)
 ///
 /// - Version: 1.0.0 (Figma component design version)
-/// - Since: 3.4.0
+/// - Since: 4.0.0
 @available(iOS 15, macOS 13, visionOS 1, tvOS 16, *)
 public struct OUDSActionCard<Content: View>: View {
 
-    // MARK: Stored properties
+    // MARK: Properties
 
     private let style: OUDSCardStyle
     private let loader: OUDSActionCardLoader?
     private let content: (_ interactionState: OUDSButtonInteractionState) -> Content
     private let action: () -> Void
-
-    @Environment(\.theme) private var theme
 
     // MARK: Initializer
 

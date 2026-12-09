@@ -12,10 +12,10 @@
 //
 
 import OUDSThemesContract
+import OUDSTokensSemantic
 import SwiftUI
 
-// Card modifier applys background and border according to ``OUDSCardStyle``and ``OUDSButtonInteractionState``
-
+/// Applies background and border according to ``OUDSCardStyle``and ``OUDSButtonInteractionState``
 struct CardStyleModifier: ViewModifier {
 
     // MARK: Properties
@@ -40,10 +40,16 @@ struct CardStyleModifier: ViewModifier {
         .modifier(CardBackgroundModifier(style: style,
                                          isLoading: loader != nil,
                                          interactionState: interactionState))
-        .clipShape(RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
+        .clipShape(RoundedRectangle(cornerRadius: borderRadius))
         .modifier(CardBordersModifier(style: style,
                                       isLoading: loader != nil,
                                       interactionState: interactionState))
-        .skeleton(shape: RoundedRectangle(cornerRadius: theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault))
+        .skeleton(shape: RoundedRectangle(cornerRadius: borderRadius))
+    }
+
+    // MARK: Helpers
+
+    private var borderRadius: BorderRadiusSemanticToken {
+        theme.tuning.hasRoundedCardItems ? theme.card.borderRadiusRounded : theme.card.borderRadiusDefault
     }
 }

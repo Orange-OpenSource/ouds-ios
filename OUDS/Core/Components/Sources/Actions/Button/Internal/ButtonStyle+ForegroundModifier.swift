@@ -20,14 +20,14 @@ import SwiftUI
 /// Used to apply the right forground color associated to the appearance and state
 struct ButtonForegroundModifier: ViewModifier {
 
-    @Environment(\.theme) private var theme
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
-
-    // MARK: Stored Properties
+    // MARK: Properties
 
     let appearance: OUDSButton.Appearance
     let state: ButtonInternalState
+
+    @Environment(\.theme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Body
 
@@ -35,7 +35,7 @@ struct ButtonForegroundModifier: ViewModifier {
         content.foregroundStyle(appliedColor())
     }
 
-    // MARK: Private helpers
+    // MARK: Helpers
 
     private var useMonochrome: Bool {
         coloredSurfaceMode?.useMonochrome(in: theme) == true

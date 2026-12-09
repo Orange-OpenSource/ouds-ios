@@ -12,13 +12,12 @@
 //
 
 import OUDSThemesContract
-import OUDSTokensRaw
 import OUDSTokensSemantic
 import SwiftUI
 
 struct CardBackgroundModifier: ViewModifier {
 
-    // MARK: Stored properties
+    // MARK: Properties
 
     let style: OUDSCardStyle
     let isLoading: Bool
@@ -26,8 +25,8 @@ struct CardBackgroundModifier: ViewModifier {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var currentColorScheme
-    @Environment(\.oudsColoredSurfaceOriginalColorScheme) private var originalColorScheme
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.coloredSurfaceOriginalColorScheme) private var originalColorScheme
 
     // MARK: Body
 
@@ -46,7 +45,7 @@ struct CardBackgroundModifier: ViewModifier {
         }
     }
 
-    // MARK: Helper
+    // MARK: Helpers
 
     @ViewBuilder
     func filledColor(content: Content) -> some View {
@@ -74,7 +73,7 @@ struct CardBackgroundModifier: ViewModifier {
                                _ useAlternativeBackground: Bool,
                                _ onBackground: OUDSElevatedCardOnBackgroundColor) -> some View
     {
-        let onBackgroundColor: Color = switch onBackground {
+        let onBackgroundColor = switch onBackground {
         case .primary:
             theme.colors.bgPrimary.color(for: currentColorScheme)
         case .secondary:
@@ -89,10 +88,8 @@ struct CardBackgroundModifier: ViewModifier {
             theme.colors.overlayModalSheet.color(for: currentColorScheme)
         case .coloredSurface:
             // If not on colored surface or on unvalid color
-            // use the default bg color
-            if let originalColorScheme, let coloredSurfaceMode,
-               isValideColorMode(coloredSurfaceMode)
-            {
+            // use the default background color
+            if let originalColorScheme, let coloredSurfaceMode, isValidColorMode(coloredSurfaceMode) {
                 theme.colorToken(from: coloredSurfaceMode).color(for: originalColorScheme)
             } else {
                 theme.colors.bgPrimary.color(for: currentColorScheme)
@@ -109,7 +106,7 @@ struct CardBackgroundModifier: ViewModifier {
         case .disabled:
             useAlternativeBackground ? theme.colors.actionSupportDisabled : theme.card.colorBgElevatedDisabled
         case .readOnly:
-            // should not appear
+            // Should not appear
             theme.colors.actionSupportDisabled
         }
 
@@ -123,20 +120,14 @@ struct CardBackgroundModifier: ViewModifier {
         }
     }
 
-    // MARK: - Private helper
-
     /// The supported color of backgroud
-    func isValideColorMode(_ color: MultipleColorModeSemanticToken) -> Bool {
-        if color == theme.colorModes.onBgPrimary ||
-            color == theme.colorModes.onBgSecondary ||
-            color == theme.colorModes.onBgTertiary ||
-            color == theme.colorModes.onBgInverseLow ||
-            color == theme.colorModes.onBgInverseHigh ||
-            color == theme.colorModes.onOverlaySurface
-        {
-            true
-        } else {
-            false
-        }
+    func isValidColorMode(_ color: MultipleColorModeSemanticToken) -> Bool {
+        if color == theme.colorModes.onBgPrimary { return true }
+        if color == theme.colorModes.onBgSecondary { return true }
+        if color == theme.colorModes.onBgTertiary { return true }
+        if color == theme.colorModes.onBgInverseLow { return true }
+        if color == theme.colorModes.onBgInverseHigh { return true }
+        if color == theme.colorModes.onOverlaySurface { return true }
+        return false
     }
 }

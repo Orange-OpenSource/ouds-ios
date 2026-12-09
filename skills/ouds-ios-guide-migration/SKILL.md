@@ -86,6 +86,10 @@ grep -rnE '(^|[^[:alnum:]_])onOverlayModal(Light|Dark)?([^[:alnum:]_]|$)' \
 grep -rnE '(^|[^[:alnum:]_])overlay(Floating|ModalSheet|Sticky)(Light|Dark)?([^[:alnum:]_]|$)' \
   --include="*.swift" .
 
+# Removed public colored surface environment keys (v4.0.0).
+grep -rnE '(^|[^[:alnum:]_])ouds(OnColoredSurface|SurfaceColor|UseMonochrome)([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+
 # Removed Tuning names (v4.0.0) — property access and initializer argument labels.
 grep -rnE '(^|[^[:alnum:]_])hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_]|$)' \
   --include="*.swift" .
@@ -1369,44 +1373,30 @@ Predefined tunings: `OrangeFrance` = nothing rounded but chat input (no longer e
 
 ### OUDSColoredSurface — consolidated environment values
 
-Several separate SwiftUI environment values previously exposed by `OUDSColoredSurface` (a flag telling the view is on a colored surface, the surface color token itself, and a monochrome flag) are consolidated into a single `oudsColoredSurfaceMode: OUDSColoredSurface.SurfaceColor?` environment value (`nil` when not on a colored surface).
+Migrate direct reads of the three removed **public** environment keys. Ordinary calls to `OUDSColoredSurface(color:content:)` and `.coloredSurface(_:)` keep their signatures; apply the separate `onOverlayModal` rename if relevant.
 
-A second environment value, `oudsColoredSurfaceOriginalColorScheme: ColorScheme?`, carries the `ColorScheme` as it was **before** `OUDSColoredSurface` possibly inverted it; use it to resolve a `MultipleColorSemanticToken` consistently with the color actually applied on the surface (e.g. in a card background that must visually match the enclosing colored surface).
+Read `@Environment(\.coloredSurfaceMode)` to get the applied `OUDSColoredSurface.SurfaceColor?` (`nil` outside a colored surface). `colorToken(in:)` and `useMonochrome(in:)` are public helpers available to consuming apps.
 
-> **⚠ Public API**: `OUDSColoredSurface.SurfaceColor` has internal-only convenience methods (`colorToken(in:)`, `useMonochrome(in:)`) used by OUDS components themselves. From outside the OUDS module, resolve the mode through `theme.colorModes` (conforms to `ColorModeMultipleSemanticTokens`) instead:
-> - `theme.colorModes.toColor(from: mode)` → `MultipleColorSemanticToken`
-> - `theme.colorModes.isMonochrome(mode: mode)` → `Bool`
->
-> Calling the internal-only names from application code produces `error: Value of type 'OUDSColoredSurface.SurfaceColor' has no member '...'`, which can also surface as a misleading `error: Cannot infer key path type from context` on the same expression.
-
-| Old separate environment values (removed) | New |
+| Removed environment key | Replacement using the optional `surfaceMode` |
 |---|---|
-| `oudsOnColoredSurface: Bool` | `oudsColoredSurfaceMode != nil` |
-| `oudsSurfaceColor: MultipleColorSemanticToken` | `theme.colorModes.toColor(from: mode)` |
-| `oudsUseMonochrome: Bool` | `theme.colorModes.isMonochrome(mode: mode) ?? false` |
-| — (new) | `oudsColoredSurfaceOriginalColorScheme: ColorScheme?` |
+| `oudsOnColoredSurface: Bool` | `surfaceMode != nil` |
+| `oudsSurfaceColor: MultipleColorSemanticToken` | `surfaceMode?.colorToken(in: theme)`; handle `nil` outside a surface |
+| `oudsUseMonochrome: Bool` | `surfaceMode?.useMonochrome(in: theme) ?? false` |
+
+Read `@Environment(\.coloredSurfaceOriginalColorScheme)` only if you need to resolve the token to the exact color painted by the enclosing surface. It holds the `ColorScheme?` from before that surface applied its own scheme. Use the current `colorScheme` for content that should follow the surface's scheme.
 
 ```swift
-// Before
-@Environment(\.oudsOnColoredSurface) private var onColoredSurface: Bool
-@Environment(\.oudsSurfaceColor) private var surfaceColor: MultipleColorSemanticToken
-@Environment(\.oudsUseMonochrome) private var useMonochrome: Bool
-
-var body: some View {
-    if onColoredSurface {
-        // use surfaceColor, useMonochrome, ...
-    }
-}
-
-// After
+// In a SwiftUI view that imports OUDSSwiftUI, resolve the enclosing surface color.
 @Environment(\.theme) private var theme
-@Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?
-@Environment(\.oudsColoredSurfaceOriginalColorScheme) private var originalColorScheme: ColorScheme?
+@Environment(\.coloredSurfaceMode) private var surfaceMode
+@Environment(\.coloredSurfaceOriginalColorScheme) private var originalColorScheme
 
-var body: some View {
-    if let coloredSurfaceMode {
-        let surfaceColor = coloredSurfaceMode.colorToken(in: theme)
-        let useMonochrome = coloredSurfaceMode.useMonochrome(int: theme)
-        // ...
-    }
+private var paintedSurfaceColor: Color? {
+    guard let surfaceMode, let originalColorScheme else { return nil }
+    return surfaceMode.colorToken(in: theme).color(for: originalColorScheme)
 }
+
+private var useMonochrome: Bool {
+    surfaceMode?.useMonochrome(in: theme) ?? false
+}
+```

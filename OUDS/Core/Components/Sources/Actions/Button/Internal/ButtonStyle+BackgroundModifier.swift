@@ -19,13 +19,13 @@ import SwiftUI
 /// Used to apply the right background color associated to the appearance and style
 struct ButtonBackgroundModifier: ViewModifier {
 
-    @Environment(\.theme) private var theme
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
-
-    // MARK: Stored Properties
+    // MARK: Properties
 
     let appearance: OUDSButton.Appearance
     let state: ButtonInternalState
+
+    @Environment(\.theme) private var theme
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Body
 

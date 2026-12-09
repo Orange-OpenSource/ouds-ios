@@ -26,7 +26,7 @@ struct LinkTextAndIconView: View {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: - Body
 

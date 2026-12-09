@@ -28,7 +28,7 @@ struct CircularProgressIndicatorView: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsColoredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Initializer
 
