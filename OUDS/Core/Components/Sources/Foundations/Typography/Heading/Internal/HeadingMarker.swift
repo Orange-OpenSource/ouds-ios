@@ -12,6 +12,7 @@
 //
 
 import OUDSThemesContract
+import OUDSTokensSemantic
 import SwiftUI
 
 /// Internal decorative marker displayed below a large ``OUDSHeading`` when the current theme supports it.
@@ -21,6 +22,7 @@ struct HeadingMarker: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.isEnabled) private var isEnabled
 
     // MARK: Body
 
@@ -32,10 +34,16 @@ struct HeadingMarker: View {
             Image(decorative: "ic_typography_heading_marker", bundle: theme.resourcesBundle)
                 .renderingMode(.template)
                 .toFlip(layoutDirection == .rightToLeft)
-                .foregroundStyle(theme.typography.colorContentMarker)
+                .foregroundStyle(color)
                 .padding(.top, theme.typography.spacePaddingBlockTopHeadingLargeMarker)
                 .padding(.bottom, theme.typography.spacePaddingBlockBottomHeadingLargeMarker)
                 .accessibilityHidden(true)
         }
+    }
+
+    // MARK: Helper
+
+    private var color: MultipleColorSemanticToken {
+        isEnabled ? theme.typography.colorContentMarker : theme.colors.contentDisabled
     }
 }
