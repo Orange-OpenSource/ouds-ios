@@ -413,6 +413,10 @@ struct YourApp: App {
 
 ![A bullet list component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_Orange.png)
 
+#### Card
+
+![A card component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_Orange.png)
+
 ### Controls
 
 #### Checkboxes

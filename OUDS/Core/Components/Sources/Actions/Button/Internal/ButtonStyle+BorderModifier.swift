@@ -19,15 +19,15 @@ import SwiftUI
 /// Used to apply a border with color, width and radius associated to the appearance
 struct ButtonBorderModifier: ViewModifier {
 
-    @Environment(\.theme) private var theme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-
-    // MARK: Stored Properties
+    // MARK: Properties
 
     let appearance: OUDSButton.Appearance
     let state: ButtonInternalState
+
+    @Environment(\.theme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
 
     // MARK: Body
 
@@ -45,13 +45,15 @@ struct ButtonBorderModifier: ViewModifier {
         }
     }
 
-    // MARK: Radius
+    // MARK: Helpers
+
+    private var useMonochrome: Bool {
+        coloredSurfaceMode?.useMonochrome(in: theme) == true
+    }
 
     private var radius: BorderRadiusSemanticToken {
         theme.tuning.hasRoundedButtons ? theme.button.borderRadiusRounded : theme.button.borderRadiusDefault
     }
-
-    // MARK: Default appearance
 
     private var defaultWidth: BorderWidthSemanticToken {
         switch state {

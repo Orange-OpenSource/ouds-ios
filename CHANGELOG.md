@@ -8,7 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `action card` component (Orange-OpenSource/ouds-ios#1868)
+- `card` component (Orange-OpenSource/ouds-ios#533)
 - `OUDSIntentButton` component for App Intent abd Live Activity (Orange-OpenSource/ouds-ios#1919)
+- `alert banner` component (Orange-OpenSource/ouds-ios#1665)
 - `alert banner` component (Orange-OpenSource/ouds-ios#1665)
 - `accessibilityLabel` parameter for `top toolbar` component for `iOS / iPadOS` without large title nor principal item (Orange-OpenSourcer/ouds-ios#1900)
 - `action list item` component (Orange-OpenSource/ouds-ios#1771)
@@ -34,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Change color of `typography` components if disabled or enabled
 - Management of `navigationBar` color mode for `colored surface`
 - Enable security margin by default for `skeleton` component (Orange-OpenSource/ouds-ios#1879)
 - Fix layout of disabled `Button` with strong appearance when on `OUDSColoredSurface` (Orange-OpenSource/ouds-ios#1914)

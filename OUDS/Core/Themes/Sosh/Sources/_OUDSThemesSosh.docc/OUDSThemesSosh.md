@@ -95,6 +95,10 @@ You cannot derivate the Sosh theme.
 
 ![A bullet list component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_Sosh.png)
 
+#### Card
+
+![A card component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_Sosh.png)
+
 ### Controls
 
 #### Checkboxes

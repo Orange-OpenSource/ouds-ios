@@ -56,7 +56,8 @@ grep -rnE \
   --include="*.swift" .
 # Also review custom PIN code token providers for declarations/overrides of the old names.
 
-# Text input spacing renames (v3.3.0) — exclude similarly named tokens of other components.
+# Text input spacing renames (v3.3.0; old names removed in v4.0.0).
+# Exclude similarly named tokens of other components.
 grep -rnE \
   'textInput[.](spacePaddingBlockTopHelperText|spacePaddingInlineTrailingAction)([^[:alnum:]_]|$)' \
   --include="*.swift" .
@@ -84,6 +85,10 @@ grep -rnE '(^|[^[:alnum:]_])onOverlayModal(Light|Dark)?([^[:alnum:]_]|$)' \
 
 # Removed or deprecated semantic overlay color tokens (v4.0.0).
 grep -rnE '(^|[^[:alnum:]_])overlay(Floating|ModalSheet|Sticky)(Light|Dark)?([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+
+# Removed public colored surface environment keys (v4.0.0).
+grep -rnE '(^|[^[:alnum:]_])ouds(OnColoredSurface|SurfaceColor|UseMonochrome)([^[:alnum:]_]|$)' \
   --include="*.swift" .
 
 # Removed Tuning names (v4.0.0) — property access and initializer argument labels.
@@ -1303,15 +1308,17 @@ Move `hasBoldLabel:` to `isBold:` inside `.textual(...)` and keep `indicatorType
 
 These `EnvironmentValues` keys are internal. No application migration is required. Do not rename the public view modifiers, such as `.oudsListItemContainerAlignment(...)`, `.oudsListContentStyle(...)`, `.oudsListItemRoundedMedia(...)`, and `.oudsListItemSize(...)`.
 
-### List item and PIN code input — deprecated aliases removed
+### List item, PIN code input, and text input — deprecated names removed
 
 | Removed in v4.0.0 | Use instead (available since v3.3.0) |
 |---|---|
 | `theme.listItem.colorBgBadgeSafetyArea` | `theme.listItem.colorBadgeSafetyArea` |
 | `theme.pinCodeInput.sizeMinWidth` | `theme.pinCodeInput.sizeMinWidthDigitInput` |
 | `theme.pinCodeInput.sizeMaxWidth` | `theme.pinCodeInput.sizeMaxWidthDigitInput` |
+| `theme.textInput.spacePaddingBlockTopHelperText` | `theme.textInput.spacePaddingBlockHelperText` |
+| `theme.textInput.spacePaddingInlineTrailingAction` | `theme.textInput.spacePaddingInlineLeadingTrailingAction` |
 
-Update usages, custom provider declarations/overrides and tests. No action is needed if you already use the new names. Scope the width renames to PIN code input; other components still use `sizeMinWidth` and `sizeMaxWidth`.
+Update usages, custom provider declarations/overrides and tests. No action is needed if you already use the new names. Scope the renames to the namespaces shown: other components still use some of the old names.
 
 ### Switch — unified cursor size tokens
 
@@ -1354,6 +1361,8 @@ The old names are removed in v4.0.0. Replace them in both property reads and `Tu
 
 The full parameter order is `hasRoundedAlerts`, `hasRoundedButtons`, `hasRoundedCardItems`, `hasRoundedChatInputs`, `hasRoundedInputs`, `hasRoundedModals`, `hasRoundedProgressIndicators`. All default to `false`; `Tuning()` still works unchanged.
 
+`hasRoundedCardItems` controls corners on `OUDSCard`, `OUDSActionCard`, and list items using a card style. `hasRoundedButtons` does not control action card corners.
+
 ```swift
 // Before
 let tuning = Tuning(hasRoundedButtons: true, hasRoundedTextInputs: true, hasRoundedAlertMessages: true, hasRoundedListItems: true)
@@ -1366,3 +1375,37 @@ let roundsInputs = tuning.hasRoundedInputs
 
 Predefined tunings: `OrangeFrance` = nothing rounded but chat input (no longer equal to `default`); `OrangeBusiness`, `Sosh` and `Wireframe` = `allRounded`; `MaxIt`, `allRounded`, `nothingRounded`, `default` unchanged.
 `OrangeTheme` and `OrangeCompactTheme` default to `Tuning.OrangeFrance` (was `Tuning.default`); pass `tuning: Tuning.default` to keep the old behavior.
+
+### OUDSColoredSurface — consolidated environment values
+
+Migrate direct reads of the three removed **public** environment keys. Ordinary calls to `OUDSColoredSurface(color:content:)` and `.coloredSurface(_:)` keep their signatures; apply the separate `onOverlayModal` rename if relevant.
+
+Read `@Environment(\.coloredSurfaceMode)` to get the applied `OUDSColoredSurface.SurfaceColor?` (`nil` outside a colored surface). `colorToken(in:)` and `useMonochrome(in:)` are public helpers available to consuming apps.
+
+| Removed environment key | Replacement using the optional `surfaceMode` |
+|---|---|
+| `oudsOnColoredSurface: Bool` | `surfaceMode != nil` |
+| `oudsSurfaceColor: MultipleColorSemanticToken` | `surfaceMode?.colorToken(in: theme)`; handle `nil` outside a surface |
+| `oudsUseMonochrome: Bool` | `surfaceMode?.useMonochrome(in: theme) ?? false` |
+
+Read `@Environment(\.coloredSurfaceOriginalColorScheme)` only if you need to resolve the token to the exact color painted by the enclosing surface. It holds the `ColorScheme?` from before that surface applied its own scheme. Use the current `colorScheme` for content that should follow the surface's scheme.
+
+```swift
+// In a SwiftUI view that imports OUDSSwiftUI, resolve the enclosing surface color.
+@Environment(\.theme) private var theme
+@Environment(\.coloredSurfaceMode) private var surfaceMode
+@Environment(\.coloredSurfaceOriginalColorScheme) private var originalColorScheme
+
+private var paintedSurfaceColor: Color? {
+    guard let surfaceMode, let originalColorScheme else { return nil }
+    return surfaceMode.colorToken(in: theme).color(for: originalColorScheme)
+}
+
+private var useMonochrome: Bool {
+    surfaceMode?.useMonochrome(in: theme) ?? false
+}
+```
+
+### New in v4.0.0 — cards
+
+No migration is required for existing list items. For new UI, use `OUDSCard` for a non-interactive container, or `OUDSActionCard` when the whole card performs one action. A loader disables that action while it is present. See the `ouds-ios-components-content-display` skill for examples.

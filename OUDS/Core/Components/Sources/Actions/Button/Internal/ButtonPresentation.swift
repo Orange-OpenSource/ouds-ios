@@ -12,6 +12,7 @@
 //
 
 import OUDSFoundations
+import OUDSTokensSemantic
 import SwiftUI
 
 /// Applies the same presentation and accessibility to the closure and intent buttons.
@@ -27,12 +28,12 @@ struct ButtonPresentation: ViewModifier {
 
     @State private var isHover = false
 
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
+    @Environment(\.coloredSurfaceMode) private var onColoredSurface
 
     // MARK: - View Modifier
 
     func body(content: Content) -> some View {
-        if onColoredSurface, appearance == .negative || appearance == .brand {
+        if onColoredSurface != nil, appearance == .negative || appearance == .brand {
             OL.fatal("An OUDS button with a negative or brand appearance is not allowed on an OUDSColoredSurface.")
         }
 
@@ -47,19 +48,13 @@ struct ButtonPresentation: ViewModifier {
         #endif
     }
 
+    // MARK: - Helper
+
     private var resolvedAccessibilityLabel: Text {
         guard case let .loading(progress) = style else {
             return accessibilityLabel
         }
 
-        let loadingLabel = "core_common_loading_a11y".localized()
-        guard let progress else {
-            return Text(verbatim: loadingLabel)
-        }
-
-        let clamped = min(max(progress, 0.0), 1.0)
-        let percent = Int((clamped * 100).rounded())
-        let percentValue = "core_progressIndicator_percent_value".localized(with: percent)
-        return Text(verbatim: "\(loadingLabel), \(percentValue)")
+        return Text(verbatim: LoadingAccessibility.label(progress: progress))
     }
 }

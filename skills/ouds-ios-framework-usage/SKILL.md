@@ -58,7 +58,17 @@ OUDSThemeableView(theme: OrangeTheme()) { … }   // inject at root
 @Environment(\.theme) private var theme          // consume anywhere
 ```
 
-Available: `OrangeTheme`, `OrangeCompact`, `SoshTheme`, `WireframeTheme`, `WhiteLabel`.
+Available: `OrangeTheme`, `OrangeCompactTheme`, `SoshTheme`, `WireframeTheme`, `WhiteLabelTheme`.
+
+### Tuning in v4.0.0
+
+`OrangeTheme()` and `OrangeCompactTheme()` now use `Tuning.OrangeFrance`, which rounds chat inputs only. Pass `tuning: .default` to keep the previous default (all flags off). `hasRoundedCardItems` controls corners on cards and list items using a card style; a card's corners do not follow `hasRoundedButtons`.
+
+```swift
+let theme = OrangeTheme(tuning: Tuning(hasRoundedButtons: true, hasRoundedCardItems: true))
+```
+
+For all parameter renames and preset changes, see the `ouds-ios-guide-migration` skill.
 
 ---
 
@@ -101,6 +111,26 @@ Circle()
     .fill(theme.colors.actionEnabled)                               // shape fill with token
 RoundedRectangle(cornerRadius: 8)
     .fill(theme.colors.bgPrimary, style: FillStyle(eoFill: true))  // with custom fill style
+```
+
+### Reading a colored surface in v4.0.0
+
+Inside `OUDSColoredSurface` or `.coloredSurface(_:)`, `coloredSurfaceMode` gives the applied mode (`nil` outside a surface). Use it to resolve the surface's color token and monochrome flag. Use `coloredSurfaceOriginalColorScheme` when you need the exact light/dark color painted by the enclosing surface; read SwiftUI's current `colorScheme` for content that should follow the surface's scheme.
+
+```swift
+// Inside a SwiftUI view that imports OUDSSwiftUI.
+@Environment(\.theme) private var theme
+@Environment(\.coloredSurfaceMode) private var surfaceMode
+@Environment(\.coloredSurfaceOriginalColorScheme) private var originalColorScheme
+
+private var paintedSurfaceColor: Color? {
+    guard let surfaceMode, let originalColorScheme else { return nil }
+    return surfaceMode.colorToken(in: theme).color(for: originalColorScheme)
+}
+
+private var useMonochrome: Bool {
+    surfaceMode?.useMonochrome(in: theme) ?? false
+}
 ```
 
 ---
@@ -426,11 +456,10 @@ The same `OUDSTextualContent` (`"literal"` / `.raw(_:)`, `.localized(_:tableName
 | `OUDSBulletList.Item` | the text (first parameter) |
 | `OUDSAlertMessage` | `description`, `bulletList` (array of `OUDSTextualContent`) |
 | `OUDSSwitchItem`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSRadioItem` | `errorText` |
-| `OUDSPinCodeInput`, `OUDSTextInput`, `OUDSPasswordInput` | `helperText`, and `status: .textualError(message:)` |
-| `OUDSTextArea` | `helperText: .textual(_:)`, and `status: .textualError(message:)` |
+| `OUDSPinCodeInput`, `OUDSTextInput`, `OUDSPasswordInput` | `helperText`, and `status: .error(message:)` |
+| `OUDSTextArea` | `helperText: .textual(_:)`, and `status: .error(message:)` |
 
-> **Literal pitfall**: `AttributedString` is itself expressible by a string literal, so a bare literal on a parameter which had an `AttributedString` overload
-> may select a deprecated initializer (warning). Prefer `.raw("…")` (or `label: .textual("…")` for `OUDSListItemData`).
+In v4.0.0, use `.error(message:)` with `OUDSTextualContent` instead of `.textualError(message:)`. String literals can be passed directly where `OUDSTextualContent` is expected; wrap existing `String` values in `.raw(_:)` and `AttributedString` values in `.rich(_:)`.
 
 ---
 
@@ -467,7 +496,7 @@ Load the matching skill for the component family you need. Each family skill mir
 | Family | Skill | Components |
 |---|---|---|
 | Actions | `ouds-ios-components-actions` | OUDSButton, OUDSIntentButton |
-| Content Display | `ouds-ios-components-content-display` | OUDSBulletList |
+| Content Display | `ouds-ios-components-content-display` | OUDSCard, OUDSActionCard, OUDSBulletList |
 | Controls | `ouds-ios-components-controls` | OUDSCheckbox, OUDSRadio, OUDSSwitch, OUDSSuggestionChip / OUDSFilterChip / OUDSChipPicker, OUDSPinCodeInput, OUDSPasswordInput, OUDSTextInput, OUDSTextArea |
 | Dialogs | `ouds-ios-components-dialogs` | OUDSAlertMessage, OUDSInlineAlert |
 | Foundations | `ouds-ios-components-foundations` | OUDSDisplay, OUDSHeading, OUDSLabel, OUDSBody, OUDSCode |
@@ -476,3 +505,60 @@ Load the matching skill for the component family you need. Each family skill mir
 | Navigations | `ouds-ios-components-navigations` | OUDSLink, list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSTabBar, OUDSToolBarItem / `toolBarTop` / `toolBarBottom` |
 
 ---
+## Detection grep commands
+
+```bash
+# List item token renamed in v3.3.0 (old name removed in v4.0.0) and icon token removals in v3.3.0.
+# Search consuming application sources, not the OUDS library's deprecated alias declarations.
+grep -rnE \
+  'colorBgBadgeSafetyArea|colorContentStatusWarningInverseInternalShape|colorContentStatusWarningInverseExternalShape' \
+  --include="*.swift" .
+
+# PIN code input width renames (v3.3.0) — exclude the new names and other components.
+grep -rnE \
+  'pinCodeInput[.]size(Min|Max)Width([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+# Also review custom PIN code token providers for declarations/overrides of the old names.
+
+# Text input spacing renames (v3.3.0; old names removed in v4.0.0).
+# Exclude similarly named tokens of other components.
+grep -rnE \
+  'textInput[.](spacePaddingBlockTopHelperText|spacePaddingInlineTrailingAction)([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+# Also review custom text input token providers for declarations/overrides of the old names.
+
+# Semantic color removals and overlay renames (v3.3.0).
+# This deliberately excludes opacityTransparent / opacityTransparentLight / opacityTransparentDark.
+grep -rnE \
+  'contentStatusInverse|opacityTransparentInverse|overlayFloating' \
+  --include="*.swift" .
+
+# Removed raw font token (v3.3.0).
+grep -rnF 'familyMonospaceMonaco' --include="*.swift" .
+
+# Deprecated OUDSNavigationLink initializers (v3.3.0) — title: or LocalizedStringKey as first argument.
+grep -rnE 'OUDSNavigationLink[(](title:|"|_ )' --include="*.swift" .
+
+# Removed Tuning names (v4.0.0) — check property reads and initializer argument labels.
+grep -rnE '(^|[^[:alnum:]_])hasRounded(TextInputs|AlertMessages|ListItems)([^[:alnum:]_]|$)' \
+  --include="*.swift" .
+
+# Removed OUDSColoredSurface environment keys (v4.0.0) — see "Reading a colored surface".
+grep -rnE \
+  'oudsOnColoredSurface|oudsSurfaceColor|oudsUseMonochrome' \
+  --include="*.swift" .
+
+# Breaking changes (v3.0.0)
+grep -rn \
+  "theme\.controlItem\|icon\.colorContentDefault\|spaceInsetLoader\|\.sizeMaxHeightIconOnly\b\|\.sizeMinHeight\b\|\.sizeMinWidth\b\|\.sizeIcon\b\|\.sizeIconOnly\b\|\.sizeProgressIndicator\b\|\.spaceColumnGapIconChevron\b\|\.spaceColumnGapChevron\b\|\.spaceInsetIconOnly\b\|\.spacePaddingBlock\b\|\.spacePaddingInlineChevronEnd\b\|\.spacePaddingInlineChevronStart\b\|\.spacePaddingInlineEndIconStart\b\|\.spacePaddingInlineIconNone\b\|\.spacePaddingInlineStartIconEnd\b\|indicator: \.back\b\|forceOUDSLegacyTabBar\|OUDSLegacyTabBarModifier\|hasLoader:" \
+  --include="*.swift" .
+
+# Active deprecations (v2.x)
+grep -rn \
+  "OUDSBadge\b\|OUDSIcon\b\|icon: Image\|flipIcon\|renderingMode:\|spacePaddingBlockDensityCompactTopAlignmentTopText_container" \
+  --include="*.swift" .
+
+# Removed symbols (v1.x era)
+grep -rn \
+  "oudsVerticalSizeClass\|UnorderedIcon\|\.free(\|OUDSTabBar(selected:\|\.ouds[A-Z]\|Multiple.*Tokens\b\|OrangeBusinessTools\|buttonBorderRadius\|buttonBorderWidth" \
+  --include="*.swift" .

@@ -18,19 +18,22 @@ import OUDSThemesContract
 /// Contains a reference to a semantic tokens provider to define the component tokens.
 /// This provider implements `AllCardComponentTokensProvider` and `CardComponentTokens` to expose card tokens through `OUDSTheme`.
 /// Custom themes can subclass ``OrangeThemeCardComponentTokensProvider`` to override individual tokens.
-/// Card component tokens are defined with border semantic tokens from `AllBorderSemanticTokensProvider`.
+/// Card component tokens are defined with border semantic tokens from `AllBorderSemanticTokensProvider` and
+/// color semantic tokens from `AllColorSemanticTokensProvider`.
 ///
 /// ```swift
-/// class CustomCardComponentTokensProvider: OrangeThemeCardComponentTokensProvider {
-///     override var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusDefault }
-/// }
+///     // Define your own provider
+///     class CustomCardComponentTokensProvider: OrangeThemeCardComponentTokensProvider {
+///         override var borderRadiusRounded: BorderRadiusSemanticToken { borders.radiusDefault }
+///     }
 /// ```
 ///
 /// You can also supply your own border semantic tokens provider:
 ///
 /// ```swift
-/// let cardComponentTokensProvider = OrangeThemeCardComponentTokensProvider(
-///     borders: CustomBorderSemanticTokensProvider())
+///     let cardComponentTokensProvider = OrangeThemeCardComponentTokensProvider(
+///         borders: CustomBorderSemanticTokensProvider(),
+///         colors: CustomColorSemanticTokensProvider())
 /// ```
 ///
 /// - Since: 3.3.0
@@ -40,7 +43,7 @@ open class OrangeThemeCardComponentTokensProvider: AllCardComponentTokensProvide
     /// Provider of border semantic tokens to use for card borders
     public let borders: AllBorderSemanticTokensProvider
 
-    /// Provider of color semantic tokens to use for card borders
+    /// Provider of color semantic tokens to use for card borders and backgrounds
     public let colors: AllColorSemanticTokensProvider
 
     #if DEBUG

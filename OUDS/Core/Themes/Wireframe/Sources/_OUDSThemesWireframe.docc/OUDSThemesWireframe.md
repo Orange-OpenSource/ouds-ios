@@ -92,6 +92,10 @@ You cannot derivate the *Wireframe* theme.
 
 ![A bullet list component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_Wireframe.png)
 
+#### Card
+
+![A card component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_Wireframe.png)
+
 ### Controls
 
 #### Checkboxes

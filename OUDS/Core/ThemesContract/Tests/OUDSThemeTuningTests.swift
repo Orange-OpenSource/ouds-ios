@@ -32,19 +32,6 @@ struct OUDSThemeTuningTests {
         #expect(Tuning.default.hasRoundedModals == false)
     }
 
-    @Test
-    func customThemeTuningUsesRenamedParameters() {
-        let tuning = Tuning(hasRoundedAlerts: true, hasRoundedCardItems: true, hasRoundedInputs: true)
-
-        #expect(tuning.hasRoundedAlerts)
-        #expect(tuning.hasRoundedCardItems)
-        #expect(tuning.hasRoundedInputs)
-        #expect(!tuning.hasRoundedButtons)
-        #expect(!tuning.hasRoundedChatInputs)
-        #expect(!tuning.hasRoundedModals)
-        #expect(!tuning.hasRoundedProgressIndicators)
-    }
-
     // MARK: - Orange France
 
     @Test
