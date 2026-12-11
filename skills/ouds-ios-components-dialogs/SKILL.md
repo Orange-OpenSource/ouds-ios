@@ -12,32 +12,30 @@ license: MIT
 
 Statuses: `neutral`, `accent`, `positive`, `info`, `warning`, `negative`
 
-Two layouts: `.center` (basic, centered content) and `.start` (full, leading-aligned content).
+The `layout:` argument takes an `OUDSAlertBanner.HorizontalAlignment`: `.center` for centered content or `.start` for leading-aligned content.
 
 ```swift
-// Center layout - basic banner with centered content
+// Horizontally centered banner
 OUDSAlertBanner(layout: .center(label: "Success!", status: .positive))
 
-// Center layout with action button
+// Horizontally centered banner with an action link
 OUDSAlertBanner(layout: .center(label: "Warning!",
-                                 status: .warning,
-                                 action: (label: "Action", onClick: { /* do something */ })))
+                                status: .warning,
+                                action: (label: "Action", onClick: { /* do something */ })))
 
-// Start layout - full banner with description and close button
+// Leading-aligned banner with a description and close button
 OUDSAlertBanner(layout: .start(label: "Warning",
                                status: .warning,
                                description: "Some details about the warning",
                                onClose: { /* dismiss banner */ }))
 
-// Start layout with custom action link at bottom
+// Leading-aligned banner with an action link below the text
 let actionLink = OUDSAlertBanner.ActionLink(text: "Learn more", position: .bottom) {
     // open URL or perform action
 }
-OUDSAlertBanner(layout: .start(label: "Info",
-                               status: .info,
-                               actionLink: actionLink))
+OUDSAlertBanner(layout: .start(label: "Info", status: .info, actionLink: actionLink))
 
-// Start layout with action link at top trailing position
+// Leading-aligned banner with a top-trailing action link and vertical centering
 let topActionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .topTrailing) {}
 OUDSAlertBanner(layout: .start(label: "Label",
                                status: .warning,
@@ -51,10 +49,12 @@ OUDSAlertBanner(layout: .start(label: "Custom",
 
 ### ActionLink Position
 
-- `.bottom` (default): Link displayed below the main message content
-- `.topTrailing`: Link displayed at the top-end corner of the banner
+- `.bottom`: Link displayed below the main message content
+- `.topTrailing` (default): Link displayed at the top-end corner of the banner
 
-### Alignment
+### Vertical alignment
+
+The `alignment:` argument in `.start` takes an `OUDSAlertBanner.VerticalAlignment`:
 
 - `.top` (default): Containers aligned to the top of the banner
 - `.center`: Containers vertically centered within the banner

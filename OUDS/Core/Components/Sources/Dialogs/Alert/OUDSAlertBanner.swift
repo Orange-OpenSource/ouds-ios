@@ -17,28 +17,28 @@ import OUDSTokensSemantic
 import SwiftUI
 
 /// Alert banner is a component used to communicate important information, system states, or service updates across an interface.
-/// It supports multiple semantic statuses, layouts, actions, and responsive behaviours to ensure consistent communication across products
+/// It supports multiple semantic statuses, alignment options, actions, and responsive behaviours to ensure consistent communication across products
 /// and platforms.
 /// It includes functional icon and semantic colour, and may include as well a close button and/or action link.
 ///
-/// ## Layouts
+/// ## Alignment
 ///
-/// Two layouts are available for a banner content:
+/// The horizontal alignment determines how the banner displays its content:
 ///
-/// - **center**: The basic layout with label and optional action as link. The content of the banner is centered into the screen.
+/// - **center**: Centers the label and supports an optional action link.
 ///
-/// - **start**: The banner with mode information with label, description, close button and additional action link.
-/// The content of the banner is at leading and action link can be placed at trailing or at the bottom of banner.
+/// - **start**: Aligns the label and optional description to the leading edge. Supports a close button and an action link
+/// at the top trailing edge or below the text.
 ///
-/// Both propose a status to inforce information displayed in the banner by applying background colors.
+/// With `.start`, `alignment` aligns the icon, text, and actions to the top (the default) or center of the banner.
 ///
 /// ## Code samples
 ///
 /// ```swift
-///     // A banner with center layout in a positive status
+///     // A horizontally centered banner with a positive status
 ///     OUDSAlertBanner(layout: .center(label: "Label", status: .positive))
 ///
-///     // A banner with center layout in a negative status with action (i.e Link)
+///     // A horizontally centered banner with a negative status and an action link
 ///     OUDSAlertBanner(layout: .center(label: "Label",
 ///                                     status: .negative,
 ///                                     action: (label: "Action", onClick: { /* Do something */ })))
@@ -48,19 +48,14 @@ import SwiftUI
 ///     OUDSAlertBanner(layout: .start(label: "Warning",
 ///                                    status: .warning,
 ///                                    description: "Some details about the warning",
-///                                    onClose: {
-///                                       // Do some stuff here to dismiss the alert banner when clicked
-///                                    }))
+///                                    onClose: { /* Dismiss the banner */ }))
 ///
-///     // Add a custom action (i.e Link) at bottom (could also at top trailing position)
-///     @Environment(\.openURL) private var openUrl
-///     let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) {
-///        openUrl.callAsFunction(url)
-///     }
+///     // Add an action link below the text
+///     let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) { /* Handle the action */ }
 ///     OUDSAlertBanner(layout: .start(label: "Label", actionLink: actionLink))
 ///
-///     // Adjust containers alignment (icon, action link, close button)
-///     OUDSAlertBanner(layout: .start(label: "Label", status: .warning, actionLink: actionLink, alignment: .top))
+///     // Center the icon, text, and actions vertically in a leading-aligned banner
+///     OUDSAlertBanner(layout: .start(label: "Label", actionLink: actionLink, alignment: .center))
 /// ```
 ///
 /// ## Rich text
@@ -110,7 +105,7 @@ public struct OUDSAlertBanner: View {
     private let status: OUDSAlertStatus
     private let description: OUDSTextualContent?
     private let actionLink: Self.ActionLink?
-    private let alignment: Self.Alignment
+    private let verticalAlignment: Self.VerticalAlignment
     private let onClose: (() -> Void)?
 
     let disableVoiceOverAnnouncement: Bool
@@ -122,18 +117,18 @@ public struct OUDSAlertBanner: View {
 
     // MARK: - Enums
 
-    /// Used to create banner with content according to the two types of layouts:
+    /// Defines the banner's horizontal alignment and the content available for each alignment:
     ///
-    /// - **center**: The basic layout with label and optional action as link. The content of the banner is centerted into the screen.
+    /// - **center**: Centers the label and supports an optional action link.
     ///
-    /// - **start**: The banner with mode information with label, description, close button and additional action link.
-    /// The content of the banner is at leading and action link can be placed at trailing or at the bottom of banner.
+    /// - **start**: Aligns the label and optional description to the leading edge. Supports a close button and an action link
+    /// at the top trailing edge or below the text.
     ///
     /// - Since: 4.0.0
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
-    @frozen public enum Layout {
+    @frozen public enum HorizontalAlignment {
 
-        /// Used to create an alert banner with center layout.
+        /// Creates a horizontally centered banner.
         ///
         /// ```swift
         ///     OUDSAlertBanner(layout: .center(label: "Success! Your form was submitted.", status: .positive))
@@ -145,12 +140,12 @@ public struct OUDSAlertBanner: View {
         ///   - action: An optional action to be displayed at trailing of the alert banner. It can be used to trigger an action.
         case center(label: OUDSTextualContent, status: OUDSAlertStatus = .warning, action: (label: String, onClick: () -> Void)? = nil)
 
-        /// Used to create an alert banner in start layout.
+        /// Creates a leading-aligned banner.
         ///
         /// ```swift
         ///     OUDSAlertBanner(layout: .start(label: "Mobile network unavailable",
-        ///                                    description: "Calls and mobile data may not work. Try again in a few minutes.",
-        ///                                    status: .warning))
+        ///                                    status: .warning,
+        ///                                    description: "Calls and mobile data may not work. Try again in a few minutes."))
         /// ```
         ///
         /// - Parameters:
@@ -159,20 +154,20 @@ public struct OUDSAlertBanner: View {
         ///   - description: An optional supplementary text in an alert banner. Use only when additional detail or guidance is needed beyond the label. It should remain
         ///   short, clear and scannable, helping the user to understand what happened and what he can do next.
         ///   - actionLink: An optional action link to be displayed in the alert message. It can be used to trigger an action.
-        ///   - alignment: The current vertical alignment of icon, text and action containers.
+        ///   - alignment: The vertical alignment of the icon, text, and actions. Defaults to `.top`.
         ///   - onClose: An optional callback invoked when the close button is clicked. If `nil`, the close button is not displayed .
         case start(label: OUDSTextualContent,
                    status: OUDSAlertStatus = .warning,
                    description: OUDSTextualContent? = nil,
                    actionLink: OUDSAlertBanner.ActionLink? = nil,
-                   alignment: OUDSAlertBanner.Alignment = .top,
+                   alignment: OUDSAlertBanner.VerticalAlignment = .top,
                    onClose: (() -> Void)? = nil)
     }
 
     /// Defines the vertical alignment of the leading, trailing, and text containers within the banner.
     /// - Since: 4.0.0
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
-    @frozen public enum Alignment {
+    @frozen public enum VerticalAlignment {
         /// Containers are aligned to the top of the banner.
         /// Best suited when the text has multiple lines and
         /// leading/trailing elements should stay anchored at the top.
@@ -223,22 +218,22 @@ public struct OUDSAlertBanner: View {
 
     // MARK: - Initializers
 
-    /// Create an Alert banner with a dedicated layout.
+    /// Creates an alert banner with the specified horizontal alignment and content.
     ///
     /// - Parameters:
-    ///    - layout: The `OUDSAlertBanner.Layout` describing the content of the banner.
-    ///    - disableVoiceOverAnnouncement: Disables the automatic VoiceOver announcement of the alert message when it appears. Default is `false`.
-    public init(layout: OUDSAlertBanner.Layout, disableVoiceOverAnnouncement: Bool = false) {
+    ///    - layout: The horizontal alignment and content of the banner.
+    ///    - disableVoiceOverAnnouncement: Disables the automatic VoiceOver announcement of the banner when it appears. Default is `false`.
+    public init(layout: OUDSAlertBanner.HorizontalAlignment, disableVoiceOverAnnouncement: Bool = false) {
         hasCenteredLayout = layout.isCentered
         label = layout.label
         status = layout.status
         description = layout.description
         actionLink = layout.actionLink
-        alignment = layout.alignment
+        verticalAlignment = layout.verticalAlignment
         self.disableVoiceOverAnnouncement = disableVoiceOverAnnouncement
         onClose = layout.onClose
 
-        if layout.label.isEmpty {
+        if label.isEmpty {
             OL.warning("The label for the OUDSAlertBanner must not be empty!")
         }
     }
@@ -246,7 +241,7 @@ public struct OUDSAlertBanner: View {
     // MARK: - Body
 
     public var body: some View {
-        HStack(alignment: verticalAlignment, spacing: theme.alert.spaceColumnGap) {
+        HStack(alignment: stackAlignment, spacing: theme.alert.spaceColumnGap) {
             AlertBannerLeadingIcon(status: status)
 
             AlertBannerContent(hasCenteredLayout: hasCenteredLayout,
@@ -260,7 +255,7 @@ public struct OUDSAlertBanner: View {
             AlertBannerActionContainer(actionLink: actionLink, onClose: onClose, status: status)
         }
         .gridMargin(.horizontal)
-        .frame(minWidth: theme.alert.sizeMinWidth, maxWidth: .infinity, minHeight: minHeight, alignment: horizontaAlignment)
+        .frame(minWidth: theme.alert.sizeMinWidth, maxWidth: .infinity, minHeight: minHeight, alignment: frameAlignment)
         .modifier(AlertBannerBackgroundModifier(status: status))
         .accessibilityElement(children: .contain)
         .skeleton()
@@ -272,12 +267,12 @@ public struct OUDSAlertBanner: View {
         actionLink?.position == .bottom ? theme.alert.sizeMinHeightBottomAction : theme.alert.sizeMinHeight
     }
 
-    private var horizontaAlignment: SwiftUI.Alignment {
+    private var frameAlignment: SwiftUI.Alignment {
         hasCenteredLayout ? .center : .leading
     }
 
-    private var verticalAlignment: VerticalAlignment {
-        switch alignment {
+    private var stackAlignment: SwiftUI.VerticalAlignment {
+        switch verticalAlignment {
         case .top:
             .top
         case .center:

@@ -28,40 +28,38 @@ Dialogs components are UI elements that display information, system feedback or 
     }
 }
 
-``OUDSAlertBanner`` is a component used to communicate important information, system states, or service updates across an interface. It supports multiple semantic statuses, layouts, actions, and responsive behaviours to ensure consistent communication across products and platforms.
+``OUDSAlertBanner`` communicates important information, system states, or service updates. It supports multiple semantic statuses, alignment options, and actions.
 
-Two layouts are available for a banner content:
-- **center**: the basic layout with label and optional action as link. The content of the banner is centered into the screen.
-- **start**: the banner with more information with label, description, close button and additional action link. The content of the banner is at leading and action link can be placed at trailing or at the bottom of banner.
-Both propose a status to enforce information displayed in the banner by applying background colors.
+Pass an `OUDSAlertBanner.HorizontalAlignment` to `layout:` to choose between:
 
+- `.center`: Centers the label and supports an optional action link.
+- `.start`: Aligns the label and optional description to the leading edge. Supports a close button and an action link at the top trailing edge or below the text.
+
+With `.start`, use `alignment:` to set the `OUDSAlertBanner.VerticalAlignment` of the icon, text, and actions to `.top` (the default) or `.center`.
 
 ```swift
-    // A banner with center layout in a positive status
+    // A horizontally centered banner with a positive status
     OUDSAlertBanner(layout: .center(label: "Label", status: .positive))
 
-    // A banner with center layout in a negative status with action (i.e Link)
+    // A horizontally centered banner with a negative status and an action link
     OUDSAlertBanner(layout: .center(label: "Label",
                                     status: .negative,
                                     action: (label: "Action", onClick: { /* Do something */ })))
-        
 
     // A more complex alert banner for warning status with a description and a close action
     // to dismiss the banner.
     OUDSAlertBanner(layout: .start(label: "Warning",
                                    status: .warning,
                                    description: "Some details about the warning",
-                                   onClose: {
-                                      // Do some stuff here to dismiss the alert banner when clicked
-                                    }))
+                                   onClose: { /* Dismiss the banner */ }))
 
-    // Add a custom action (i.e Link) at bottom (could be also at top trailing position)
-    @Environment(\.openURL) private var openUrl
-    let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) {
-       openUrl.callAsFunction(url)
-    }
+    // Add an action link below the text and center the containers vertically
+    let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) { /* Handle the action */ }
 
-    OUDSAlertBanner(layout: .start(label: "Label", status: .info, actionLink: actionLink))
+    OUDSAlertBanner(layout: .start(label: "Label",
+                                   status: .info,
+                                   actionLink: actionLink,
+                                   alignment: .center))
 ```
 
 ### Alert Message

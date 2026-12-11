@@ -11,7 +11,7 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
-extension OUDSAlertBanner.Layout {
+extension OUDSAlertBanner.HorizontalAlignment {
 
     var label: OUDSTextualContent {
         switch self {
@@ -52,12 +52,12 @@ extension OUDSAlertBanner.Layout {
         }
     }
 
-    var alignment: OUDSAlertBanner.Alignment {
+    var verticalAlignment: OUDSAlertBanner.VerticalAlignment {
         switch self {
         case .center:
             .top
-        case let .start(_, _, _, _, alignment, _):
-            alignment
+        case let .start(_, _, _, _, verticalAlignment, _):
+            verticalAlignment
         }
     }
 

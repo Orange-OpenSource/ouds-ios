@@ -35,7 +35,7 @@ struct OUDSAlertBannerTests {
     @Test
     func `alert banner center layout action link is top trailing and triggers action`() {
         var clicked = false
-        let layout = OUDSAlertBanner.Layout.center(label: "Label", action: (label: "Action", onClick: { clicked = true }))
+        let layout = OUDSAlertBanner.HorizontalAlignment.center(label: "Label", action: (label: "Action", onClick: { clicked = true }))
         let actionLink = layout.actionLink
         #expect(actionLink?.position == .topTrailing)
         actionLink?.action()
@@ -46,12 +46,12 @@ struct OUDSAlertBannerTests {
 
     @Test
     func `alert banner center layout default values`() {
-        let layout = OUDSAlertBanner.Layout.center(label: "Label")
+        let layout = OUDSAlertBanner.HorizontalAlignment.center(label: "Label")
         if case .warning = layout.status {
             #expect(layout.actionLink == nil)
             #expect(layout.description == nil)
             #expect(layout.onClose == nil)
-            #expect(layout.alignment == .top)
+            #expect(layout.verticalAlignment == .top)
             #expect(layout.isCentered)
         } else {
             Issue.record("Default status should be warning")
@@ -60,41 +60,30 @@ struct OUDSAlertBannerTests {
 
     @Test
     func `alert banner start layout default values`() {
-        let layout = OUDSAlertBanner.Layout.start(label: "Label")
+        let layout = OUDSAlertBanner.HorizontalAlignment.start(label: "Label")
         if case .warning = layout.status {
             #expect(layout.description == nil)
             #expect(layout.actionLink == nil)
             #expect(layout.onClose == nil)
-            #expect(layout.alignment == .top)
+            #expect(layout.verticalAlignment == .top)
             #expect(!layout.isCentered)
         } else {
             Issue.record("Default status should be warning")
         }
     }
 
-    // MARK: - Alignment Tests
+    // MARK: - Vertical Alignment Tests
 
     @Test
-    func `alert banner alignment default value is top`() {
-        let layout = OUDSAlertBanner.Layout.start(label: "Label", status: .info)
-        // Testing that the Layout.start has a default alignment parameter
-        switch layout {
-        case let .start(_, _, _, _, alignment, _):
-            #expect(alignment == .top)
-        default:
-            Issue.record("Layout should be .start")
-        }
+    func `alert banner vertical alignment defaults to top`() {
+        let layout = OUDSAlertBanner.HorizontalAlignment.start(label: "Label", status: .info)
+        #expect(layout.verticalAlignment == .top)
     }
 
-    @Test
-    func `alert banner alignment can be set to center`() {
-        let layout = OUDSAlertBanner.Layout.start(label: "Label", status: .info, alignment: .center)
-        switch layout {
-        case let .start(_, _, _, _, alignment, _):
-            #expect(alignment == .center)
-        default:
-            Issue.record("Layout should be .start")
-        }
+    @Test(arguments: [OUDSAlertBanner.VerticalAlignment.center, .top])
+    func `alert banner start supports both vertical alignments`(verticalAlignment: OUDSAlertBanner.VerticalAlignment) {
+        let layout = OUDSAlertBanner.HorizontalAlignment.start(label: "Label", status: .info, alignment: verticalAlignment)
+        #expect(layout.verticalAlignment == verticalAlignment)
     }
 
     // MARK: - Status Tests
