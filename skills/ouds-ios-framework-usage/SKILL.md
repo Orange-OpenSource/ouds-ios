@@ -135,6 +135,31 @@ private var useMonochrome: Bool {
 
 ---
 
+### Highlighting OUDS components for debugging
+
+Use `.debugOUDSComponents()` on a screen or app root to see which views use OUDS. Highlighting is off by default. Calling the modifier without an argument enables it for that view and its descendants; pass `false` to disable it in a subtree.
+
+```swift
+import OUDSSwiftUI
+import SwiftUI
+
+struct DebugExample: View {
+    var body: some View {
+        VStack {
+            OUDSButton(text: "Highlighted") {}
+            OUDSButton(text: "Not highlighted") {}
+                .debugOUDSComponents(false)
+            Text("Native SwiftUI text")
+        }
+        .debugOUDSComponents()
+    }
+}
+```
+
+The overlay draws a 1 pt purple border and a 15%-opacity purple fill. The fill builds up where OUDS components are nested. The overlay does not change layout or intercept interactions. The classic iOS tab bar is highlighted, but the native Liquid Glass tab bar is not.
+
+In a Debug build of the Design System Toolbox, enable **About → Debug → Highlight OUDS components** to apply the setting across the app.
+
 ## 6. Images in OUDS components
 
 **Never call SwiftUI modifiers on an `Image` that is wrapped in an `OUDSImage` and passed to an OUDS component.**

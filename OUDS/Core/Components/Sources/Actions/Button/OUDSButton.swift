@@ -403,6 +403,7 @@ public struct OUDSButton: View {
                                      size: size,
                                      isFullWidth: isFullWidth,
                                      accessibilityLabel: Text(verbatim: accessibilityLabel)))
+        .componentDebugOverlay()
     }
 
     @ViewBuilder private var buttonLabel: some View {

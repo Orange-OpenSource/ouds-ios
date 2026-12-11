@@ -121,6 +121,7 @@ public struct OUDSCard<Content: View>: View {
 
     public var body: some View {
         content.modifier(CardStyleModifier(style: style, loader: nil, interactionState: interactionState))
+            .componentDebugOverlay()
     }
 
     // MARK: Helpers

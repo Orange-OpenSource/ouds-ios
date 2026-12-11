@@ -181,5 +181,6 @@ public struct OUDSBadgeStandard: View {
             EmptyView()
         }
         .modifier(BadgeModifier(configuration: configuration, accessibilityLabel: accessibilityLabel))
+        .componentDebugOverlay()
     }
 }

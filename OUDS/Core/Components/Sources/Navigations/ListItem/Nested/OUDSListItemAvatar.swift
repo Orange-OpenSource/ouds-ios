@@ -225,6 +225,7 @@ public struct OUDSListItemAvatar: View {
             }
         }
         .accessibilityElement(children: .combine)
+        .componentDebugOverlay()
     }
 
     // MARK: Size helpers

@@ -330,5 +330,6 @@ public struct OUDSLinearProgressIndicator: View {
 
     public var body: some View {
         LinearProgressIndicatorView(configuration: configuration)
+            .componentDebugOverlay()
     }
 }

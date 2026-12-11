@@ -147,6 +147,7 @@ public struct OUDSSwitch: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     /// Forges a string to vocalize with *Voice Over* describing the component trait, value and state

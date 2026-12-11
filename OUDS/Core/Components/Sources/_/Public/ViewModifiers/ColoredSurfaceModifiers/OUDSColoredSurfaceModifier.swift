@@ -36,6 +36,7 @@ public struct OUDSColoredSurfaceModifier: ViewModifier {
             .environment(\.coloredSurfaceMode, backgroundSurfaceColor)
             .environment(\.coloredSurfaceOriginalColorScheme, colorScheme)
             .environment(\.colorScheme, newColorScheme)
+            .componentDebugOverlay()
     }
 
     private var color: Color {

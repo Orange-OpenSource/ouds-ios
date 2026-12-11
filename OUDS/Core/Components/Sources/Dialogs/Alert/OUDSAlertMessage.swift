@@ -297,6 +297,7 @@ public struct OUDSAlertMessage: View {
         .modifier(AlertMessageBorderModifier(status: status))
         .accessibilityElement(children: .contain)
         .skeleton()
+        .componentDebugOverlay()
     }
 
     private var minHeight: SizeSemanticToken {

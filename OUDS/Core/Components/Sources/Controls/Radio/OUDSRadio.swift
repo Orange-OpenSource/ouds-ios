@@ -163,6 +163,7 @@ public struct OUDSRadio: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     /// The text to vocalize with *Voice Over* for the state of the indicator

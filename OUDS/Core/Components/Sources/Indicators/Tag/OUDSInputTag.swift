@@ -96,6 +96,7 @@ public struct OUDSInputTag: View {
         }
         .frame(height: theme.tag.sizeMinHeightInteractiveArea, alignment: .center)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     private var accessibilityHint: String {

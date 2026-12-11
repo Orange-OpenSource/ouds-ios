@@ -142,6 +142,7 @@ public struct OUDSSkeleton<Shape: SwiftUI.Shape>: View {
                 }
                 .clipShape(shape)
                 .padding(.vertical, securityMargin ? theme.spaces.paddingBlock3xsmall : 0)
+                .componentDebugOverlay()
             }
         }
     }

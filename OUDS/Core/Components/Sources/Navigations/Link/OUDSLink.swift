@@ -297,5 +297,6 @@ public struct OUDSLink: View {
         .accessibilityLabel(Text(LocalizedStringKey(text)))
         .accessibilityRemoveTraits(.isButton)
         .accessibilityAddTraits(.isLink)
+        .componentDebugOverlay()
     }
 }

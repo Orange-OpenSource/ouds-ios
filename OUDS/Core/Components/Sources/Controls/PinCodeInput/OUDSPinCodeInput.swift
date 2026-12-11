@@ -294,6 +294,7 @@ public struct OUDSPinCodeInput: View {
         }
         .frame(minHeight: theme.textInput.sizeMinHeight,
                alignment: .leading)
+        .componentDebugOverlay()
     }
 }
 

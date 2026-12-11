@@ -229,6 +229,7 @@ public struct OUDSFilterChip: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(accessibilityHint)
         .accessibilityLabel(accessibilityLabel)
+        .componentDebugOverlay()
     }
 
     private var accessibilityHint: String {

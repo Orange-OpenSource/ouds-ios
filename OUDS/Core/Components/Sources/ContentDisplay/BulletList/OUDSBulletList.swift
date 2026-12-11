@@ -350,5 +350,6 @@ public struct OUDSBulletList: View {
                                index: UInt8(index))
             }
         }
+        .componentDebugOverlay()
     }
 }

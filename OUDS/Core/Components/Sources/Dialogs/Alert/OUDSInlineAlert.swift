@@ -126,5 +126,6 @@ public struct OUDSInlineAlert: View {
             InlineAlertLabel(text: text, status: status, disableVoiceOverAnnouncement: disableVoiceOverAnnouncement)
         }
         .skeleton(securityMargin: true)
+        .componentDebugOverlay()
     }
 }

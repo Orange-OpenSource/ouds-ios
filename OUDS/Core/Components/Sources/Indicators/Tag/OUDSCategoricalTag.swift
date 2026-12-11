@@ -264,6 +264,7 @@ public struct OUDSCategoricalTag: View {
         .modifier(CategoricalTagBackgroundModifier(category: category, isLoading: content.isLoading))
         .modifier(CategoricalTagShapeModifier(shape: shape))
         .accessibilityLabel(content.accessibilityLabel)
+        .componentDebugOverlay()
     }
 
     // MARK: - Helpers

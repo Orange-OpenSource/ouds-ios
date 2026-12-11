@@ -218,5 +218,6 @@ public struct OUDSActionListItem: View { // TODO: #1771 - Update documentation h
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+        .componentDebugOverlay()
     }
 }

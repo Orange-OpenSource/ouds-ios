@@ -195,5 +195,6 @@ public struct OUDSStaticListItem: View {
                         leading: leading,
                         trailing: trailing,
                         interactionState: isEnabled ? .enabled : .disabled)
+            .componentDebugOverlay()
     }
 }

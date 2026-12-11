@@ -152,6 +152,7 @@ public struct OUDSActionCard<Content: View>: View {
             }
         }
         .disabled(loader != nil)
+        .componentDebugOverlay()
 
         let loadingLabel = skeletonState == nil ? loader?.loadingAccessibilityLabel : nil
         if #available(iOS 18, macOS 15, visionOS 2, tvOS 18, *) {

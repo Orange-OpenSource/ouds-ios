@@ -87,5 +87,6 @@ public struct OUDSCode: View {
         Text(text)
             .codeMedium(theme)
             .modifier(TypographyColorModifier())
+            .componentDebugOverlay()
     }
 }

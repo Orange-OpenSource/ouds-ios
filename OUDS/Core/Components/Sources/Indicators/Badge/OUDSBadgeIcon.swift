@@ -180,5 +180,6 @@ public struct OUDSBadgeIcon: View {
             BadgeIcon(configuration: configuration)
         }
         .modifier(BadgeModifier(configuration: configuration, accessibilityLabel: accessibilityLabel))
+        .componentDebugOverlay()
     }
 }

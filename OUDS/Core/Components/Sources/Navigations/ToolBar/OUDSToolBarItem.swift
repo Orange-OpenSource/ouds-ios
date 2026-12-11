@@ -263,10 +263,13 @@ public struct OUDSToolBarItem: View, Identifiable {
         switch content {
         case let .action(type, style):
             ToolBarItemActionButton(type: type, style: style)
+                .componentDebugOverlay()
         case let .navigation(type):
             ToolBarItemNavigationButton(type: type)
+                .componentDebugOverlay()
         case let .customView(view):
             view
+                .componentDebugOverlay()
         }
     }
 }

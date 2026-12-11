@@ -194,6 +194,7 @@ public struct OUDSListItemIcon: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(description)
         .accessibilityHidden(description.isEmpty)
+        .componentDebugOverlay()
     }
 
     // MARK: Private Helpers

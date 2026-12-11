@@ -98,6 +98,7 @@ public struct OUDSHStack<Content: View>: View {
         HStack(alignment: alignment,
                spacing: scaledSpacing,
                content: content)
+            .componentDebugOverlay()
     }
 
     // MARK: - Helpers

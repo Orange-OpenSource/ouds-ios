@@ -223,6 +223,7 @@ public struct OUDSHeading: View {
     public var body: some View {
         content
             .onAppear(perform: logMisuseWarningsIfNeeded)
+            .componentDebugOverlay()
     }
 
     @ViewBuilder

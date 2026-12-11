@@ -72,6 +72,7 @@ public struct OUDSInteractionButton<Content>: View where Content: View {
             }
         }
         .buttonStyle(OUDSInteractionButtonStyle(isReadOnly: isReadOnly, content: content))
+        .componentDebugOverlay()
     }
 }
 

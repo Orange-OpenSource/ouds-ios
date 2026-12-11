@@ -99,6 +99,7 @@ public struct OUDSVStack<Content: View>: View {
         VStack(alignment: alignment,
                spacing: scaledSpacing,
                content: content)
+            .componentDebugOverlay()
     }
 
     // MARK: - Helpers

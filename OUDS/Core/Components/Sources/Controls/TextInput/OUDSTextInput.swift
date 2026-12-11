@@ -524,6 +524,7 @@ public struct OUDSTextInput: View {
                minHeight: theme.textInput.sizeMinHeight,
                alignment: .leading)
         .skeleton()
+        .componentDebugOverlay()
     }
 }
 

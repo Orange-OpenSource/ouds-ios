@@ -245,6 +245,7 @@ public struct OUDSNavigationListItem: View {
         .accessibilityElement(children: .combine)
         .accessibilityRemoveTraits([.isButton])
         .accessibilityAddTraits(indicatorType == .external ? [.isLink] : [.isButton])
+        .componentDebugOverlay()
     }
 }
 

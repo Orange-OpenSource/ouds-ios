@@ -186,10 +186,12 @@ public struct OUDSRadioPicker<Tag>: View where Tag: Hashable {
                     content(for: radios)
                 }
             }
+            .componentDebugOverlay()
         case .vertical:
             VStack(alignment: .leading, spacing: itemsSpacing) {
                 content(for: radios)
             }
+            .componentDebugOverlay()
         }
     }
 

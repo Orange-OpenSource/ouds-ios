@@ -38,6 +38,7 @@ public struct OUDSFixedIcon: View {
     public var body: some View {
         image
             .frame(width: size, height: size, alignment: .center)
+            .componentDebugOverlay()
     }
 }
 
@@ -66,5 +67,6 @@ public struct OUDSScaledIcon: View {
     public var body: some View {
         image
             .frame(width: size, height: size, alignment: .center)
+            .componentDebugOverlay()
     }
 }

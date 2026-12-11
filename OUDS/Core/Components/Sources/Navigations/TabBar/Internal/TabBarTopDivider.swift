@@ -36,6 +36,7 @@ struct TabBarTopDivider: View {
     @Environment(\.theme) private var theme
     @Environment(\.iPhoneInUse) private var iPhoneInUse
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.debugOUDSComponents) private var debugComponents
 
     var body: some View {
         GeometryReader { geometry in
@@ -50,9 +51,21 @@ struct TabBarTopDivider: View {
             // `tabBarHeight > 0` prevents a misplaced render during the first layout pass,
             // before `updateTabBarHeight()` has populated the measured tab bar height.
             let dividerPosition = geometry.size.height - tabBarHeight + safeAreaBottom
+
+            // The legacy bar starts at the divider and extends into the bottom safe area.
+            if debugComponents, tabBarHeight > 0, !isTabBarHidden {
+                Color.clear
+                    .frame(width: geometry.size.width, height: tabBarHeight)
+                    .componentDebugOverlay()
+                    .position(x: geometry.size.width / 2, y: dividerPosition + tabBarHeight / 2)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+
             Rectangle()
                 .fill(theme.colors.borderMinimal.color(for: colorScheme))
                 .frame(height: 1)
+                .componentDebugOverlay()
                 .position(
                     x: geometry.size.width / 2,
                     y: dividerPosition)

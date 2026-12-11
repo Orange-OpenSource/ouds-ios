@@ -422,6 +422,7 @@ public struct OUDSTag: View {
         }
         .labelStyle(TagLabelStyle(appearance: appearance, shape: shape, size: size, type: type))
         .accessibilityLabel(type.accessibilityLabel)
+        .componentDebugOverlay()
     }
 }
 

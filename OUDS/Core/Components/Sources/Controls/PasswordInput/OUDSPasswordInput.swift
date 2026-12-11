@@ -278,6 +278,7 @@ public struct OUDSPasswordInput: View {
                       status: status)
             .environment(\.textInputAsSecureField, isHiddenPassword)
             .skeleton()
+            .componentDebugOverlay()
     }
 
     // MARK: - Helpers

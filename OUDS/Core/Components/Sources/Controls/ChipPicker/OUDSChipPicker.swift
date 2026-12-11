@@ -309,6 +309,7 @@ public struct OUDSChipPicker<Tag: Hashable>: View {
             }
         }
         .padding(.vertical, theme.spaces.fixedSmall)
+        .componentDebugOverlay()
     }
 
     // MARK: - Helpers

@@ -140,6 +140,7 @@ public struct OUDSImage: View {
             .toFlip(flipped)
             .update(with: color)
             .accessibility(label: Text(accessibilityLabel ?? ""))
+            .componentDebugOverlay()
     }
 }
 

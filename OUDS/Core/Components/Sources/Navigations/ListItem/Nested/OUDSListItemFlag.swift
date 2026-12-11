@@ -77,6 +77,7 @@ public struct OUDSListItemFlag: View {
             .aspectRatio(contentMode: .fit)
             .frame(width: flagWidth)
             .opacity(opacity)
+            .componentDebugOverlay()
     }
 
     // MARK: Helpers

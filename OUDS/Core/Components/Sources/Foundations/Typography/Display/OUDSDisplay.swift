@@ -141,6 +141,7 @@ public struct OUDSDisplay: View {
             .modifier(TypographyColorModifier())
             .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
             .accessibilityAddTraits(.isHeader)
+            .componentDebugOverlay()
     }
 
     /// Applies the correct typography modifier based on the requested size.

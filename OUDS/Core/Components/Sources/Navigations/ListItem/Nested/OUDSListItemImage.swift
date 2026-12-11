@@ -236,6 +236,7 @@ public struct OUDSListItemImage: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(description ?? "")
             .accessibilityHidden(isDecorative)
+            .componentDebugOverlay()
     }
 
     @ViewBuilder

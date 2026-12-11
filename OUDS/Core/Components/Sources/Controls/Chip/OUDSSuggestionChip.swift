@@ -222,6 +222,7 @@ public struct OUDSSuggestionChip: View {
                 .accessibilityHidden(true)
         }
         .accessibilityLabel(accessibilityLabel)
+        .componentDebugOverlay()
     }
 
     private var accessibilityLabel: String {

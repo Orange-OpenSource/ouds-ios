@@ -102,5 +102,6 @@ extension Divider {
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func horizontal(color: OUDSDividerColor = .default) -> some View {
         modifier(DividerModifier(orientation: .horizontal, dividerColor: color))
+            .componentDebugOverlay()
     }
 }

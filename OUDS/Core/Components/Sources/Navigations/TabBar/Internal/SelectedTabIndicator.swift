@@ -75,6 +75,7 @@ struct SelectedTabIndicator: View {
                 RoundedRectangle(cornerRadius: theme.bar.borderRadiusCurrentIndicatorCustomTop)
                     .fill(theme.bar.colorCurrentIndicatorCustomSelectedEnabled.color(for: colorScheme))
                     .frame(width: indicatorWidth, height: theme.bar.sizeHeightCurrentIndicatorCustom)
+                    .componentDebugOverlay()
                     .position(
                         x: tabWidth * CGFloat(selected) + tabWidth / 2,
                         y: indicatorPosition)
@@ -85,6 +86,7 @@ struct SelectedTabIndicator: View {
                 RoundedRectangle(cornerRadius: theme.bar.borderRadiusCurrentIndicatorCustomTop)
                     .fill(theme.bar.colorCurrentIndicatorCustomSelectedEnabled.color(for: colorScheme))
                     .frame(width: indicatorWidth, height: theme.bar.sizeHeightCurrentIndicatorCustom)
+                    .componentDebugOverlay()
                     .scaleEffect(x: indicatorScaleX, y: 1, anchor: .center)
                     .position(
                         x: xOffset + indicatorWidth / 2,

@@ -129,5 +129,6 @@ public struct OUDSIntentButton<Intent: AppIntent>: View {
         }
         .modifier(ButtonPresentation(appearance: appearance, style: style, size: size, isFullWidth: isFullWidth, accessibilityLabel: title))
         .disabled(skeletonState != nil)
+        .componentDebugOverlay()
     }
 }

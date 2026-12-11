@@ -337,6 +337,7 @@ public struct OUDSCheckboxItemIndeterminate: View {
             .accessibilityLabel(accessibilityLabel)
             .accessibilityValue(accessibilityValue)
             .accessibilityHint(accessibilityHint)
+            .componentDebugOverlay()
     }
 
     // MARK: - A11Y helpers

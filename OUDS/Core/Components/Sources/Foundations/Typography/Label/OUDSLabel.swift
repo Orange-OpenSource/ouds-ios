@@ -147,6 +147,7 @@ public struct OUDSLabel: View {
         styledText
             .modifier(TypographyColorModifier())
             .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
+            .componentDebugOverlay()
     }
 
     /// Applies the correct typography modifier based on the requested size and weight combination.

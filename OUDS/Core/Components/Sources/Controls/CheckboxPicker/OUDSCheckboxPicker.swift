@@ -181,15 +181,18 @@ public struct OUDSCheckboxPicker<Tag>: View where Tag: Hashable {
                     content(for: checkboxes)
                 }
             }
+            .componentDebugOverlay()
         case .vertical:
             VStack(alignment: .leading, spacing: itemsSpacing) {
                 content(for: checkboxes)
             }
+            .componentDebugOverlay()
         case let .verticalRooted(label, type):
             VStack(alignment: .leading, spacing: itemsSpacing) {
                 rootItem(labeled: label, of: type)
                 content(for: checkboxes)
             }
+            .componentDebugOverlay()
         }
     }
 

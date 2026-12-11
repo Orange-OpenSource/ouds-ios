@@ -259,6 +259,7 @@ public struct OUDSAlertBanner: View {
         .modifier(AlertBannerBackgroundModifier(status: status))
         .accessibilityElement(children: .contain)
         .skeleton()
+        .componentDebugOverlay()
     }
 
     // MARK: - Helpers

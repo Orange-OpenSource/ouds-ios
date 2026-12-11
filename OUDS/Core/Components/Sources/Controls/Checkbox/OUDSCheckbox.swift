@@ -177,6 +177,7 @@ public struct OUDSCheckbox: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     // MARK: Computed value

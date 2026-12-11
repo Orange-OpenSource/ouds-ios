@@ -516,6 +516,7 @@ public struct OUDSTextArea: View {
                minHeight: theme.textArea.sizeMinHeightInput,
                alignment: .leading)
         .skeleton()
+        .componentDebugOverlay()
     }
 }
 

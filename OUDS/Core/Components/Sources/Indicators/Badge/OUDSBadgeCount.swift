@@ -157,5 +157,6 @@ public struct OUDSBadgeCount: View {
             BadgeCount(configuration: configuration)
         }
         .modifier(BadgeModifier(configuration: configuration, accessibilityLabel: accessibilityLabel))
+        .componentDebugOverlay()
     }
 }
