@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+-  View modifier `background(_in:fillStyle:)` with OUDS color token (Orange-OpenSource/ouds-ios#1924)
 - `action card` component (Orange-OpenSource/ouds-ios#1868)
 - `card` component (Orange-OpenSource/ouds-ios#533)
 - `OUDSIntentButton` component for App Intent abd Live Activity (Orange-OpenSource/ouds-ios#1919)

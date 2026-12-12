@@ -143,12 +143,18 @@ someView.foregroundColor(theme.colors.bgPrimary)
 // Apply a background
 someView.background(theme.colors.bgPrimary)
 
+// Apply a background within a shape
+someView.background(theme.colors.bgPrimary, in: RoundedRectangle(cornerRadius: 12))
+
 // Apply an accent color
 someView.accentColor(theme.colors.bgPrimary)
 
 // Apply a tint color
 someView.tint(theme.colors.bgPrimary)
 ```
+
+`background(_:in:fillStyle:)` resolves the token's light or dark variant from the environment.
+The shape affects only the background, not the view's content. Pass `fillStyle` to customize how the shape is filled.
 
 For `Shape` types, a similar helper fills the shape with a token-based color.
 The correct light or dark color variant is resolved automatically from the environment color scheme.

@@ -104,6 +104,20 @@ Text("Hello")
 .shadow(theme.elevations.emphasized)
 ```
 
+Use `background(_:in:fillStyle:)` to fill a shape behind a view with a color token. It resolves the light/dark variant automatically and does not clip the view's content. Omit `fillStyle` to use SwiftUI's default fill options.
+
+```swift
+Text("Hello")
+    .padding()
+    .background(theme.colors.bgPrimary, in: RoundedRectangle(cornerRadius: 12))
+
+Text("Hello")
+    .padding()
+    .background(theme.colors.bgPrimary,
+                in: RoundedRectangle(cornerRadius: 12),
+                fillStyle: FillStyle(antialiased: false))
+```
+
 For `Shape` types, use `fill(_:style:)` with a color token — the light/dark variant is resolved automatically:
 
 ```swift
