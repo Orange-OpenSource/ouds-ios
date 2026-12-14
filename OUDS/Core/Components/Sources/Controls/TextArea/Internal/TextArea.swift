@@ -34,7 +34,7 @@ struct TextArea: View {
     let constrainedMaxHeight: Bool
     let minLinesNumber: Int
     let showExtraTrailingSpace: Bool
-    let bottomAction: AnyView?
+    let bottomContent: AnyView?
 
     @Environment(\.theme) private var theme
 
@@ -52,7 +52,7 @@ struct TextArea: View {
          minLinesNumber: Int,
          showExtraTrailingSpace: Bool,
          status: OUDSTextArea.Status = .enabled,
-         bottomAction: AnyView? = nil)
+         bottomContent: AnyView? = nil)
     {
         self.label = label
         self.text = text
@@ -64,7 +64,7 @@ struct TextArea: View {
         self.constrainedMaxWidth = constrainedMaxWidth
         self.constrainedMaxHeight = constrainedMaxHeight
         self.minLinesNumber = minLinesNumber
-        self.bottomAction = bottomAction
+        self.bottomContent = bottomContent
         self.showExtraTrailingSpace = showExtraTrailingSpace
     }
 
@@ -116,7 +116,7 @@ struct TextArea: View {
                                   minLinesNumber: minLinesNumber,
                                   constrainedMaxHeight: constrainedMaxHeight,
                                   accessibilityHint: helperText?.accessibilityDescription(remainingCount: remainingCount),
-                                  bottomAction: bottomAction,
+                                  bottomContent: bottomContent,
                                   showExtraTrailingSpace: showExtraTrailingSpace)
 
                 TextAreaHelperErrorTextContainer(helperText: helperText,

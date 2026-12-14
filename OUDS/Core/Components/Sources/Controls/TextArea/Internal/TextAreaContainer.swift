@@ -34,7 +34,7 @@ struct TextAreaContainer: View {
     let minLinesNumber: Int
     let constrainedMaxHeight: Bool
     let accessibilityHint: String?
-    let bottomAction: AnyView?
+    let bottomContent: AnyView?
     let showExtraTrailingSpace: Bool
 
     @State private var hover: Bool = false
@@ -86,8 +86,8 @@ struct TextAreaContainer: View {
             .padding(.leading, theme.textInput.spacePaddingInlineDefault)
             .padding(.trailing, theme.textInput.spacePaddingInlineLeadingTrailingAction)
 
-            if let bottomAction {
-                bottomAction
+            if let bottomContent {
+                bottomContent
             }
         }
         .modifier(TextAreaBackgroundModifier(status: status,
@@ -111,11 +111,7 @@ struct TextAreaContainer: View {
     }
 
     private var paddingBottom: CGFloat {
-        if bottomAction == nil {
-            isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
-        } else {
-            theme.spaces.fixedNone
-        }
+        isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
     }
 
     private var interactionState: TextAreaInteractionState {

@@ -28,8 +28,8 @@ struct TextAreaInputText: View {
     let status: OUDSTextArea.Status
     let minLinesNumber: Int
     let constrainedMaxHeight: Bool
-    static let maxNumberOfLinesBeforeStroll = 10
-    static let maxNumberOfLinesConstainedBeforeStroll = 2
+    static let maxNumberOfLinesBeforeScroll = 10
+    static let maxNumberOfLinesConstainedBeforeScroll = 2
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -82,8 +82,8 @@ struct TextAreaInputText: View {
     }
 
     private var maxHeight: CGFloat {
-        let withConstrainedHeight = CGFloat(max(minLinesNumber, Self.maxNumberOfLinesConstainedBeforeStroll))
-        let withoutConstrainedHeight = CGFloat(Self.maxNumberOfLinesBeforeStroll)
+        let withConstrainedHeight = CGFloat(max(minLinesNumber, Self.maxNumberOfLinesConstainedBeforeScroll))
+        let withoutConstrainedHeight = CGFloat(Self.maxNumberOfLinesBeforeScroll)
         let numberOfLines = (constrainedMaxHeight ? withConstrainedHeight : withoutConstrainedHeight)
 
         return numberOfLines * lineHeight
