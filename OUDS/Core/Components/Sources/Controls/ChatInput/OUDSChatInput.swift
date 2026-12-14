@@ -95,6 +95,7 @@ public struct OUDSChatInput: View {
     let helperLink: OUDSTextArea.Helperlink?
     let status: OUDSTextArea.Status
     let bottomIconButton: [BottomIconButton]
+    let bottomContent: AnyView?
     let sandAction: () -> Void
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
@@ -140,6 +141,8 @@ public struct OUDSChatInput: View {
     ///      An error status replaces it. Defaults to `nil`.
     ///    - helperLink: Optional link displayed below the helper text. Defaults to `nil`.
     ///    - bottomIconButton: Optional app-specific actions displayed before the send button.
+    ///    - bottomcontent: Optional custom content displayed at the bottom of the chat input. It will appear between
+    ///    bottom icon buttons and the send.
     ///    - isOutlined: When `true`, draws a full border on a transparent background. Defaults to `false`.
     ///    - constrainedMaxWidth: When `true`, limits the width to the theme's maximum text-area width.
     ///      Defaults to `false`.
@@ -155,6 +158,7 @@ public struct OUDSChatInput: View {
                 helperText: OUDSTextArea.HelperText? = nil,
                 helperLink: OUDSTextArea.Helperlink? = nil,
                 bottomIconButton: [BottomIconButton] = [],
+                bottomContent: AnyView? = nil,
                 isOutlined: Bool = false,
                 constrainedMaxWidth: Bool = false,
                 constrainedMaxHeight: Bool = true,
@@ -167,6 +171,7 @@ public struct OUDSChatInput: View {
         self.helperText = helperText
         self.helperLink = helperLink
         self.bottomIconButton = bottomIconButton
+        self.bottomContent = bottomContent
         self.isOutlined = isOutlined
         self.status = status
         self.constrainedMaxWidth = constrainedMaxWidth
@@ -191,6 +196,9 @@ public struct OUDSChatInput: View {
     ///    - placeholder: A hint displayed when `text` is empty. Defaults to `nil`.
     ///    - helperText: Optional supporting text or character limit. Defaults to `nil`.
     ///    - helperLink: Optional link displayed below the helper text. Defaults to `nil`.
+    ///    - bottomIconButton: Optional app-specific actions displayed before the send button.
+    ///    - bottomcontent: Optional custom content displayed at the bottom of the chat input. It will appear between
+    ///    bottom icon buttons and the send.
     ///    - isOutlined: When `true`, draws a full border on a transparent background. Defaults to `false`.
     ///    - constrainedMaxWidth: When `true`, limits the width to the theme's maximum text-area width.
     ///      Defaults to `false`.
@@ -207,6 +215,8 @@ public struct OUDSChatInput: View {
                 placeholder: String? = nil,
                 helperText: OUDSTextArea.HelperText? = nil,
                 helperLink: OUDSTextArea.Helperlink? = nil,
+                bottomIconButton: [BottomIconButton] = [],
+                bottomContent: AnyView? = nil,
                 isOutlined: Bool = false,
                 constrainedMaxWidth: Bool = false,
                 constrainedMaxHeight: Bool = false,
@@ -248,6 +258,7 @@ public struct OUDSChatInput: View {
     private var bottomActionButtons: AnyView {
         AnyView(ChatInputBottomActions(sendAction: sandAction,
                                        iconButtons: bottomIconButton,
+                                       slot: bottomContent,
                                        status: status))
     }
 }

@@ -20,6 +20,7 @@ struct ChatInputBottomActions: View {
 
     let sendAction: () -> Void
     let iconButtons: [OUDSChatInput.BottomIconButton]
+    let slot: AnyView?
     let status: OUDSTextArea.Status
 
     @Environment(\.theme) private var theme
@@ -30,6 +31,12 @@ struct ChatInputBottomActions: View {
         HStack(spacing: 0) {
             ForEach(iconButtons, id: \.id) { button in
                 button
+            }
+
+            if let slot {
+                Spacer()
+
+                slot
             }
 
             Spacer()
