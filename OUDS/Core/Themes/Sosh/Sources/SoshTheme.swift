@@ -16,6 +16,7 @@ import OUDSThemesContract
 import SwiftUI
 
 // swiftlint:disable function_body_length
+// swiftlint:disable line_length
 
 /// This is the theme for Sosh brand.
 /// This is an override of the default basic `OUDSTheme` for the **Sosh brand theme**
@@ -55,7 +56,7 @@ import SwiftUI
 ///
 /// - Core OUDS version: 1.12.0
 /// - Core Sosh version: 1.4.0
-/// - Brand Sosh version: 2.8.0
+/// - Brand Sosh version: 2.10.0
 ///
 /// - Since: 0.17.0
 @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
@@ -90,11 +91,11 @@ public final class SoshTheme: OUDSTheme, @unchecked Sendable {
         let bar = SoshThemeBarComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, opacities: opacities, effects: effects)
         let button = SoshThemeButtonComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces)
         let bulletList = SoshThemeBulletListComponentTokensProvider(spaces: spaces)
-        let card = SoshThemeCardComponentTokensProvider(borders: borders)
+        let card = SoshThemeCardComponentTokensProvider(borders: borders, colors: colors)
         let categoricalTag = SoshThemeCategoricalTagComponentTokensProvider(colors: colors)
         let checkbox = SoshThemeCheckboxComponentTokensProvider(sizes: sizes, borders: borders)
         let chip = SoshThemeChipComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces, dimensions: dimensions)
-        let containedTabs = SoshThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
+        let containedTabs = SoshThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, elevations: elevations, spaces: spaces)
         let divider = SoshThemeDividerComponentTokensProvider(borders: borders)
         let icon = SoshThemeIconComponentTokensProvider(colors: colors)
         let lineTabs = SoshThemeLineTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
@@ -179,14 +180,10 @@ public final class SoshTheme: OUDSTheme, @unchecked Sendable {
 
 extension Tuning {
 
-    /// The theme tuning for *Sosh* contains **square corners for buttons**,
-    /// **square corners for text / PIN code / password / text area inputs** and **list items**;
-    /// and **rounded corners for alert messages** and **progress indicators**.
-    public static let Sosh = Tuning(hasRoundedButtons: false,
-                                    hasRoundedTextInputs: false,
-                                    hasRoundedAlertMessages: true,
-                                    hasRoundedProgressIndicators: true,
-                                    hasRoundedListItems: false)
+    /// The *Sosh* theme does not have *stricto sensu* such tuning, because the values for the tokens used in border radius
+    /// are the expected ones and the same for defaults and rounded for example.
+    public static let Sosh = Tuning.allRounded
 }
 
 // swiftlint:enable function_body_length
+// swiftlint:enable line_length

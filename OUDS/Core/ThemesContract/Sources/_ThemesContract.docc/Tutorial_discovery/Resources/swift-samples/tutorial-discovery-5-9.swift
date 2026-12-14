@@ -4,7 +4,7 @@ import SwiftUI
 @main
 struct OUDSTutorialSandboxApp: App {
 
-    let myTheme = OrangeTheme(fontFamily: "Menlo", tuning: Tuning(hasRoundedButtons: true, hasRoundedTextInputs: true, hasRoundedAlertMessages: true, hasRoundedListItems: true))
+    let myTheme = OrangeTheme(fontFamily: "Menlo", tuning: Tuning(hasRoundedAlerts: true, hasRoundedButtons: true, hasRoundedCardItems: true, hasRoundedInputs: true))
 
     var body: some Scene {
         WindowGroup {

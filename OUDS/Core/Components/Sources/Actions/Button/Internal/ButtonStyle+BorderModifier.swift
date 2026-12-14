@@ -19,16 +19,15 @@ import SwiftUI
 /// Used to apply a border with color, width and radius associated to the appearance
 struct ButtonBorderModifier: ViewModifier {
 
-    @Environment(\.theme) private var theme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
-
-    // MARK: Stored Properties
+    // MARK: Properties
 
     let appearance: OUDSButton.Appearance
     let state: ButtonInternalState
+
+    @Environment(\.theme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
 
     // MARK: Body
 
@@ -41,31 +40,20 @@ struct ButtonBorderModifier: ViewModifier {
                     width: defaultWidth,
                     radius: radius,
                     color: defaultColor)
-        case .strong:
-            if onColoredSurface {
-                content
-                    .border(
-                        style: theme.borders.styleDefault,
-                        width: defaultWidth,
-                        radius: radius,
-                        color: strongColor)
-            } else {
-                content.clipShape(RoundedRectangle(cornerRadius: radius))
-            }
-        case .brand:
-            content.clipShape(RoundedRectangle(cornerRadius: radius))
-        case .minimal, .negative:
+        case .strong, .brand, .minimal, .negative:
             content.clipShape(RoundedRectangle(cornerRadius: radius))
         }
     }
 
-    // MARK: Radius
+    // MARK: Helpers
+
+    private var useMonochrome: Bool {
+        coloredSurfaceMode?.useMonochrome(in: theme) == true
+    }
 
     private var radius: BorderRadiusSemanticToken {
         theme.tuning.hasRoundedButtons ? theme.button.borderRadiusRounded : theme.button.borderRadiusDefault
     }
-
-    // MARK: Default appearance
 
     private var defaultWidth: BorderWidthSemanticToken {
         switch state {
@@ -98,23 +86,6 @@ struct ButtonBorderModifier: ViewModifier {
             }
         case .disabled:
             useMonochrome ? theme.button.monoColorBorderDefaultDisabled : theme.button.colorBorderDefaultDisabled
-        }
-    }
-
-    // MARK: Strong appearance
-
-    private var strongColor: MultipleColorSemanticToken {
-        switch state {
-        case .enabled:
-            theme.button.monoColorBorderDefaultEnabled
-        case .hover:
-            theme.button.monoColorBorderDefaultHover
-        case .pressed:
-            theme.button.monoColorBorderDefaultPressed
-        case .loading:
-            theme.button.monoColorBorderDefaultLoading
-        case .disabled:
-            theme.button.monoColorBorderDefaultDisabled
         }
     }
 }

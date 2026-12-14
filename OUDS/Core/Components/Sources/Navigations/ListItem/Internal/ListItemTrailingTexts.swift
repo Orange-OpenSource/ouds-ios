@@ -23,8 +23,8 @@ struct ListItemTrailingTexts: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.oudsListItemSize) private var itemSize
-    @Environment(\.oudsListItemContainersAlignment) private var alignment
+    @Environment(\.listItemSize) private var itemSize
+    @Environment(\.listItemContrainersAlignment) private var alignment
 
     // MARK: Body
 

@@ -92,12 +92,13 @@ public struct OUDSLink: View {
 
     // MARK: - Properties
 
-    private let layout: Layout
     private let text: String
-    private let size: Size
-    private let density: Density
-    private let isFullWidth: Bool
     private let action: () -> Void
+
+    let layout: Layout
+    let size: Size
+    let density: Density
+    let isFullWidth: Bool
 
     // MARK: - Types
 
@@ -296,5 +297,6 @@ public struct OUDSLink: View {
         .accessibilityLabel(Text(LocalizedStringKey(text)))
         .accessibilityRemoveTraits(.isButton)
         .accessibilityAddTraits(.isLink)
+        .componentDebugOverlay()
     }
 }

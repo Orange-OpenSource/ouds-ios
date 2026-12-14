@@ -172,8 +172,9 @@ public struct OUDSCheckboxItemIndeterminate: View {
     // MARK: - Properties
 
     @Binding private var selection: OUDSCheckboxIndicatorState
-    private let layoutData: ControlItemLabel.LayoutData
-    private let action: (() -> Void)?
+
+    let layoutData: ControlItemLabel.LayoutData
+    let action: (() -> Void)?
 
     @Environment(\.isEnabled) private var isEnabled
 
@@ -336,6 +337,7 @@ public struct OUDSCheckboxItemIndeterminate: View {
             .accessibilityLabel(accessibilityLabel)
             .accessibilityValue(accessibilityValue)
             .accessibilityHint(accessibilityHint)
+            .componentDebugOverlay()
     }
 
     // MARK: - A11Y helpers

@@ -36,6 +36,9 @@ final class WireframeThemeContainedTabsComponentTokensProvider: AllContainedTabs
     /// Provider of dimension semantic tokens to use for contained tabs dimensions
     let dimensions: AllDimensionSemanticTokensProvider
 
+    /// Provider of elevation semantic tokens to use for contained tabs dimensions
+    let elevations: AllElevationSemanticTokensProvider
+
     /// Provider of space semantic tokens to use for contained tabs spaces
     let spaces: AllSpaceSemanticTokensProvider
 
@@ -49,11 +52,13 @@ final class WireframeThemeContainedTabsComponentTokensProvider: AllContainedTabs
     ///    - colors: Provider for color semantic tokens. If nil, uses ``WireframeThemeColorSemanticTokensProvider``.
     ///    - opacities: Provider for opacity semantic tokens. If nil, uses ``WireframeThemeOpacitySemanticTokensProvider``.
     ///    - dimensions: Provider for dimension semantic tokens. If nil, uses ``WireframeThemeDimensionSemanticTokensProvider``.
+    ///    - elevations: Provider for elevation semantic tokens. If nil, uses ``WireframeThemeElevationSemanticTokensProvider``.
     ///    - spaces: Provider for space semantic tokens. If nil, uses ``WireframeThemeSpaceSemanticTokensProvider``.
     init(borders: AllBorderSemanticTokensProvider? = nil,
          colors: AllColorSemanticTokensProvider? = nil,
          opacities: AllOpacitySemanticTokensProvider? = nil,
          dimensions: AllDimensionSemanticTokensProvider? = nil,
+         elevations: AllElevationSemanticTokensProvider? = nil,
          spaces: AllSpaceSemanticTokensProvider? = nil)
     {
         OL.debug("Init of WireframeThemeContainedTabsComponentTokensProvider")
@@ -61,6 +66,7 @@ final class WireframeThemeContainedTabsComponentTokensProvider: AllContainedTabs
         self.colors = (colors ?? WireframeThemeColorSemanticTokensProvider())
         self.opacities = (opacities ?? WireframeThemeOpacitySemanticTokensProvider())
         self.dimensions = (dimensions ?? WireframeThemeDimensionSemanticTokensProvider())
+        self.elevations = (elevations ?? WireframeThemeElevationSemanticTokensProvider())
         self.spaces = (spaces ?? WireframeThemeSpaceSemanticTokensProvider(dimensions: self.dimensions))
         #if DEBUG
         Self.instanceCount++

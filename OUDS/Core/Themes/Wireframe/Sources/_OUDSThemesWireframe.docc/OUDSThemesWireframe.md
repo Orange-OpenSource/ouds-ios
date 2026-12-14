@@ -16,7 +16,7 @@ This Wireframe theme is a theme for some specific usages, like for prototyping a
 
 <!-- NOTE: Do not forget to update tokens version -->
 ```
-🧬 Theme version: 2.8.0
+🧬 Theme version: 2.10.0
 ```
 
 > Note: The Wireframe theme uses the Shantell Sans font family
@@ -92,6 +92,10 @@ You cannot derivate the *Wireframe* theme.
 
 ![A bullet list component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_Wireframe.png)
 
+#### Card
+
+![A card component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_Wireframe.png)
+
 ### Controls
 
 #### Checkboxes
@@ -158,6 +162,10 @@ You cannot derivate the *Wireframe* theme.
 ![A text input component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_textInput_Wireframe.png)
 
 ### Dialogs
+
+#### Alert banner
+
+![An alert banner component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_alertBanner_Wireframe.png)
 
 #### Alert message
 
@@ -244,6 +252,9 @@ You cannot derivate the *Wireframe* theme.
 #### List item
 
 @TabNavigator {
+    @Tab("Action") {
+        ![An action list item component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_action_list_item_Wireframe.png)
+    }    
     @Tab("Static") {
         ![A static list item component in light and dark modes with Wireframe theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_static_list_item_Wireframe.png)
     }

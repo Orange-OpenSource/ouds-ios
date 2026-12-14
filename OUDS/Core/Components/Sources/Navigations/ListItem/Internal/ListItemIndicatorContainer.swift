@@ -25,7 +25,7 @@ struct ListItemIndicatorContainer: View {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsListItemSize) private var itemSize
+    @Environment(\.listItemSize) private var itemSize
     @Environment(\.layoutDirection) private var layoutDirection
 
     // MARK: Body

@@ -68,10 +68,10 @@ public struct OUDSSwitch: View {
 
     // MARK: - Properties
 
-    @Binding var isOn: Bool
-
     private let accessibilityLabel: String
-    private let isReadOnly: Bool
+
+    @Binding var isOn: Bool
+    let isReadOnly: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -147,6 +147,7 @@ public struct OUDSSwitch: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     /// Forges a string to vocalize with *Voice Over* describing the component trait, value and state

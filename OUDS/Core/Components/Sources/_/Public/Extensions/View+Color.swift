@@ -45,6 +45,19 @@ extension View {
         modifier(ColorSchemeBasedBackgroundColor(color: color))
     }
 
+    /// Applies a background color within the given shape without clipping the view's content.
+    /// The color is resolved from the token using the current color scheme.
+    /// - Parameters:
+    ///   - color: The token from which the background color is resolved.
+    ///   - shape: The shape to fill behind the view.
+    ///   - fillStyle: The options for filling the shape. Defaults to `FillStyle()`.
+    /// - Returns: The modified `View`.
+    /// - Since: 4.0.0
+    @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
+    public func background(_ color: MultipleColorSemanticToken, in shape: some Shape, fillStyle: FillStyle = FillStyle()) -> some View {
+        modifier(ColorSchemeBasedBackgroundShape(color: color, shape: shape, fillStyle: fillStyle))
+    }
+
     /// Applies an **accent color** on the current view by using the given tokens of colors.
     /// Uses the current color scheme so as to load the suitable color to apply in the end
     /// - Parameter color: The token from which the color to use must be extracted
@@ -106,6 +119,21 @@ private struct ColorSchemeBasedBackgroundColor: ViewModifier {
 
     func body(content: Content) -> some View {
         content.background(color.color(for: colorScheme))
+    }
+}
+
+// MARK: - Color Scheme Based Background Shape
+
+private struct ColorSchemeBasedBackgroundShape<S: Shape>: ViewModifier {
+
+    let color: MultipleColorSemanticToken
+    let shape: S
+    let fillStyle: FillStyle
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.background(color.color(for: colorScheme), in: shape, fillStyle: fillStyle)
     }
 }
 

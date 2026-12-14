@@ -134,6 +134,7 @@ public struct OUDSAsyncImage<Content>: View where Content: View {
 
     public var body: some View {
         CachedAsyncImageView(url: url, content: content)
+            .componentDebugOverlay()
     }
 }
 

@@ -166,7 +166,8 @@ public struct OUDSSwitchItem: View {
     // MARK: - Properties
 
     @Binding private var isOn: Bool
-    private let layoutData: ControlItemLabel.LayoutData
+
+    let layoutData: ControlItemLabel.LayoutData
 
     @Environment(\.isEnabled) private var isEnabled
 
@@ -329,6 +330,7 @@ public struct OUDSSwitchItem: View {
             .accessibilityLabel(accessibilityLabel)
             .accessibilityValue(accessibilityValue)
             .accessibilityHint(accessibilityHint)
+            .componentDebugOverlay()
     }
 
     // MARK: - A11Y helpers

@@ -61,7 +61,7 @@ struct TextAreaBackgroundModifier: ViewModifier {
             case .hover:
                 theme.colors.actionSupportHover
             }
-        case .error, .richError, .textualError:
+        case .error:
             theme.colors.surfaceStatusNegativeMuted
         case .loading:
             theme.colors.actionSupportLoading

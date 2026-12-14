@@ -314,7 +314,8 @@ let package = Package(
         .testTarget(
             name: "OUDSComponents-Tests",
             dependencies: ["OUDSComponents"],
-            path: "OUDS/Core/Components/Tests"),
+            path: "OUDS/Core/Components/Tests",
+            resources: [.process("Resources")]),
 
         .target(
             name: "OUDSTokensComponent",

@@ -18,6 +18,22 @@ import Testing
 /// Tests some values for `OUDSAlertMessage` component.
 struct OUDSAlertMessageTests {
 
+    @MainActor
+    @Test func initializerDefaults() {
+        for alert in [OUDSAlertMessage(label: "Alert"), OUDSAlertMessage(LocalizedStringKey("Alert"))] {
+            #expect(alert.description == nil)
+            #expect(alert.bulletList.isEmpty)
+            #expect(alert.link == nil)
+            #expect(!alert.disableVoiceOverAnnouncement)
+            #expect(alert.onClose == nil)
+            guard case let .neutral(image) = alert.status else {
+                Issue.record("Expected neutral status")
+                continue
+            }
+            #expect(image == nil)
+        }
+    }
+
     @Test
     func `alert message component link position by default must be bottom`() {
         let alertMessageLink = OUDSAlertMessage.Link(text: "") {}

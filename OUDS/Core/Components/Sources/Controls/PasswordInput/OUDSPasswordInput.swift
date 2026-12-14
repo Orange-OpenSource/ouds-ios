@@ -48,7 +48,7 @@ import SwiftUI
 ///
 /// ### Rounded layout
 ///
-/// As the` OUDSTextInput`, rounded corners can be enabled or disabled using the `hasRoundedTextInputs` values of the `Tuning` object
+/// As the` OUDSTextInput`, rounded corners can be enabled or disabled using the `hasRoundedInputs` values of the `Tuning` object
 /// in your theme configuration.
 ///
 /// ## Status
@@ -68,7 +68,7 @@ import SwiftUI
 /// with `.localized(_:tableName:bundle:)` or a rich text with `.rich(_:)` and an `AttributedString`.
 /// Prefer `.raw(_:)` to a bare string literal for a raw helper text, so the compiler selects without any doubt the initializer
 /// taking an ``OUDSTextualContent`` and does not emit a deprecation warning.
-/// The error message is defined with `OUDSTextInput.Status.textualError(message:)`.
+/// The error message is defined with `OUDSTextInput.Status.error(message:)`.
 ///
 /// Strong text can be used sparingly to highlight key information within the content.
 /// No other text styles should be used.
@@ -91,7 +91,7 @@ import SwiftUI
 ///     OUDSPasswordInput(label: "Password",
 ///                       password: $password,
 ///                       helperText: .rich(AttributedString(markdown: "You should use a **strong password**"))) // Manage in your side errors for init
-///     OUDSPasswordInput(label: "Password", password: $password, status: .textualError(message: "The password is too weak"))
+///     OUDSPasswordInput(label: "Password", password: $password, status: .error(message: "The password is too weak"))
 ///
 ///     // Password with prefix
 ///     OUDSPasswordInput(label: "Password", password: $password, prefix: "CORP-")
@@ -138,8 +138,7 @@ public struct OUDSPasswordInput: View {
     let status: OUDSTextInput.Status
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
-
-    @Binding private var isHiddenPassword: Bool
+    @Binding private(set) var isHiddenPassword: Bool
 
     @Environment(\.theme) private var theme
 
@@ -279,6 +278,7 @@ public struct OUDSPasswordInput: View {
                       status: status)
             .environment(\.textInputAsSecureField, isHiddenPassword)
             .skeleton()
+            .componentDebugOverlay()
     }
 
     // MARK: - Helpers

@@ -37,10 +37,10 @@ struct ListItemTextContainer: View {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsListItemSize) private var itemSize
+    @Environment(\.listItemSize) private var itemSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @Environment(\.oudsListItemContainersAlignment) private var alignment
+    @Environment(\.listItemContrainersAlignment) private var alignment
 
     // MARK: Body
 
@@ -62,15 +62,6 @@ struct ListItemTextContainer: View {
 
                 HStack {
                     switch data.labelContent {
-                    case let .text(labelText, isBold): // TODO: v4 - Remove this case as manager by .textual
-                        Group {
-                            if isBold {
-                                Text(labelText).labelStrongLarge(theme)
-                            } else {
-                                Text(labelText).labelDefaultLarge(theme)
-                            }
-                        }
-                        .frame(maxWidth: maxWidth, alignment: .leading)
                     case let .textual(content, isBold: isBold):
                         Group {
                             if isBold {

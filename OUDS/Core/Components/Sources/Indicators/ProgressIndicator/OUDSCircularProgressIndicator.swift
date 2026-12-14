@@ -284,5 +284,6 @@ public struct OUDSCircularProgressIndicator: View {
 
     public var body: some View {
         CircularProgressIndicatorView(configuration: configuration)
+            .componentDebugOverlay()
     }
 }

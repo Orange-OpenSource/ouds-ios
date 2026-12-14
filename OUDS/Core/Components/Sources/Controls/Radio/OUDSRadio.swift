@@ -84,10 +84,11 @@ public struct OUDSRadio: View {
     // MARK: - Properties
 
     private let accessibilityLabel: String
-    private let isError: Bool
-    private let isReadOnly: Bool
 
+    let isError: Bool
+    let isReadOnly: Bool
     @Binding var isOn: Bool
+
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.theme) private var theme
 
@@ -162,6 +163,7 @@ public struct OUDSRadio: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     /// The text to vocalize with *Voice Over* for the state of the indicator

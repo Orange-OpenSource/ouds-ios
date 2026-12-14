@@ -152,7 +152,6 @@ public struct OUDSListItemData {
     /// - **`.textual(OUDSTextualContent, isBold: Bool)`**: A raw, localized or rich text used as the label.
     ///   The `isBold` parameter controls whether the text is rendered with a bold font weight.
     ///   For `.rich`, the styling (font, color, markdown…) is entirely controlled by the caller.
-    /// - **`.text(String, isBold: Bool)`**: Deprecated since 3.2.0, use `.textual` instead.
     /// - **`.custom(AnyView, accessibilityLabel: String)`**: A custom SwiftUI view used as the label,
     ///   together with an accessibility label used for Voice Over vocalization.
     ///   When using a custom view, the bold styling is not applicable since it is entirely
@@ -177,18 +176,10 @@ public struct OUDSListItemData {
     ///
     /// - Since: 3.0.0
     @frozen public enum Label: ExpressibleByStringLiteral {
-        /// A plain text string label.
-        ///
-        /// - Parameters:
-        ///   - text: The text string to display as the label.
-        ///   - isBold: When `true`, the label is rendered with a bold font weight.
-        @available(*, deprecated, message: "Use case .textual(_:OUDSTextualContent) instead. See MIGRATION.md v3.2.0.")
-        case text(_: String, isBold: Bool = false)
-
         /// A text, which can be defined from a raw string, a localized string or attributed string
         ///
         /// - Since: 3.2.0
-        case textual(_: OUDSTextualContent, isBold: Bool = false) // TODO: v4 - When .case text removed, rename from "textual" to "text"
+        case textual(_: OUDSTextualContent, isBold: Bool = false)
 
         /// A custom SwiftUI view used as the label, with an accessibility label for Voice Over.
         /// Paddings must be managed by the given `View` in the slot.
@@ -204,13 +195,10 @@ public struct OUDSListItemData {
         }
 
         /// Returns the string value for accessibility purposes.
-        /// For `.text` (deprecated), returns the text itself.
         /// For `.textual`, returns the plain-string projection.
         /// For `.custom`, returns the provided `accessibilityLabel`.
         public var stringValue: String {
             switch self {
-            case let .text(string, _):
-                string
             case let .textual(content, _):
                 content.rawValue
             case let .custom(_, accessibilityLabel):

@@ -42,7 +42,7 @@ struct TextInputLeadingIconContainer: View {
 
     private var color: MultipleColorSemanticToken {
         switch status {
-        case .enabled, .error, .richError, .textualError, .loading, .readOnly:
+        case .enabled, .error, .loading, .readOnly:
             theme.colors.contentMuted
         case .disabled:
             theme.colors.actionDisabled

@@ -75,7 +75,8 @@ public struct OUDSDisplay: View {
     // MARK: Properties
 
     private let text: String
-    private let size: Size
+
+    let size: Size
 
     @Environment(\.theme) private var theme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -137,9 +138,10 @@ public struct OUDSDisplay: View {
 
     public var body: some View {
         styledText
-            .foregroundColor(theme.colors.contentDefault)
+            .modifier(TypographyColorModifier())
             .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
             .accessibilityAddTraits(.isHeader)
+            .componentDebugOverlay()
     }
 
     /// Applies the correct typography modifier based on the requested size.

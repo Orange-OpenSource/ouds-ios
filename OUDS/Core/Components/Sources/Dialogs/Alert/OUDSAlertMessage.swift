@@ -109,20 +109,18 @@ public struct OUDSAlertMessage: View {
     // MARK: Stored properties
 
     private let text: String
-    private let status: OUDSAlertStatus
-    private let description: OUDSTextualContent?
-    private let bulletList: [OUDSTextualContent]
-    private let link: Self.Link?
-    private let disableVoiceOverAnnouncement: Bool
-    private let onClose: (() -> Void)?
 
-    @Environment(\.theme) private var theme
-
-    // MARK: - Constants
-
+    let status: OUDSAlertStatus
+    let description: OUDSTextualContent?
+    let bulletList: [OUDSTextualContent]
+    let link: Self.Link?
+    let disableVoiceOverAnnouncement: Bool
+    let onClose: (() -> Void)?
     static let textsAccessibilityPriority = 300.0
     static let actionLinkAccessibilityPriority = 200.0
     static let closeButtonAccessibilityPriority = 100.0
+
+    @Environment(\.theme) private var theme
 
     // MARK: - Link
 
@@ -203,7 +201,7 @@ public struct OUDSAlertMessage: View {
     ///
     /// - Since: 3.2.0
     public init(label: String,
-                status: OUDSAlertStatus = .positive, // TODO: v4 - Use neutral(nil) instead of positive (#1875)
+                status: OUDSAlertStatus = .neutral(image: nil),
                 description: OUDSTextualContent? = nil,
                 bulletList: [OUDSTextualContent] = [],
                 link: Self.Link? = nil,
@@ -261,7 +259,7 @@ public struct OUDSAlertMessage: View {
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
-                status: OUDSAlertStatus = .positive, // TODO: v4 - Use neutral(nil) instead of positive (#1875)
+                status: OUDSAlertStatus = .neutral(image: nil),
                 description: OUDSTextualContent? = nil,
                 bulletList: [OUDSTextualContent] = [],
                 link: Self.Link? = nil,
@@ -299,6 +297,7 @@ public struct OUDSAlertMessage: View {
         .modifier(AlertMessageBorderModifier(status: status))
         .accessibilityElement(children: .contain)
         .skeleton()
+        .componentDebugOverlay()
     }
 
     private var minHeight: SizeSemanticToken {

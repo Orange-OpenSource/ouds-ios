@@ -21,13 +21,13 @@ struct TagIcon: View {
 
     let appearance: OUDSTag.Appearance
     let size: OUDSTag.Size
-    let type: OUDSTag.`Type`
+    let type: TagContent<OUDSTag.Status>
 
     var body: some View {
         switch type {
-        case let .status(_, status):
+        case let .regular(_, status):
             TagAsset(appearance: appearance, size: size, status: status)
-        case let .loader(_, progress):
+        case let .loading(_, progress):
             TagLoader(size: size, progress: progress)
         }
     }

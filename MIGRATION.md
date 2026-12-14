@@ -1,5 +1,6 @@
 # Migration Guide
 
+- [v3.3.0 → v4.0.0](#v330--v400)
 - [v3.2.0 → v3.3.0](#v320--v330)
 - [v3.0.0 → v3.2.0](#v300--v320)
 - [v2.3.0 → v3.0.0](#v230--v300)
@@ -11,6 +12,419 @@
 - [v1.1.0 → v1.2.0](#v110--v120)
 - [v1.0.0 → v1.1.0](#v100--v110)
 - [Support](#support)
+
+## v3.3.0 → v4.0.0
+
+### Overview
+
+It removes deprecated initializers for `OUDSAlertMessage`, `OUDSBulletList.Item`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSListItemData`, `OUDSNavigationLink`, `OUDSPasswordInput`, `OUDSPinCodeInput`, `OUDSRadioItem`, `OUDSSwitchItem`, and `OUDSTextInput`, along with deprecated list item, PIN code input, and text input token names. It also unifies the error cases on `OUDSPinCodeInput.Status`, `OUDSTextArea.Status`, and `OUDSTextInput.Status`, consolidates switch cursor sizes and colored surface environment keys, updates overlay tokens, and changes defaults for `Tuning`, typography, tags, PIN code input, badges, alert messages, skeletons, and bullet lists.
+
+### Typography — new default values
+
+These defaults apply to both the `String` and `LocalizedStringKey` initializers:
+
+| Component | Parameter | Default in v3.3.0 | Default in v4.0.0 |
+|---|---|---|---|
+| `OUDSHeading` | `hasMarker` | `false` | `true` |
+| `OUDSLabel` | `size` | `.medium` | `.xLarge` |
+| `OUDSBody` | `size` | `.medium` | `.large` |
+
+Existing calls still compile, but their appearance may change if they omit these arguments. The heading size still defaults to `.large`, and the marker only appears for `.large` headings in themes that support it. The `OUDSHeading` initializers that take `coloredText:` remain unchanged.
+
+To keep the v3.3 appearance, pass the previous defaults explicitly:
+
+```swift
+// v3.3 — implicit defaults
+OUDSHeading(text: "Title")
+OUDSLabel(text: "Label")
+OUDSBody(text: "Body text")
+
+// v4 — preserve the v3.3 appearance
+OUDSHeading(text: "Title", hasMarker: false)
+OUDSLabel(text: "Label", size: .medium)
+OUDSBody(text: "Body text", size: .medium)
+```
+
+### Tag — muted appearance by default
+
+`OUDSTag` now defaults to `appearance: .muted` instead of `.emphasized` for both `String` and `LocalizedStringKey` labels. Existing calls that omit `appearance:` still compile, but their appearance changes. Pass `.emphasized` explicitly to keep the v3.3 appearance:
+
+```swift
+// v3.3 — implicit .emphasized
+OUDSTag(label: "Label")
+
+// v4 — preserve the v3.3 appearance
+OUDSTag(label: "Label", appearance: .emphasized)
+```
+
+Loading tags (`loadingLabel:` and `loadingKey:`) are unchanged and still use `.emphasized`.
+
+### PIN code input — four characters by default
+
+`OUDSPinCodeInput` now defaults to `length: .four` instead of `.six`. Calls to the remaining initializer that omit `length:` now expect four characters. If your app still expects a six-character code, pass `length: .six` explicitly:
+
+```swift
+// v3.3 — implicit .six
+OUDSPinCodeInput($pinCode)
+
+// v4 — keep the six-character input
+OUDSPinCodeInput($pinCode, length: .six)
+```
+
+### PIN code input — deprecated initializers removed and error status unified
+
+v4.0.0 removes the three `OUDSPinCodeInput` initializers deprecated in [v3.2.0](#v300--v320). The remaining initializer takes `helperText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `helperText: message` (`message: String`) | `helperText: .raw(message)` |
+| `helperText: message` (`message: String?`) | `helperText: message.map(OUDSTextualContent.raw)` |
+| `helperText: message` (`message: AttributedString`) | `helperText: .rich(message)` |
+| `helperText: key, tableName: table, bundle: bundle` (`key: LocalizedStringKey`) | `helperText: .localized(key, tableName: table, bundle: bundle)` |
+| A string literal, `nil`, or omitted `helperText:` | Unchanged |
+
+The removed initializers defaulted to six characters. If an affected call still needs six characters, pass `length: .six` explicitly.
+
+`OUDSPinCodeInput.Status` now has only `.enabled` and `.error(message: OUDSTextualContent)`. The older `String` and `AttributedString` error cases are removed, and `.textualError(message:)` is renamed `.error(message:)`.
+
+| v3 status | v4 status |
+|---|---|
+| `.enabled` | Unchanged |
+| `.error(message: "Invalid code")` | Unchanged: the literal becomes `OUDSTextualContent` |
+| `.error(message: message)` (`message: String`) | `.error(message: .raw(message))` |
+| `.richError(message: message)` (`message: AttributedString`) | `.error(message: .rich(message))` |
+| `.textualError(message: content)` | `.error(message: content)` |
+
+Update switches over `Status` to handle `.enabled` and `.error(message:)`. The error payload is now `OUDSTextualContent` regardless of its format.
+
+### Standard and icon badges — extra small by default
+
+`OUDSBadgeStandard` and `OUDSBadgeIcon` now default to `size: .extraSmall` instead of `.medium`, for both `String` and `LocalizedStringKey` accessibility labels. Calls that omit `size:` still compile, but display a smaller badge. Pass `size: .medium` explicitly to keep the v3.3 appearance:
+
+```swift
+// v3.3 — implicit .medium
+OUDSBadgeStandard(accessibilityLabel: "New")
+OUDSBadgeIcon(status: .info, accessibilityLabel: "Information")
+
+// v4 — keep the medium size
+OUDSBadgeStandard(accessibilityLabel: "New", size: .medium)
+OUDSBadgeIcon(status: .info, accessibilityLabel: "Information", size: .medium)
+```
+
+`OUDSBadgeCount` is unchanged and still defaults to `.medium`.
+
+### Alert message — neutral status by default
+
+`OUDSAlertMessage` now defaults to `status: .neutral(image: nil)` instead of `.positive`, for both `String` and `LocalizedStringKey` labels. Calls that omit `status:` still compile, but display a neutral alert without an icon. Pass `status: .positive` explicitly to keep the v3.3 appearance:
+
+```swift
+// v3.3 — implicit .positive
+OUDSAlertMessage(label: "Changes saved")
+
+// v4 — keep the positive status
+OUDSAlertMessage(label: "Changes saved", status: .positive)
+```
+
+### Alert message — deprecated description and bullet list initializers removed
+
+v4.0.0 removes the eight `OUDSAlertMessage` initializers deprecated in [v3.2.0](#v300--v320). The two remaining initializers, for plain and localized labels, take `description: OUDSTextualContent?` and `bulletList: [OUDSTextualContent]`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `description: details` (`details: String`) | `description: .raw(details)` |
+| `description: details` (`details: String?`) | `description: details.map(OUDSTextualContent.raw)` |
+| `description: details` (`details: AttributedString`) | `description: .rich(details)` |
+| `bulletList: items` (`items: [String]`) | `bulletList: items.map(OUDSTextualContent.raw)` |
+| `bulletList: items` (`items: [AttributedString]`) | `bulletList: items.map(OUDSTextualContent.rich)` |
+
+String literals such as `description: "Details"` and `bulletList: ["A", "B"]` still work unchanged with either label initializer. Omitted arguments, `description: nil`, and `bulletList: []` are unchanged. This removal does not change `status:`; see the separate default change above.
+
+### Skeleton — vertical padding by default
+
+Both `OUDSSkeleton` initializers now default to `securityMargin: true` instead of `false`. Calls that omit `securityMargin:` still compile, but add vertical padding when the skeleton is visible. Pass `securityMargin: false` explicitly to keep the v3.3 layout:
+
+```swift
+// v3.3 — implicit false
+OUDSSkeleton()
+OUDSSkeleton(cornerRadius: 8)
+
+// v4 — keep the layout without vertical padding
+OUDSSkeleton(securityMargin: false)
+OUDSSkeleton(securityMargin: false, cornerRadius: 8)
+```
+
+The `.skeleton(...)` view modifiers are unchanged and still default to `securityMargin: false`.
+
+### Bullet list — brand-colored bullets by default
+
+For `OUDSBulletList`, `.unordered` now defaults to `isBranded: true` instead of `false`. This also applies when `type:` is omitted and when a nested list explicitly uses `.unordered` without `isBranded:`. Existing calls still compile, but unordered bullets use the brand color by default. To keep the v3.3 appearance, pass `isBranded: false` explicitly:
+
+```swift
+// v3.3 — implicit unbranded bullets
+OUDSBulletList {
+    OUDSBulletList.Item("Item")
+}
+
+// v4 — keep unbranded bullets
+OUDSBulletList(type: .unordered(isBranded: false)) {
+    OUDSBulletList.Item("Item")
+}
+```
+
+For an explicit nested override, use `subListType: .unordered(isBranded: false)`. Ordered lists are unaffected.
+
+### Bullet list item — deprecated initializers removed
+
+v4.0.0 removes the three `OUDSBulletList.Item` initializers that took a `String`, an `AttributedString`, or a `LocalizedStringKey` directly. They were deprecated in [v3.2.0](#v300--v320), which introduced the unified initializer taking `OUDSTextualContent`.
+
+| v3 call | v4 replacement |
+|---|---|
+| `OUDSBulletList.Item(text)` (`text: String`) | `OUDSBulletList.Item(.raw(text))` |
+| `OUDSBulletList.Item(attributedText)` (`attributedText: AttributedString`) | `OUDSBulletList.Item(.rich(attributedText))` |
+| `OUDSBulletList.Item(key, tableName: table, bundle: bundle)` (`key: LocalizedStringKey`) | `OUDSBulletList.Item(.localized(key, tableName: table, bundle: bundle))` |
+
+String literals such as `OUDSBulletList.Item("Label")` still work unchanged. The sublist arguments and trailing builder are unchanged; move only `tableName:` and `bundle:` into `.localized(...)` when migrating a localized item.
+
+### Checkbox items — deprecated error text initializers removed
+
+v4.0.0 removes the error-text overloads deprecated in [v3.2.0](#v300--v320): four on `OUDSCheckboxItem` (`String?` or `AttributedString` error text) and two on `OUDSCheckboxItemIndeterminate` (`String?` only). For both components, the remaining initializers for plain and localized labels take `errorText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `errorText: message` (`message: String`) | `errorText: .raw(message)` |
+| `errorText: message` (`message: String?`) | `errorText: message.map(OUDSTextualContent.raw)` |
+| `errorText: message` (`message: AttributedString`, `OUDSCheckboxItem` only) | `errorText: .rich(message)` |
+| A string literal, `nil`, or omitted `errorText:` | Unchanged |
+
+### Radio and switch items — deprecated error text initializers removed
+
+v4.0.0 removes four initializers each from `OUDSRadioItem` and `OUDSSwitchItem`. These overloads were deprecated in [v3.2.0](#v300--v320) and accepted `String?` or `AttributedString` as `errorText:`. For both components, the remaining initializers for plain and localized labels take `errorText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `errorText: message` (`message: String`) | `errorText: .raw(message)` |
+| `errorText: message` (`message: String?`) | `errorText: message.map(OUDSTextualContent.raw)` |
+| `errorText: message` (`message: AttributedString`) | `errorText: .rich(message)` |
+| A string literal, `nil`, or omitted `errorText:` | Unchanged |
+
+### Password and text inputs — deprecated helper text initializers removed
+
+v4.0.0 removes four initializers each from `OUDSPasswordInput` and `OUDSTextInput`. These overloads were deprecated in [v3.2.0](#v300--v320) and accepted `String?` or `AttributedString` as `helperText:`. For both components, the remaining initializers for plain and localized labels take `helperText: OUDSTextualContent?`.
+
+| v3 argument | v4 argument |
+|---|---|
+| `helperText: message` (`message: String`) | `helperText: .raw(message)` |
+| `helperText: message` (`message: String?`) | `helperText: message.map(OUDSTextualContent.raw)` |
+| `helperText: message` (`message: AttributedString`) | `helperText: .rich(message)` |
+| A string literal, `nil`, or omitted `helperText:` | Unchanged |
+
+For `status:`, see the separate error status changes below.
+
+### Text area, text input, and password input — error status unified
+
+v4.0.0 removes the `.error(message: String)` and `.richError(message: AttributedString)` cases from both `OUDSTextArea.Status` and `OUDSTextInput.Status`. These cases were deprecated in [v3.2.0](#v300--v320). The former `.textualError(message:)` case is now `.error(message: OUDSTextualContent)`. This also applies to `OUDSPasswordInput`, which uses `OUDSTextInput.Status`.
+
+| v3 status | v4 status |
+|---|---|
+| `.error(message: "Invalid input")` | Unchanged: the literal becomes `OUDSTextualContent` |
+| `.error(message: message)` (`message: String`) | `.error(message: .raw(message))` |
+| `.richError(message: message)` (`message: AttributedString`) | `.error(message: .rich(message))` |
+| `.textualError(message: content)` | `.error(message: content)` |
+
+In switches over either status type, replace the former error branches with one `case let .error(message)` branch. Its payload is now `OUDSTextualContent`. The `.enabled`, `.loading`, `.readOnly`, and `.disabled` cases are unchanged.
+
+### Text area — deprecated helper text cases removed
+
+v4.0.0 removes `OUDSTextArea.HelperText.plain(String)` and `.rich(AttributedString)`, deprecated in [v3.2.0](#v300--v320). Use `.textual(OUDSTextualContent)` for plain, localized, or rich helper text.
+
+| v3 argument | v4 argument |
+|---|---|
+| `helperText: .plain("Message")` | `helperText: .textual("Message")` |
+| `helperText: .plain(message)` (`message: String`) | `helperText: .textual(.raw(message))` |
+| `helperText: .rich(message)` (`message: AttributedString`) | `helperText: .textual(.rich(message))` |
+
+In switches over `HelperText`, consolidate the former `.plain`, `.rich`, and `.textual` branches into `case let .textual(content)`. The `.charactersMaxCount(UInt16)` case is unchanged.
+
+### List item data — deprecated initializers and `Label.text` removed
+
+v4.0.0 removes the six `OUDSListItemData` initializers deprecated in [v3.2.0](#v300--v320). Use `init(label: Label, ...)` for a textual label or `init(label: some View, accessibilityLabel: ..., ...)` for a custom view.
+
+| v3 arguments | v4 arguments |
+|---|---|
+| `label: title, hasBoldLabel: bold` (`title: String`) | `label: .textual(.raw(title), isBold: bold)` |
+| `label: .text(title, isBold: bold)` (`title: String`) | `label: .textual(.raw(title), isBold: bold)` |
+| `key: key, tableName: table, bundle: bundle, hasBoldLabel: bold` | `label: .textual(.localized(key, tableName: table, bundle: bundle), isBold: bold)` |
+| `label: view, accessibilityLabel: label` | Keep both arguments and migrate the text fields as needed |
+| `overline: styledOverline` (`styledOverline: AttributedString`) | `overline: .rich(styledOverline)` |
+
+`description:`, `overline:`, `extraLabel:`, and `helperText:` now accept `OUDSTextualContent?`: use `.raw(value)` for a `String` or `value.map(OUDSTextualContent.raw)` for a `String?`. A string literal can still be passed directly, including as `label:` when no bold flag is needed. If both `description:` and `overline:` are supplied, pass `description:` first. `textSlot:` and `bottomSlot:` are unchanged.
+
+`OUDSListItemData.Label.text`, also deprecated in v3.2.0, is removed in v4.0.0. `.textual` keeps its name, and `.custom` is unchanged. In a `switch` over `Label`, remove the `.text` branch and handle all textual formats in `case let .textual(content, isBold)`; use `content.rawValue` if a plain string is needed.
+
+### Navigation link — deprecated title and localized-key initializers removed
+
+v4.0.0 removes the two `OUDSNavigationLink` initializers deprecated in [v3.3.0](#v320--v330): `init(title:...)` and `init(_ key: LocalizedStringKey, ...)`. Use `init(data:...)` with a textual label. Move `hasBoldLabel:` into the label's `isBold:` and move localization options into `.localized(...)`. Keep `indicatorType:`, `style:`, and the destination closure on the link.
+
+```swift
+// Before (v3.3)
+OUDSNavigationLink(title: title, hasBoldLabel: true, indicatorType: .previous) { DetailsView() }
+OUDSNavigationLink(key, tableName: table, bundle: bundle, style: style) { DetailsView() }
+
+// After (v4)
+OUDSNavigationLink(data: .init(label: .textual(.raw(title), isBold: true)), indicatorType: .previous) { DetailsView() }
+OUDSNavigationLink(data: .init(label: .textual(.localized(key, tableName: table, bundle: bundle))), style: style) { DetailsView() }
+```
+
+### List items — internal environment keys renamed
+
+| v3 key | v4 key |
+|---|---|
+| `oudsListItemContainersAlignment` | `listItemContrainersAlignment` |
+| `oudsListItemContentStyle` | `listItemContentStyle` |
+| `oudsListItemRoundedMedia` | `listItemRoundedMedia` |
+| `oudsListItemSize` | `listItemSize` |
+
+These are internal `EnvironmentValues` keys. No application changes are required: the public view modifiers, including `.oudsListItemContainerAlignment(...)`, `.oudsListContentStyle(...)`, `.oudsListItemRoundedMedia(...)`, and `.oudsListItemSize(...)`, keep their names.
+
+### List item, PIN code input, and text input tokens — deprecated names removed
+
+The following tokens were renamed in [v3.3.0](#v320--v330). The deprecated names are removed in v4.0.0. If you already use the new names, no change is needed.
+
+| Removed in v4.0.0 | Use instead |
+|---|---|
+| `theme.listItem.colorBgBadgeSafetyArea` | `theme.listItem.colorBadgeSafetyArea` |
+| `theme.pinCodeInput.sizeMinWidth` | `theme.pinCodeInput.sizeMinWidthDigitInput` |
+| `theme.pinCodeInput.sizeMaxWidth` | `theme.pinCodeInput.sizeMaxWidthDigitInput` |
+| `theme.textInput.spacePaddingBlockTopHelperText` | `theme.textInput.spacePaddingBlockHelperText` |
+| `theme.textInput.spacePaddingInlineTrailingAction` | `theme.textInput.spacePaddingInlineLeadingTrailingAction` |
+
+**Required action**: Update usages, custom provider declarations and overrides, and associated tests. Scope the renames to the namespaces shown: other components still use some of the old names.
+
+### Switch — unified cursor size tokens
+
+The switch and switch item use the `theme.switch` namespace. The old width and height tokens are removed and replaced by one size token per selection state:
+
+| Removed in v4.0.0 | Use instead |
+|---|---|
+| `sizeWidthCursorSelected`, `sizeHeightCursorSelected` | `sizeCursorSelected` |
+| `sizeWidthCursorUnselected`, `sizeHeightCursorUnselected` | `sizeCursorUnselected` |
+
+**Required action**: Update usages, custom provider declarations and overrides, and associated tests. If you previously used different values for width and height, choose a single size per selection state. `sizeWidthCursorSelectedPressed` and `sizeWidthCursorUnselectedPressed` are unchanged.
+
+### Overlay color mode tokens — `onOverlayModal` → `onOverlaySurface`
+
+| Before (v3.3.0) | After (v4.0.0) |
+|---|---|
+| `theme.colorModes.onOverlayModal` | `theme.colorModes.onOverlaySurface` |
+| `theme.colorModes.onOverlayModalLight` | `theme.colorModes.onOverlaySurfaceLight` |
+| `theme.colorModes.onOverlayModalDark` | `theme.colorModes.onOverlaySurfaceDark` |
+
+**Required action**: Update usages, custom color mode provider declarations and overrides, and associated tests. This rename only affects `theme.colorModes`; see below for the separate changes to `theme.colors`.
+
+### Semantic overlay colors — removed aliases and deprecations
+
+| Status in v4.0.0 | Tokens in `theme.colors` |
+|---|---|
+| Removed | `overlayFloating`, `overlayFloatingLight`, `overlayFloatingDark` |
+| Deprecated without replacement | `overlayModalSheet`, `overlayModalSheetLight`, `overlayModalSheetDark` |
+| Deprecated without replacement | `overlaySticky`, `overlayStickyLight`, `overlayStickyDark` |
+
+In v3.3.0, `overlayFloating*` remained available as deprecated aliases for `overlaySticky*`. In v4.0.0, the aliases are removed and `overlaySticky*` is itself deprecated. Review existing usages and custom provider overrides: there is no recommended drop-in replacement. `theme.colorModes.onOverlaySurface` is a color mode, not a replacement color token.
+
+### `Tuning` — renamed properties and initializer parameters
+
+The three old property names are removed in v4.0.0. Apply the same renames to property reads and to argument labels in `Tuning(...)` calls. Pass the arguments you provide in the new declaration order; Swift requires that order even when other arguments are omitted.
+
+| Old property or argument label | v4 property or argument label |
+|---|---|
+| `hasRoundedTextInputs` | `hasRoundedInputs` |
+| `hasRoundedAlertMessages` | `hasRoundedAlerts` |
+| `hasRoundedListItems` | `hasRoundedCardItems` |
+
+The full v4 parameter order is `hasRoundedAlerts`, `hasRoundedButtons`, `hasRoundedCardItems`, `hasRoundedChatInputs`, `hasRoundedInputs`, `hasRoundedModals`, `hasRoundedProgressIndicators`. Every parameter still defaults to `false`, so `Tuning()` is unchanged.
+
+`hasRoundedCardItems` controls corners on `OUDSCard`, `OUDSActionCard`, and list items using a card style. `hasRoundedButtons` does not control action card corners.
+
+```swift
+// Before
+let tuning = Tuning(hasRoundedButtons: true,
+                    hasRoundedTextInputs: true,
+                    hasRoundedAlertMessages: true,
+                    hasRoundedListItems: true)
+let roundsInputs = tuning.hasRoundedTextInputs
+
+// After
+let tuning = Tuning(hasRoundedAlerts: true,
+                    hasRoundedButtons: true,
+                    hasRoundedCardItems: true,
+                    hasRoundedInputs: true)
+let roundsInputs = tuning.hasRoundedInputs
+```
+
+### Predefined tunings — changed values
+
+| Tuning | Before | Now |
+|---|---|---|
+| `Tuning.OrangeFrance` | nothing rounded (`== Tuning.default`) | nothing rounded but chat input (`!= Tuning.default`) |
+| `Tuning.OrangeBusiness` | only text inputs rounded | everything rounded (`allRounded`) |
+| `Tuning.Sosh` | square buttons, inputs and list items | everything rounded (`allRounded`) |
+| `Tuning.Wireframe` | square buttons, inputs and list items | everything rounded (`allRounded`) |
+| `Tuning.MaxIt`, `allRounded`, `nothingRounded`, `default` | — | unchanged (new properties follow the same values) |
+
+### Default tuning of Orange themes
+
+`OrangeTheme` and `OrangeCompactTheme` now use `Tuning.OrangeFrance` by default instead of `Tuning.default`.
+Pass `tuning: Tuning.default` explicitly to keep the previous behavior.
+
+### `OUDSColoredSurface` — consolidated environment values
+
+The three public environment keys `oudsOnColoredSurface`, `oudsSurfaceColor`, and `oudsUseMonochrome` are removed in v4.0.0. Use the public `coloredSurfaceMode` key instead. It contains an `OUDSColoredSurface.SurfaceColor?` (`nil` outside a colored surface). When it is present, the public helpers `mode.colorToken(in: theme)` and `mode.useMonochrome(in: theme)` give you the surface color token and monochrome flag.
+
+The public `coloredSurfaceOriginalColorScheme: ColorScheme?` key holds the scheme before the enclosing surface applied its own scheme. Use it when you need the exact light/dark variant painted by that surface. Use the current `colorScheme` for content that should follow the surface's scheme.
+
+**Required action**: Update custom views that read the removed keys. If you only use `OUDSColoredSurface(color:content:)` or `.coloredSurface(_:)`, those signatures are unchanged; check the separate overlay color mode rename above if you pass `onOverlayModal`.
+
+**Before**:
+```swift
+@Environment(\.oudsOnColoredSurface) private var onColoredSurface: Bool
+@Environment(\.oudsSurfaceColor) private var surfaceColor: MultipleColorSemanticToken
+@Environment(\.oudsUseMonochrome) private var useMonochrome: Bool
+
+var body: some View {
+    if onColoredSurface {
+        Text(useMonochrome ? "Monochrome" : "Color")
+            .background(surfaceColor)
+    } else {
+        Text("No colored surface")
+    }
+}
+```
+
+**After** (inside a SwiftUI view that imports `OUDSSwiftUI`):
+```swift
+@Environment(\.theme) private var theme
+@Environment(\.coloredSurfaceMode) private var surfaceMode
+@Environment(\.coloredSurfaceOriginalColorScheme) private var originalColorScheme
+
+var body: some View {
+    if let surfaceMode, let originalColorScheme {
+        let surfaceColor = surfaceMode.colorToken(in: theme).color(for: originalColorScheme)
+        let useMonochrome = surfaceMode.useMonochrome(in: theme)
+        Text(useMonochrome ? "Monochrome" : "Color")
+            .background(surfaceColor)
+    } else {
+        Text("No colored surface")
+    }
+}
+```
+
+### New in v4.0.0 — cards
+
+`OUDSCard` is a non-interactive container that can hold independent controls. Use `OUDSActionCard` when the entire card performs one action; providing a loader disables that action until loading ends. These are new components, not mandatory replacements for existing list items. See the [Content Display usage skill](skills/ouds-ios-components-content-display/SKILL.md#cards-since-ouds-400) for examples.
+
+### Compatibility
+
+- **Source compatibility**: No. Deprecated APIs and public environment keys were removed, and some defaults changed even for code that still compiles.
 
 ## v3.2.0 → v3.3.0
 
@@ -79,7 +493,7 @@ theme.textInput.spacePaddingBlockHelperText
 theme.textInput.spacePaddingInlineLeadingTrailingAction
 ```
 
-The former names are deprecated in `TextInputComponentTokens`, not removed from the protocol.
+The former names are deprecated in `TextInputComponentTokens` in v3.3.0 and removed in v4.0.0.
 
 **Required action**: Rename these tokens in text input usages, custom provider declarations,
 overrides and associated tests. Components now read the new tokens, so custom providers must
@@ -160,6 +574,8 @@ do not assume that Menlo or another font is an equivalent replacement for Monaco
 
 ### `OUDSNavigationLink` — unified initializer
 
+> The two deprecated initializer overloads described below were removed in [v4.0.0](#v330--v400).
+
 `OUDSNavigationLink` now accepts the same content as `OUDSNavigationListItem`: an `OUDSListItemData`
 (label, description, overline, extra label, helper text, slots) and optional `leading` / `trailing` elements.
 The two former initializers (`title: String` and `LocalizedStringKey`) are **deprecated**; they forward to the new one,
@@ -192,6 +608,10 @@ With `indicatorType: .previous`, the `leading` element is ignored.
 
 **Required action**: Replace `OUDSNavigationLink(title:…)` and `OUDSNavigationLink(_ key:…)` by `OUDSNavigationLink(data:…)`
 
+### Compatibility
+
+- **Backward Compatibility**: Yes
+
 ## v3.0.0 → v3.2.0
 
 ### Overview
@@ -203,6 +623,8 @@ a localized string or a styled `AttributedString`**, instead of only the `overli
 The six former initializers (one per combination of label type × overline type) are now
 deprecated and replaced by two unified initializers. The `OUDSListItemData.Label.text` case is
 deprecated in favor of the new `.textual` case.
+
+> The six deprecated initializer overloads and `Label.text` were removed in [v4.0.0](#v330--v400). `Label.textual` keeps its name.
 
 The `OUDSBulletList.Item` and `OUDSAlertMessage` initializers follow the same logic: the `String`, `AttributedString`
 (and `LocalizedStringKey` for the bullet list item) initializers are deprecated and replaced by initializers taking `OUDSTextualContent`.
@@ -269,8 +691,6 @@ public init(
     bottomSlot: Slot? = nil)
 ```
 
-> In v4, `.textual` will be renamed `.text`, when the deprecated API is removed.
-
 ### Migration
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.
@@ -326,6 +746,8 @@ rich text, not only the overline, without multiplying initializer overloads.
 
 ### `OUDSBulletList.Item` — unified initializer
 
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
+
 The three initializers of `OUDSBulletList.Item` (`String`, `AttributedString` and `LocalizedStringKey`)
 are deprecated and replaced by a single one taking an ``OUDSTextualContent``:
 
@@ -355,6 +777,8 @@ String literals still work as is (`OUDSBulletList.Item("Label")` is `.raw("Label
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads.
 
 ### `OUDSAlertMessage` — unified initializers
+
+> The eight deprecated initializer overloads described below were removed in [v4.0.0](#v330--v400).
 
 The eight initializers of `OUDSAlertMessage` (label as `String` or `LocalizedStringKey` × `description` as `String` or
 `AttributedString` × `bulletList` as `[String]` or `[AttributedString]`) are deprecated and replaced by two unified ones:
@@ -402,6 +826,8 @@ String literals still work as is (`description: "Foo"`, `bulletList: ["A", "B"]`
 
 ### `OUDSSwitchItem` — unified initializers
 
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
+
 The four initializers of `OUDSSwitchItem` (label as `String` or `LocalizedStringKey` × `errorText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `errorText: OUDSTextualContent? = nil`.
 
@@ -424,6 +850,8 @@ are deprecated and replaced by two unified ones taking `errorText: OUDSTextualCo
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads.
 
 ### `OUDSCheckboxItem` — unified initializers
+
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
 
 The four initializers of `OUDSCheckboxItem` (label as `String` or `LocalizedStringKey` × `errorText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `errorText: OUDSTextualContent? = nil`.
@@ -448,6 +876,8 @@ are deprecated and replaced by two unified ones taking `errorText: OUDSTextualCo
 
 ### `OUDSRadioItem` — unified initializers
 
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
+
 The four initializers of `OUDSRadioItem` (label as `String` or `LocalizedStringKey` × `errorText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `errorText: OUDSTextualContent? = nil`.
 
@@ -471,6 +901,8 @@ are deprecated and replaced by two unified ones taking `errorText: OUDSTextualCo
 
 ### `OUDSCheckboxItemIndeterminate` — `errorText` as `OUDSTextualContent`
 
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
+
 The two initializers of `OUDSCheckboxItemIndeterminate` (label as `String` or `LocalizedStringKey`) now take `errorText: OUDSTextualContent? = nil`
 instead of `errorText: String? = nil`. The error message can now also be a localized string or a rich `AttributedString`, which was not possible before.
 The former initializers taking `errorText: String?` are deprecated.
@@ -490,11 +922,13 @@ String literals, `nil` or omitted `errorText` still work as is, without warning.
 
 ### `OUDSPinCodeInput` — unified initializer and `textualError` status
 
+> In [v4.0.0](#v330--v400), the deprecated overloads and error cases described below were removed, and `.textualError(message:)` was renamed `.error(message:)`.
+
 The three initializers of `OUDSPinCodeInput` (`helperText` as `String`, `AttributedString`, or `LocalizedStringKey` with `helperText key:`, `tableName:` and `bundle:`)
 are deprecated and replaced by a single one taking `helperText: OUDSTextualContent? = nil`.
 
 The `OUDSPinCodeInput.Status` cases `.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by
-`.textualError(message: OUDSTextualContent)`. In v4, `.textualError` will be renamed `.error`.
+`.textualError(message: OUDSTextualContent)` in v3.2.
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.
 
@@ -520,11 +954,13 @@ The `OUDSPinCodeInput.Status` cases `.error(message: String)` and `.richError(me
 
 ### `OUDSTextInput` — unified initializers and `textualError` status
 
+> In [v4.0.0](#v330--v400), the four deprecated initializer overloads and the deprecated error cases described below were removed. `.textualError(message:)` was renamed `.error(message:)`.
+
 The four initializers of `OUDSTextInput` (label as `String` or `LocalizedStringKey` × `helperText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `helperText: OUDSTextualContent? = nil`.
 
 The `OUDSTextInput.Status` cases `.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by
-`.textualError(message: OUDSTextualContent)`. In v4, `.textualError` will be renamed `.error`.
+`.textualError(message: OUDSTextualContent)` in v3.2.
 This `Status` is also the one used by `OUDSPasswordInput`.
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.
@@ -548,6 +984,8 @@ This `Status` is also the one used by `OUDSPasswordInput`.
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying initializer overloads or status cases.
 
 ### `OUDSPasswordInput` — unified initializers
+
+> The deprecated overloads described below were removed in [v4.0.0](#v330--v400).
 
 The four initializers of `OUDSPasswordInput` (label as `String` or `LocalizedStringKey` × `helperText` as `String` or `AttributedString`)
 are deprecated and replaced by two unified ones taking `helperText: OUDSTextualContent? = nil`.
@@ -573,11 +1011,13 @@ Its `status` is the `OUDSTextInput.Status`: see the `OUDSTextInput` section abov
 
 ### `OUDSTextArea` — `textual` helper text and `textualError` status
 
+> In [v4.0.0](#v330--v400), the deprecated helper text and error status cases described below were removed. `.textualError(message:)` was renamed `.error(message:)`, while `HelperText.textual(_:)` kept its name.
+
 `OUDSTextArea` has no initializer to deprecate, but its two enums changed:
 - `OUDSTextArea.HelperText.plain(String)` and `.rich(AttributedString)` are deprecated and replaced by `.textual(_: OUDSTextualContent)`.
   `.charactersMaxCount(_:)` is unchanged.
 - `OUDSTextArea.Status.error(message: String)` and `.richError(message: AttributedString)` are deprecated and replaced by
-  `.textualError(message: OUDSTextualContent)`. In v4, `.textualError` will be renamed `.error`.
+  `.textualError(message: OUDSTextualContent)` in v3.2.
 
 **Impact**: Low — all existing call sites keep working; only deprecation warnings appear.
 
@@ -596,6 +1036,10 @@ Its `status` is the `OUDSTextInput.Status`: see the `OUDSTextInput` section abov
 - Replace `.error(message:)` and `.richError(message:)` with `.textualError(message:)`.
 
 **Reason for Change**: Unify the API around `OUDSTextualContent` without multiplying enum cases.
+
+### Compatibility
+
+- **Backward Compatibility**: Yes
 
 ## v2.3.0 → v3.0.0
 
@@ -1630,7 +2074,7 @@ OUDSLink(text: "Learn more", image: OUDSImage(asset: Image("ic_heart")), size: .
 
 ### Compatibility
 
-- **Backward Compatibility**: Yes — deprecated initialisers still compile with a warning
+- **Backward Compatibility**: Yes
 - **v2.2.0 Support**: None
 
 ## v2.0.0 → v2.2.0

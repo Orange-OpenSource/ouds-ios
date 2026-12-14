@@ -97,9 +97,9 @@ public struct OUDSCheckboxIndeterminate: View {
     // MARK: - Properties
 
     private let accessibilityLabel: String
-    private let isError: Bool
-    private let isReadOnly: Bool
 
+    let isError: Bool
+    let isReadOnly: Bool
     @Binding var selection: OUDSCheckboxIndicatorState
 
     @Environment(\.theme) private var theme
@@ -177,6 +177,7 @@ public struct OUDSCheckboxIndeterminate: View {
         .accessibilityLabel(accessibilityLabel)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(accessibilityHint)
+        .componentDebugOverlay()
     }
 
     /// Forges a string to vocalize with *Voice Over* describing the component trait, value, state and error

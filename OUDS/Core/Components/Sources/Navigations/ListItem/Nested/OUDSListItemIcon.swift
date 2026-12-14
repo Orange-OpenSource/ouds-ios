@@ -147,12 +147,13 @@ public struct OUDSListItemIcon: View {
     // MARK: Properties
 
     private let status: IconStatus
-    private let size: Size
     private let description: String
+
+    let size: Size
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
-    @Environment(\.oudsListItemSize) private var itemSize
+    @Environment(\.listItemSize) private var itemSize
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     // MARK: Body
@@ -193,6 +194,7 @@ public struct OUDSListItemIcon: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(description)
         .accessibilityHidden(description.isEmpty)
+        .componentDebugOverlay()
     }
 
     // MARK: Private Helpers

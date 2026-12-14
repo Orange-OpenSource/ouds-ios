@@ -111,7 +111,7 @@ struct TextInputContainer: View {
             theme.textInput.spacePaddingInlineLeadingTrailingAction
         } else {
             switch status {
-            case .error, .richError, .textualError, .loading:
+            case .error, .loading:
                 theme.textInput.spacePaddingInlineLeadingTrailingAction
             default:
                 theme.textInput.spacePaddingInlineDefault
@@ -149,10 +149,6 @@ struct TextInputContainer: View {
         case .disabled, .readOnly:
             "core_common_disabled_a11y".localized()
         case let .error(message):
-            "core_common_onError_a11y".localized() + ": \(message)"
-        case let .richError(message):
-            "core_common_onError_a11y".localized() + ": \(String(message.characters))"
-        case let .textualError(message):
             "core_common_onError_a11y".localized() + ": \(message.rawValue)"
         case .loading:
             "core_common_loading_a11y".localized()

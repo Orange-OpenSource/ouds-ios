@@ -14,7 +14,8 @@ The catalog of all components provided by OUDS. It contains also `View` extensio
 
 Components are grouped in several categories, the same as the ones defined in the *Figma* design kit:
 *Actions* component are for example buttons. *Navigations* group contains links, *inputs* group has checkboxes, radio buttons and switches, *layouts* group is dedicated to things like dividers.
-You can get more details about them in the categories below:
+
+You can get more details about them in the categories below, or [check the wiki on GitHub with curated list of tokens, themes, components and versions](https://github.com/Orange-OpenSource/ouds-ios/wiki/01-%E2%80%90-Available-API).
 
 - <doc:Actions>
 - <doc:ContentDisplay>
@@ -142,12 +143,18 @@ someView.foregroundColor(theme.colors.bgPrimary)
 // Apply a background
 someView.background(theme.colors.bgPrimary)
 
+// Apply a background within a shape
+someView.background(theme.colors.bgPrimary, in: RoundedRectangle(cornerRadius: 12))
+
 // Apply an accent color
 someView.accentColor(theme.colors.bgPrimary)
 
 // Apply a tint color
 someView.tint(theme.colors.bgPrimary)
 ```
+
+`background(_:in:fillStyle:)` resolves the token's light or dark variant from the environment.
+The shape affects only the background, not the view's content. Pass `fillStyle` to customize how the shape is filled.
 
 For `Shape` types, a similar helper fills the shape with a token-based color.
 The correct light or dark color variant is resolved automatically from the environment color scheme.

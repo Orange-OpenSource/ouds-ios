@@ -61,9 +61,9 @@ public struct OUDSAnimatedImage: View {
 
     // MARK: - Properties
 
-    private let source: Source
+    let source: Source
 
-    private enum Source {
+    enum Source {
         case url(URL?)
         case data(Data)
         case bundleResource(name: String, extension: String?, bundle: Bundle)
@@ -119,10 +119,13 @@ public struct OUDSAnimatedImage: View {
         switch source {
         case let .url(url):
             RemoteAnimatedImageView(url: url)
+                .componentDebugOverlay()
         case let .data(data):
             DecodedAnimatedImageView(data: data)
+                .componentDebugOverlay()
         case let .bundleResource(name, fileExtension, bundle):
             BundleResourceAnimatedImageView(name: name, extension: fileExtension, bundle: bundle)
+                .componentDebugOverlay()
         }
     }
 }

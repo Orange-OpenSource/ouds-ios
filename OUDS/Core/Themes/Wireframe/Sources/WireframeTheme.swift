@@ -16,6 +16,7 @@ import OUDSThemesContract
 import SwiftUI
 
 // swiftlint:disable function_body_length
+// swiftlint:disable line_length
 
 /// This Wireframe theme is a theme for some specific usages, like for prototyping and design of journeys with non-Orange charted themes.
 /// This is an override of the default basic `OUDSTheme` for some usages.
@@ -51,7 +52,7 @@ import SwiftUI
 ///
 /// - Core OUDS version: 1.12.0
 /// - Core Wireframe version: 1.5.0
-/// - Brand Wireframe version: 2.8.0
+/// - Brand Wireframe version: 2.10.0
 ///
 /// - Since: 0.17.0
 open class WireframeTheme: OUDSTheme, @unchecked Sendable {
@@ -103,11 +104,11 @@ open class WireframeTheme: OUDSTheme, @unchecked Sendable {
         let bar = WireframeThemeBarComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, opacities: opacities, effects: effects)
         let button = WireframeThemeButtonComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces)
         let bulletList = WireframeThemeBulletListComponentTokensProvider(spaces: spaces)
-        let card = WireframeThemeCardComponentTokensProvider(borders: borders)
+        let card = WireframeThemeCardComponentTokensProvider(borders: borders, colors: colors)
         let categoricalTag = WireframeThemeCategoricalTagComponentTokensProvider(colors: colors)
         let checkbox = WireframeThemeCheckboxComponentTokensProvider(sizes: sizes, borders: borders)
         let chip = WireframeThemeChipComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces, dimensions: dimensions)
-        let containedTabs = WireframeThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
+        let containedTabs = WireframeThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, elevations: elevations, spaces: spaces)
         let divider = WireframeThemeDividerComponentTokensProvider(borders: borders)
         let icon = WireframeThemeIconComponentTokensProvider(colors: colors)
         let lineTabs = WireframeThemeLineTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces)
@@ -196,14 +197,10 @@ open class WireframeTheme: OUDSTheme, @unchecked Sendable {
 
 extension Tuning {
 
-    /// The theme tuning for *Sosh* contains **square corners for buttons**,
-    /// **square corners for text / PIN code / password / text area inputs** and **list items**;
-    /// and **rounded corners for alert messages** and **progress indicators**.
-    public static let Wireframe = Tuning(hasRoundedButtons: false,
-                                         hasRoundedTextInputs: false,
-                                         hasRoundedAlertMessages: true,
-                                         hasRoundedProgressIndicators: true,
-                                         hasRoundedListItems: false)
+    /// The *Wireframe* theme does not have *stricto sensu* such tuning, because the values for the tokens used in border radius
+    /// are the expected ones and the same for defaults and rounded for example.
+    public static let Wireframe = Tuning.allRounded
 }
 
 // swiftlint:enable function_body_length
+// swiftlint:enable line_length

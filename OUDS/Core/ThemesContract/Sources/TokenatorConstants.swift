@@ -26,21 +26,21 @@ public enum OUDSVersions {
 
     /// Version of the Orange core tokens library (1.2.0)
     public static let themeOrangeCoreVersion = "1.2.0"
-    /// Version of the Orange brand tokens library (2.8.0)
-    public static let themeOrangeBrandVersion = "2.8.0"
+    /// Version of the Orange brand tokens library (2.10.0)
+    public static let themeOrangeBrandVersion = "2.10.0"
 
     /// Version of the Sosh core tokens library (1.4.0)
     public static let themeSoshCoreVersion = "1.4.0"
-    /// Version of the Sosh brand tokens library (2.8.0)
-    public static let themeSoshBrandVersion = "2.8.0"
+    /// Version of the Sosh brand tokens library (2.10.0)
+    public static let themeSoshBrandVersion = "2.10.0"
 
-    /// Version of the Orange Compact brand tokens library (2.8.0)
-    public static let themeOrangeCompactBrandVersion = "2.8.0"
+    /// Version of the Orange Compact brand tokens library (2.10.0)
+    public static let themeOrangeCompactBrandVersion = "2.10.0"
 
     /// Version of the Wireframe core tokens library (1.5.0)
     public static let themeWireframeCoreVersion = "1.5.0"
-    /// Version of the Wireframe brand tokens library (2.8.0)
-    public static let themeWireframeBrandVersion = "2.8.0"
+    /// Version of the Wireframe brand tokens library (2.10.0)
+    public static let themeWireframeBrandVersion = "2.10.0"
 
     // MARK: - Components versions - Actions
 
@@ -122,8 +122,8 @@ public enum OUDSVersions {
     /// Version of the Figma specifications for the component alert (inline alert) (1.0.0)
     public static let componentInlineAlertVersion = "1.0.0"
 
-    /// Version of the Figma specifications for the component toast (1.0.0)
-    public static let componentToastVersion = "1.0.0"
+    /// Version of the Figma specifications for the component toast (1.1.0)
+    public static let componentToastVersion = "1.1.0"
 
     // MARK: - Components versions - Foundations
 
@@ -159,8 +159,8 @@ public enum OUDSVersions {
 
     // MARK: - Components versions - Navigation
 
-    /// Version of the Figma specifications for the component link (2.3.0)
-    public static let componentLinkVersion = "2.3.0"
+    /// Version of the Figma specifications for the component link (2.4.0)
+    public static let componentLinkVersion = "2.4.0"
     /// Version of the Figma specifications for the component expand link (2.5.0)
     public static let componentExpandLinkVersion = "2.5.0"
 

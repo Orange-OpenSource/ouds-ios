@@ -1,6 +1,6 @@
 ---
 name: ouds-ios-components-navigations
-description: Usage and code examples for OUDS iOS Navigations components — OUDSLink (text, indicator, icon, size), list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSNavigationLink), OUDSTabBar (iOS 15–25 and iOS 26+ APIs) and Toolbars (toolBarTop / toolBarBottom + OUDSToolBarItem with back / close / icon / label / badge / prominent style). Load the ouds-ios-framework-usage skill first for imports, themes and image rules.
+description: Usage and code examples for OUDS iOS Navigations components — OUDSLink (text, indicator, icon, size), list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSTabBar (iOS 15–25 and iOS 26+ APIs) and Toolbars (toolBarTop / toolBarBottom + OUDSToolBarItem with back / close / icon / label / badge / prominent style). Load the ouds-ios-framework-usage skill first for imports, themes and image rules.
 license: MIT
 ---
 
@@ -55,6 +55,10 @@ OUDSTabBar {
 - `principalItem` (at most one item, center position): when set, `subtitle` is **never** displayed (whatever `hasLargeTitle` is —
   `.principal` only replaces the inline bar title, not `.navigationSubtitle()` on iOS 26+); `title` is displayed only if
   `hasLargeTitle: true` (shown below the bar, large mode — never inside the bar next to `principalItem`).
+- `accessibilityLabel` (optional, `nil` by default): use it when the visual title/subtitle is not satisfying for visually impaired
+  people and a dedicated VoiceOver label is needed. VoiceOver then vocalizes this label **instead of** the title **and** the subtitle.
+  Only relevant without large title (`hasLargeTitle: false`) and without `principalItem`; otherwise it is not applied
+  (a warning is logged). Never pass an empty string, use `nil` instead.
 
 **Setup (bottom toolbar):**
 - Never combine with `OUDSTabBar` on the same screen.
@@ -88,6 +92,9 @@ ContentView()
 
 // Top — large title + subtitle (subtitle iOS 26+ only)
 ContentView().toolBarTop("Title", hasLargeTitle: true, subtitle: "Sub")
+
+// Top — dedicated VoiceOver label replacing title + subtitle (no large title, no principalItem)
+ContentView().toolBarTop("Title", subtitle: "Sub", accessibilityLabel: "Label read by VoiceOver")
 
 // Bottom — leading/trailing split
 ContentView()
@@ -151,7 +158,7 @@ OUDSToolBarItem { Menu("More") { Button("Option 1") {} } }
 | Type | Purpose |
 |------|---------|
 | `OUDSListItemData` | Textual data: label, description, overline, extraLabel, helperText, textSlot, bottomSlot |
-| `OUDSListItemData.Label` | Label content: `.textual(OUDSTextualContent, isBold:)`, `.custom(AnyView, accessibilityLabel:)` (`.text` is deprecated); string-literal convertible |
+| `OUDSListItemData.Label` | Label content: `.textual(OUDSTextualContent, isBold:)` or `.custom(AnyView, accessibilityLabel:)`; string-literal convertible |
 | `OUDSTextualContent` | Shared text payload for `description` / `overline` / `extraLabel` / `helperText`: `.raw(String)`, `.localized(LocalizedStringKey, tableName:, bundle:)` or `.rich(AttributedString)`; string-literal convertible |
 | `OUDSListItemLeading` | Leading element: icon, image, flag, avatar, custom view |
 | `OUDSListItemTrailing` | Trailing element: text, badge, tag, icon, image, flag, avatar, custom view |
@@ -162,9 +169,8 @@ OUDSToolBarItem { Menu("More") { Button("Option 1") {} } }
 > **Rich text**: every textual field (label, description, overline, extraLabel, helperText) accepts
 > a raw `String`, a localized string or a styled `AttributedString`. Pass string literals directly
 > (`label: "Label", description: "Desc"`), or use `.textual(.rich(...))` for the label and
-> `.rich(...)` / `.localized(...)` for the other fields. Never use the deprecated `Label.text`.
-> **Literal pitfall**: a bare literal label with no textual field (`OUDSListItemData(label: "Label")`, or with only `textSlot` / `bottomSlot`)
-> may select a deprecated initializer (warning): write `label: .textual("Label")`. Same for a custom view label with a literal `overline`: write `overline: .raw("…")`.
+> `.rich(...)` / `.localized(...)` for the other fields. `Label.text` was removed in v4.0.0;
+> use `.textual(.raw(title), isBold: bold)` for a `String` variable.
 
 **Shared view modifiers:**
 
@@ -346,6 +352,49 @@ OUDSNavigationListItem(
     trailing: .badge(.standard(.init(accessibilityLabel: "New", status: .accent, size: .small)))
 ) {
     openURL(url)
+}
+```
+
+---
+
+### Action List Item
+
+> Like `OUDSNavigationListItem` without any indicator: use it when tapping the row triggers an action (call, share, …) and not a navigation.
+> Same `data`, `leading`, `trailing` and view modifiers; the `action` closure is required and there is no `indicatorType`.
+
+```swift
+// Simple action
+OUDSActionListItem(data: OUDSListItemData(label: .textual("Call us"))) {
+    // start the call
+}
+
+// With leading/trailing
+OUDSActionListItem(
+    data: OUDSListItemData(label: "Profile", description: "Share your profile"),
+    leading: .avatar(OUDSListItemAvatar(type: .icon, size: .medium)),
+    trailing: .text(.labelMuted("Share"))
+) {
+    // share
+}
+
+// With slot and bottomSlot
+OUDSActionListItem(
+    data: OUDSListItemData(
+        label: "Settings",
+        textSlot: .init { Text("Slot content") },
+        bottomSlot: .init { Text("Bottom content") },
+        helperText: "Helper text"
+    )
+) {
+    // perform the action
+}
+
+// With a custom view in trailing
+OUDSActionListItem(
+    data: OUDSListItemData(label: .textual("SMS credit")),
+    trailing: .slot { OUDSCircularProgressIndicator(progress: 0.75) }
+) {
+    // refill
 }
 ```
 

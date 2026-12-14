@@ -23,7 +23,7 @@ struct ListItemBackgroundModifier: ViewModifier {
     let interactionState: OUDSButtonInteractionState
 
     @Environment(\.theme) private var theme
-    @Environment(\.oudsListItemContentStyle) private var style
+    @Environment(\.listItemContentStyle) private var style
 
     // MARK: Body
 

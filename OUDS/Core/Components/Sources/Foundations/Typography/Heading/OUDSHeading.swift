@@ -99,8 +99,9 @@ public struct OUDSHeading: View {
 
     private let text: String
     private let coloredText: String?
-    private let size: Size
-    private let hasMarker: Bool
+
+    let size: Size
+    let hasMarker: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
@@ -137,8 +138,8 @@ public struct OUDSHeading: View {
     ///    - text: The text of the heading.
     ///    - size: The heading size, default set to `.large`.
     ///    - hasMarker: Whether to draw the brand marker below the text. Only honored when `size == .large`
-    ///     **and** the current theme supports it. Default set to `false`.
-    public init(text: String, size: Size = .large, hasMarker: Bool = false) { // TODO: v4 - hasMarker must be true if .large size (#1881)
+    ///     **and** the current theme supports it. Default set to `true`.
+    public init(text: String, size: Size = .large, hasMarker: Bool = true) {
         self.text = text
         coloredText = nil
         self.size = size
@@ -160,12 +161,12 @@ public struct OUDSHeading: View {
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
     ///    - size: The heading size, default set to `.large`.
     ///    - hasMarker: Whether to draw the brand marker below the text. Only honored when `size == .large`
-    ///     **and** the current theme supports it. Default set to `false`.
+    ///     **and** the current theme supports it. Default set to `true`.
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
                 size: Size = .large,
-                hasMarker: Bool = false)
+                hasMarker: Bool = true)
     {
         self.init(text: key.resolved(tableName: tableName, bundle: bundle),
                   size: size,
@@ -222,6 +223,7 @@ public struct OUDSHeading: View {
     public var body: some View {
         content
             .onAppear(perform: logMisuseWarningsIfNeeded)
+            .componentDebugOverlay()
     }
 
     @ViewBuilder
@@ -229,7 +231,7 @@ public struct OUDSHeading: View {
         if mustDisplayMarker {
             VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
                 styledText
-                    .foregroundColor(theme.colors.contentDefault)
+                    .modifier(TypographyColorModifier())
                     .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
                 HeadingMarker()
             }
@@ -237,7 +239,7 @@ public struct OUDSHeading: View {
             .accessibilityAddTraits(.isHeader)
         } else {
             styledText
-                .foregroundColor(theme.colors.contentDefault)
+                .modifier(TypographyColorModifier())
                 .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
         }

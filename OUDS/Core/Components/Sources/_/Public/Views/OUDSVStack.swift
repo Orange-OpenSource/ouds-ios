@@ -37,10 +37,11 @@ public struct OUDSVStack<Content: View>: View {
 
     // MARK: - Properties
 
-    private let alignment: HorizontalAlignment
     private let spacingToken: MultipleSpaceSemanticToken?
     private let spacing: Double?
     @ViewBuilder private let content: () -> Content
+
+    let alignment: HorizontalAlignment
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -98,6 +99,7 @@ public struct OUDSVStack<Content: View>: View {
         VStack(alignment: alignment,
                spacing: scaledSpacing,
                content: content)
+            .componentDebugOverlay()
     }
 
     // MARK: - Helpers

@@ -210,7 +210,7 @@ extension View {
     /// - Returns: A view with the style applied to its list items.
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func oudsListContentStyle(_ style: OUDSListItemContentStyle) -> some View {
-        environment(\.oudsListItemContentStyle, style)
+        environment(\.listItemContentStyle, style)
     }
 
     /// Applies a *card* style on list items.
@@ -233,7 +233,7 @@ extension View {
     /// - Returns: A view with the card style applied to its list items, default set to `.standard(divider: true, background: true)`
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func oudsListCardStyle(_ decoration: OUDSListItemContentStyle.CardDecoration = .standard(divider: true, background: true)) -> some View {
-        environment(\.oudsListItemContentStyle, .card(decoration))
+        environment(\.listItemContentStyle, .card(decoration))
     }
 
     /// Applies a *item* style on list items.
@@ -258,7 +258,7 @@ extension View {
     /// - Returns: A view with the item style applied to its list items, default set to `.item(divider: true, background: false)`
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func oudsListItemStyle(divider: Bool = true, background: Bool = false) -> some View {
-        environment(\.oudsListItemContentStyle, .item(divider: divider, background: background))
+        environment(\.listItemContentStyle, .item(divider: divider, background: background))
     }
 
     /// Defines whether media elements (images) in list items should be displayed
@@ -281,7 +281,7 @@ extension View {
     /// - Returns: A view with the rounded media setting applied to its list items, default set to *false*
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func oudsListItemRoundedMedia(_ rounded: Bool = false) -> some View {
-        environment(\.oudsListItemRoundedMedia, rounded)
+        environment(\.listItemRoundedMedia, rounded)
     }
 
     /// Sets the vertical alignment of leading, trailing, and text containers within list items.
@@ -307,7 +307,7 @@ extension View {
     /// - Returns: A view with the specified containers alignment applied to its list items.
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func oudsListItemContainerAlignment(_ alignment: OUDSListItemContainersAlignment = .center) -> some View {
-        environment(\.oudsListItemContainersAlignment, alignment)
+        environment(\.listItemContrainersAlignment, alignment)
     }
 
     /// Sets the size of list items.
@@ -330,7 +330,7 @@ extension View {
     /// - Returns: A view with the specified size applied to its list items.
     @available(iOS 15, macOS 13, visionOS 1, watchOS 11, tvOS 16, *)
     public func oudsListItemSize(_ size: OUDSListItemSize) -> some View {
-        environment(\.oudsListItemSize, size)
+        environment(\.listItemSize, size)
     }
 }
 
@@ -342,24 +342,24 @@ extension EnvironmentValues {
     ///
     /// Defaults to ``OUDSListItemContainersAlignment/center``.
     /// Set via ``SwiftUICore/View/oudsListItemContainerAlignment(_:)``.
-    @Entry var oudsListItemContainersAlignment: OUDSListItemContainersAlignment = .center // TODO: v4 - Rename to listItemContrainersAlignment
+    @Entry var listItemContrainersAlignment: OUDSListItemContainersAlignment = .center
 
     /// The current content style of list items.
     ///
     /// Defaults to `.item(divider: true, background: false)`.
     /// Set via ``SwiftUICore/View/oudsListItemStyle(divider:background:)`` or
     /// ``SwiftUICore/View/oudsListCardStyle(_:)``.
-    @Entry var oudsListItemContentStyle: OUDSListItemContentStyle = .item(divider: true, background: false) // TODO: v4 - Rename to listItemContentStyle
+    @Entry var listItemContentStyle: OUDSListItemContentStyle = .item(divider: true, background: false)
 
     /// Whether media elements (images) in list items should be displayed with rounded corners.
     ///
     /// Defaults to `false` (square corners).
     /// Set via ``SwiftUICore/View/oudsListItemRoundedMedia(_:)``.
-    @Entry var oudsListItemRoundedMedia: Bool = false // TODO: v4 - Rename to listItemRoundedMedia
+    @Entry var listItemRoundedMedia: Bool = false
 
     /// The current size of list items.
     ///
     /// Defaults to ``OUDSListItemSize/standard``.
     /// Set via ``SwiftUICore/View/oudsListItemSize(_:)``.
-    @Entry var oudsListItemSize: OUDSListItemSize = .default // TODO: v4 - Rename to listItemSize
+    @Entry var listItemSize: OUDSListItemSize = .default
 }

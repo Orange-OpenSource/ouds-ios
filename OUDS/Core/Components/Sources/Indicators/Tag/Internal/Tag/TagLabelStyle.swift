@@ -21,7 +21,7 @@ struct TagLabelStyle: LabelStyle {
     let appearance: OUDSTag.Appearance
     let shape: OUDSTag.Shape
     let size: OUDSTag.Size
-    let type: OUDSTag.`Type`
+    let type: TagContent<OUDSTag.Status>
 
     @Environment(\.theme) private var theme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize: DynamicTypeSize
@@ -43,14 +43,14 @@ struct TagLabelStyle: LabelStyle {
 
     private var hasIcon: Bool {
         switch type {
-        case let .status(_, status):
+        case let .regular(_, status):
             switch status.leading {
             case .icon, .bullet:
                 true
             default:
                 false
             }
-        default:
+        case .loading:
             true
         }
     }

@@ -16,7 +16,7 @@ The Orange Compact theme is dedicated to applications with strong dimensions con
 
 <!-- NOTE: Do not forget to update tokens version -->
 ```
-🧬 Theme version: 2.8.0
+🧬 Theme version: 2.10.0
 ```
 
 Some products may have heavy and very rich user interfaces with a lot of components and elements to display and
@@ -79,11 +79,13 @@ Some tuning object exists.
 
 ```swift
 // Define your theme tuning
-let tuning = Tuning(hasRoundedButtons: true, 
-                    hasRoundedTextInputs: true, 
-                    hasRoundedAlertMessages: true, 
-                    hasRoundedProgressIndicators: true,
-                    hasRoundedListItems: true)
+let tuning = Tuning(hasRoundedAlerts: true,
+                    hasRoundedButtons: true,
+                    hasRoundedCardItems: true,
+                    hasRoundedChatInputs: true,
+                    hasRoundedInputs: true,
+                    hasRoundedModals: true,
+                    hasRoundedProgressIndicators: true)
 
 // Apply it to your theme
 let theme = OrangeCompactTheme(tuning: tuning)
@@ -98,11 +100,13 @@ A default tuning is applied for this theme:
 
 Tunable elements                    | Default values                          
 ----------------------------------- | ------------------------------------- 
-rounded corners buttons             | ❌ false  
-rounded corners text inputs         | ❌ false
-rounded corners alert messages      | ❌ false
-rounded corners progress indicators | ❌ false
-rounded corners list items          | ❌ false
+rounded corners alerts              | ✅ true
+rounded corners buttons             | ✅ true
+rounded corners cards               | ✅ true
+rounded corners chat inputs         | ❌ false
+rounded corners inputs              | ✅ true
+rounded corners modals              | ✅ true
+rounded corners progress indicators | ✅ true
 
 ## Typography
 
@@ -176,6 +180,10 @@ You cannot derivate the *Orange Compact* theme.
 
 ![A bullet list component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_OrangeCompact.png)
 
+#### Card
+
+![A card component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_OrangeCompact.png)
+
 ### Controls
 
 #### Checkboxes
@@ -242,6 +250,10 @@ You cannot derivate the *Orange Compact* theme.
 ![A text input component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_textInput_OrangeCompact.png)
 
 ### Dialogs
+
+#### Alert banner
+
+![An alert banner component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_alertBanner_OrangeCompact.png)
 
 #### Alert message
 
@@ -328,6 +340,9 @@ You cannot derivate the *Orange Compact* theme.
 #### List item
 
 @TabNavigator {
+    @Tab("Action") {
+        ![An action list item component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_action_list_item_OrangeCompact.png)
+    }
     @Tab("Static") {
         ![A static list item component in light and dark modes with Orange Compact theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_static_list_item_OrangeCompact.png)
     }

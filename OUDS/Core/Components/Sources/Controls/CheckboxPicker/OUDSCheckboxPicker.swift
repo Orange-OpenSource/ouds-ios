@@ -97,32 +97,32 @@ public struct OUDSCheckboxPicker<Tag>: View where Tag: Hashable {
 
     // MARK: - Properties
 
-    /// The tags of the selected checkbox
-    var selections: Binding<[Tag]>
-
     /// The list of data to wrap in ``OUDSCheckboxItem`` inside this picker
     private let checkboxes: [OUDSCheckboxPickerData<Tag>]
 
-    /// The type of layout the picker must have
-    private let placement: OUDSCheckboxPickerPlacement
-
-    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and forces them to apply the reversed layout
-    private let isReversed: Bool
-
-    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and forces them to error mode
-    private let isError: Bool
-
-    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and forces them to read only mode
-    private let isReadOnly: Bool
-
-    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and displays a divider (except for the last one)
-    private let hasDivider: Bool
-
-    /// The custom spacing to apply between items by user
-    private let customItemsSpacing: SpaceSemanticToken?
-
     /// View model acting as coordinator between root checkbox and children checkboxes
     @StateObject private var coordinator: CheckboxPickerCoordinator
+
+    /// The tags of the selected checkbox
+    var selections: Binding<[Tag]>
+
+    /// The type of layout the picker must have
+    let placement: OUDSCheckboxPickerPlacement
+
+    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and forces them to apply the reversed layout
+    let isReversed: Bool
+
+    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and forces them to error mode
+    let isError: Bool
+
+    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and forces them to read only mode
+    let isReadOnly: Bool
+
+    /// Overrides any configuration applied to embedded ``OUDSCheckboxItem`` and displays a divider (except for the last one)
+    let hasDivider: Bool
+
+    /// The custom spacing to apply between items by user
+    let customItemsSpacing: SpaceSemanticToken?
 
     // MARK: - Environment variables
 
@@ -181,15 +181,18 @@ public struct OUDSCheckboxPicker<Tag>: View where Tag: Hashable {
                     content(for: checkboxes)
                 }
             }
+            .componentDebugOverlay()
         case .vertical:
             VStack(alignment: .leading, spacing: itemsSpacing) {
                 content(for: checkboxes)
             }
+            .componentDebugOverlay()
         case let .verticalRooted(label, type):
             VStack(alignment: .leading, spacing: itemsSpacing) {
                 rootItem(labeled: label, of: type)
                 content(for: checkboxes)
             }
+            .componentDebugOverlay()
         }
     }
 

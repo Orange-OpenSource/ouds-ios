@@ -16,7 +16,7 @@ The Orange theme overrides some tokens from the basic `OUDSTheme` and should be 
 
 <!-- NOTE: Do not forget to update tokens version -->
 ```
-🧬 Theme version: 2.8.0
+🧬 Theme version: 2.10.0
 ```
 
 This is the default theme any Orange branded app should use, and can be subclassed to define for example themes dedicated to countries.
@@ -74,11 +74,13 @@ Some tuning object exists.
 
 ```swift
     // Define your theme tuning
-    let tuning = Tuning(hasRoundedButtons: true, 
-                        hasRoundedTextInputs: true,
-                        hasRoundedAlertMessages: true,
-                        hasRoundedProgressIndicators: true,
-                        hasRoundedListItems: true)
+    let tuning = Tuning(hasRoundedAlerts: true,
+                        hasRoundedButtons: true,
+                        hasRoundedCardItems: true,
+                        hasRoundedChatInputs: true,
+                        hasRoundedInputs: true,
+                        hasRoundedModals: true,
+                        hasRoundedProgressIndicators: true)
 
     // Apply it to your theme
     let theme = OrangeTheme(tuning: tuning)
@@ -91,7 +93,7 @@ Some tuning object exists.
 
 ### "Orange France" tuning
 
-A predefined tuning configuration is also available for Orange France, which is also the default tuning:
+A predefined tuning configuration is also available for Orange France, which is also the default tuning of the Orange themes (nothing rounded but chat input based components):
 
 ```swift
 let theme = OrangeTheme(tuning: Tuning.OrangeFrance)
@@ -101,11 +103,14 @@ It applies the following settings:
 
 Tunable elements                    | Default values                          
 ----------------------------------- | ------------------------------------- 
-rounded corners buttons             | ❌ false  
-rounded corners text inputs         | ❌ false  
-rounded corners alert messages      | ❌ false
+rounded corners alerts              | ❌ false
+rounded corners buttons             | ❌ false
+rounded corners cards               | ❌ false
+rounded corners chat inputs         | ✅ true
+rounded corners inputs              | ❌ false
+rounded corners modals              | ❌ false
 rounded corners progress indicators | ❌ false
-rounded corners list items          | ❌ false
+
 
 ### "Orange Business" tuning
 
@@ -119,11 +124,13 @@ It applies the following settings:
 
 Tunable elements                    | Default values                          
 ----------------------------------- | ------------------------------------- 
-rounded corners buttons             | ❌ false  
-rounded corners text inputs         | ✅ true 
-rounded corners alert messages      | ❌ false 
-rounded corners progress indicators | ❌ false
-rounded corners list items          | ❌ false
+rounded corners alerts              | ✅ true
+rounded corners buttons             | ✅ true
+rounded corners cards               | ✅ true
+rounded corners chat inputs         | ✅ true
+rounded corners inputs              | ✅ true
+rounded corners modals              | ✅ true
+rounded corners progress indicators | ✅ true
 
 ### "Max it" tuning
 
@@ -137,11 +144,13 @@ It applies the following settings:
 
 Tunable elements                    | Default values                          
 ----------------------------------- | ------------------------------------- 
-rounded corners buttons             | ✅ true  
-rounded corners text inputs         | ✅ true  
-rounded corners alert messages      | ✅ true
+rounded corners alerts              | ✅ true
+rounded corners buttons             | ✅ true
+rounded corners cards               | ✅ true
+rounded corners chat inputs         | ✅ true
+rounded corners inputs              | ✅ true
+rounded corners modals              | ✅ true
 rounded corners progress indicators | ✅ true
-rounded corners list items          | ✅ true
 
 ## Typography
 
@@ -404,6 +413,10 @@ struct YourApp: App {
 
 ![A bullet list component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_Orange.png)
 
+#### Card
+
+![A card component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_Orange.png)
+
 ### Controls
 
 #### Checkboxes
@@ -470,6 +483,10 @@ struct YourApp: App {
 ![A text input component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_textInput_Orange.png)
 
 ### Dialogs
+
+#### Alert banner
+
+![An alert banner component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_alertBanner_Orange.png)
 
 #### Alert message
 
@@ -556,6 +573,9 @@ struct YourApp: App {
 #### List item
 
 @TabNavigator {
+    @Tab("Action") {
+        ![An action list item component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_action_list_item_Orange.png)
+    }
     @Tab("Static") {
         ![A static list item component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_static_list_item_Orange.png)
     }

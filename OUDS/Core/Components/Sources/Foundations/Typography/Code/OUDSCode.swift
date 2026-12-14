@@ -55,7 +55,7 @@ public struct OUDSCode: View {
 
     // MARK: Properties
 
-    private let text: String
+    let text: String
 
     @Environment(\.theme) private var theme
 
@@ -86,6 +86,7 @@ public struct OUDSCode: View {
     public var body: some View {
         Text(text)
             .codeMedium(theme)
-            .foregroundColor(theme.colors.contentDefault)
+            .modifier(TypographyColorModifier())
+            .componentDebugOverlay()
     }
 }

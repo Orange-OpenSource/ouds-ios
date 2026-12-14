@@ -71,7 +71,8 @@ public struct OUDSFilterChip: View {
 
     private let layout: Chip.Layout
     private let action: () -> Void
-    private let selected: Bool
+
+    let selected: Bool
 
     // MARK: - Initializers — icon + LocalizedStringKey text
 
@@ -228,6 +229,7 @@ public struct OUDSFilterChip: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(accessibilityHint)
         .accessibilityLabel(accessibilityLabel)
+        .componentDebugOverlay()
     }
 
     private var accessibilityHint: String {

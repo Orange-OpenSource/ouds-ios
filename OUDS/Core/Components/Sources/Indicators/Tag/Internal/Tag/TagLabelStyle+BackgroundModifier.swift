@@ -20,7 +20,7 @@ struct TagBackgroundModifier: ViewModifier {
     // MARK: Properties
 
     let appearance: OUDSTag.Appearance
-    let type: OUDSTag.`Type`
+    let type: TagContent<OUDSTag.Status>
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
@@ -35,7 +35,7 @@ struct TagBackgroundModifier: ViewModifier {
 
     private var background: MultipleColorSemanticToken {
         switch type {
-        case let .status(_, status):
+        case let .regular(_, status):
             if isEnabled {
                 switch appearance {
                 case .emphasized:
@@ -46,7 +46,7 @@ struct TagBackgroundModifier: ViewModifier {
             } else {
                 theme.colors.actionDisabled
             }
-        case .loader:
+        case .loading:
             theme.colors.surfaceSecondary
         }
     }

@@ -175,8 +175,9 @@ public struct OUDSRadioItem: View {
 
     // NOTE: Do not forget to keep updated OUDSRadioPickerData
     @Binding private var isOn: Bool
-    private let layoutData: ControlItemLabel.LayoutData
-    private let action: (() -> Void)?
+
+    let layoutData: ControlItemLabel.LayoutData
+    let action: (() -> Void)?
 
     @Environment(\.isEnabled) private var isEnabled
 
@@ -355,6 +356,7 @@ public struct OUDSRadioItem: View {
             .accessibilityLabel(accessibilityLabel)
             .accessibilityValue(accessibilityValue)
             .accessibilityHint(accessibilityHint)
+            .componentDebugOverlay()
     }
 
     // MARK: - A11Y helpers

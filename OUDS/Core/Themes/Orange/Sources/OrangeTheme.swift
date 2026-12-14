@@ -58,11 +58,11 @@ import OUDSTokensSemantic
 ///
 /// ```swift
 ///     // Define your theme tuning
-///     let tuning = Tuning(hasRoundedButtons: true,
-///                         hasRoundedTextInputs: true,
-///                         hasRoundedAlertMessages: true,
-///                         hasRoundedProgressIndicators: true,
-///                         hasRoundedListItems: true)
+///     let tuning = Tuning(hasRoundedAlerts: true,
+///                         hasRoundedButtons: true,
+///                         hasRoundedCardItems: true,
+///                         hasRoundedInputs: true,
+///                         hasRoundedProgressIndicators: true)
 ///
 ///     // Apply it to your theme
 ///     let theme = OrangeTheme(tuning: tuning)
@@ -135,7 +135,7 @@ import OUDSTokensSemantic
 ///
 /// - Core OUDS version: 1.12.0
 /// - Core Orange version: 1.2.0
-/// - Brand Orange version: 2.8.0
+/// - Brand Orange version: 2.10.0
 ///
 /// - Since: 0.8.0
 open class OrangeTheme: OUDSTheme, @unchecked Sendable {
@@ -196,7 +196,7 @@ open class OrangeTheme: OUDSTheme, @unchecked Sendable {
     ///    - resourcesBundle: The `Bundle` of the module containing assets to load like images
     ///    - name: A name to give for debug purposes to the theme, default set to "Orange"
     ///    - fontFamily: Set `nil` if system font to use, otherwise use the `FontFamilySemanticToken` you want to apply. Default set to `OrangeBrandFontRawTokens.familyBrandDefault`
-    ///    - tuning: A set of configurations to tune a theme, by default `Tuning.default`
+    ///    - tuning: A set of configurations to tune a theme, by default `Tuning.OrangeFrance`
     override public init(borders: AllBorderSemanticTokensProvider? = nil,
                          colors: AllColorSemanticTokensProvider? = nil,
                          colorModes: AllColorModeSemanticTokensProvider? = nil,
@@ -243,7 +243,7 @@ open class OrangeTheme: OUDSTheme, @unchecked Sendable {
                          resourcesBundle: Bundle = Bundle.OrangeTheme,
                          name: String = OrangeTheme.name,
                          fontFamily: FontFamilySemanticToken? = OrangeBrandFontRawTokens.familyBrandDefault,
-                         tuning: Tuning = Tuning.default)
+                         tuning: Tuning = Tuning.OrangeFrance)
     {
 
         let borders = (borders ?? OrangeThemeBorderSemanticTokensProvider())
@@ -267,11 +267,11 @@ open class OrangeTheme: OUDSTheme, @unchecked Sendable {
         let bar = (bar ?? OrangeThemeBarComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, opacities: opacities, effects: effects))
         let button = (button ?? OrangeThemeButtonComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces))
         let bulletList = (bulletList ?? OrangeThemeBulletListComponentTokensProvider(spaces: spaces))
-        let card = (card ?? OrangeThemeCardComponentTokensProvider(borders: borders))
+        let card = (card ?? OrangeThemeCardComponentTokensProvider(borders: borders, colors: colors))
         let categoricalTag = (categoricalTag ?? OrangeThemeCategoricalTagComponentTokensProvider(colors: colors))
         let checkbox = (checkbox ?? OrangeThemeCheckboxComponentTokensProvider(sizes: sizes, borders: borders))
         let chip = (chip ?? OrangeThemeChipComponentTokensProvider(sizes: sizes, borders: borders, colors: colors, spaces: spaces, dimensions: dimensions))
-        let containedTabs = (containedTabs ?? OrangeThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces))
+        let containedTabs = (containedTabs ?? OrangeThemeContainedTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, elevations: elevations, spaces: spaces))
         let divider = (divider ?? OrangeThemeDividerComponentTokensProvider(borders: borders))
         let icon = (icon ?? OrangeThemeIconComponentTokensProvider(colors: colors))
         let lineTabs = (lineTabs ?? OrangeThemeLineTabsComponentTokensProvider(borders: borders, colors: colors, opacities: opacities, dimensions: dimensions, spaces: spaces))

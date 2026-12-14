@@ -31,27 +31,21 @@ nonisolated class LimeTheme: OrangeTheme, @unchecked Sendable {
             spaces: LimeThemeSpaceProvider(),
             tuning: Self.tuning)
 
-        registerFonts()
+        _ = Self.registerFontsOnce
     }
 
     // MARK: - Tuning
 
-    private static let tuning: Tuning = .init(hasRoundedButtons: true,
-                                              hasRoundedTextInputs: true,
-                                              hasRoundedAlertMessages: true,
-                                              hasRoundedProgressIndicators: true,
-                                              hasRoundedListItems: true)
+    private static let tuning: Tuning = .init(hasRoundedAlerts: true,
+                                              hasRoundedButtons: true,
+                                              hasRoundedCardItems: true,
+                                              hasRoundedInputs: true,
+                                              hasRoundedProgressIndicators: true)
 
     // MARK: - Fonts
 
-    private static var fontsAlreadyRegistered = false
-
-    private func registerFonts() {
-        guard !LimeTheme.fontsAlreadyRegistered else { return }
-
+    private static let registerFontsOnce: Void = {
         let fonts = Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil)
         fonts?.forEach { CTFontManagerRegisterFontsForURL($0 as CFURL, .process, nil) }
-
-        LimeTheme.fontsAlreadyRegistered = true
-    }
+    }()
 }

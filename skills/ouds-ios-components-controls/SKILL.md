@@ -139,10 +139,11 @@ OUDSSwitchItem("Label", isOn: $isOn, isError: true, errorText: .rich(AttributedS
 
 ## Pin Code Input
 
-Available lengths: `.four`, `.six` (default), `.eight`.
+Available lengths: `.four` (default since v4.0.0), `.six`, `.eight`. Pass `length: .six` explicitly if the flow still expects a six-character code.
 
 ```swift
 OUDSPinCodeInput($value)
+OUDSPinCodeInput($value, length: .six)
 OUDSPinCodeInput($value, length: .four, autofocus: true)
 OUDSPinCodeInput($value, helperText: .raw("Enter your PIN"))
 OUDSPinCodeInput($value, helperText: .localized("pin_helper", bundle: Bundle.module))

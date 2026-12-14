@@ -13,7 +13,11 @@ license: MIT
 Statuses: `neutral`, `accent`, `positive`, `info`, `warning`, `negative` — Sizes: `extraSmall`, `small`, `medium`, `large`
 Count parameter must be of type `UInt8`.
 
+Since v4.0.0, `OUDSBadgeStandard` and `OUDSBadgeIcon` default to `.extraSmall`. Pass `size: .medium` explicitly to keep the v3.3 appearance. `OUDSBadgeCount` still defaults to `.medium`.
+
 ```swift
+OUDSBadgeStandard(accessibilityLabel: "New") // .extraSmall
+OUDSBadgeIcon(status: .info, accessibilityLabel: "Information") // .extraSmall
 OUDSBadgeStandard(accessibilityLabel: "Some label", status: .neutral, size: .medium)
 OUDSBadgeCount(3, accessibilityLabel: "Some label", status: .neutral, size: .medium)
 OUDSBadgeIcon(status: .neutral(image: OUDSImage(asset: Image("ic"))), accessibilityLabel: "Label", size: .medium)
@@ -23,8 +27,11 @@ OUDSBadgeIcon(status: .neutral(image: OUDSImage(asset: Image("ic"))), accessibil
 
 ## Tag
 
+Since v4.0.0, `OUDSTag` defaults to `appearance: .muted` for both plain and localized labels. Use `appearance: .emphasized` to opt in to the previous default. Loading tags always use `.emphasized`.
+
 ```swift
 OUDSTag(label: "Label")
+OUDSTag(label: "Label", appearance: .emphasized)
 OUDSTag(label: "Label", status: .neutral(image: OUDSImage(asset: Image("ic"))))
 OUDSTag(label: "Label", status: .neutral(image: OUDSImage(asset: Image("ic"), renderingMode: .original))) // raw image (not tinted)
 OUDSTag(label: "Label", status: .neutral(image: OUDSImage(asset: Image("ic"), flipped: true))) // flipped for RTL
@@ -63,6 +70,24 @@ Notes:
 - Supports bullet and custom icon (same as OUDSTag)
 - Shape: `.rounded` (default) or `.square`
 - Size: `.default` (default) or `.small`
+
+---
+
+## Skeleton
+
+Since v4.0.0, both `OUDSSkeleton` initializers default to `securityMargin: true`, which adds vertical padding. Pass `securityMargin: false` to omit the padding. The `.skeleton(...)` modifiers on existing views still default to `false`.
+
+Set `.showSkeleton(isVisible:)` on the view or an ancestor to display the skeleton.
+
+```swift
+OUDSSkeleton()
+    .frame(width: 180, height: 48)
+    .showSkeleton(isVisible: isLoading)
+
+OUDSSkeleton(securityMargin: false, cornerRadius: 8)
+    .frame(width: 180, height: 48)
+    .showSkeleton(isVisible: isLoading)
+```
 
 ---
 

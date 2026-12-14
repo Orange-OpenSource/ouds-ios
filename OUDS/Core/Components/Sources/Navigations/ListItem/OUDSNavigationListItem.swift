@@ -194,10 +194,11 @@ public struct OUDSNavigationListItem: View {
     // MARK: Properties
 
     private let data: OUDSListItemData
-    private let indicatorType: OUDSNavigationListItemIndicatorType
-    private let action: (() -> Void)?
-    private let leading: OUDSListItemLeading?
-    private let trailing: OUDSListItemTrailing?
+
+    let indicatorType: OUDSNavigationListItemIndicatorType
+    let action: (() -> Void)?
+    let leading: OUDSListItemLeading?
+    let trailing: OUDSListItemTrailing?
 
     // MARK: Initializers
 
@@ -244,6 +245,7 @@ public struct OUDSNavigationListItem: View {
         .accessibilityElement(children: .combine)
         .accessibilityRemoveTraits([.isButton])
         .accessibilityAddTraits(indicatorType == .external ? [.isLink] : [.isButton])
+        .componentDebugOverlay()
     }
 }
 

@@ -74,7 +74,7 @@ struct TextAreaBorderModifier: ViewModifier {
     }
 
     private var borderRadius: BorderRadiusSemanticToken {
-        theme.tuning.hasRoundedTextInputs ? theme.textInput.borderRadiusRounded : theme.textInput.borderRadiusDefault
+        theme.tuning.hasRoundedInputs ? theme.textInput.borderRadiusRounded : theme.textInput.borderRadiusDefault
     }
 
     private var borderWidth: BorderWidthSemanticToken {
@@ -107,7 +107,7 @@ struct TextAreaBorderModifier: ViewModifier {
             case .hover:
                 theme.textInput.colorBorderHover
             }
-        case .error, .richError, .textualError:
+        case .error:
             switch interactionState {
             case .idle:
                 theme.colors.actionNegativeEnabled

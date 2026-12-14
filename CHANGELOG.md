@@ -4,7 +4,68 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.3.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.2.0...3.3.0)
+## [4.0.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...4.0.0) - 2026-12-14
+
+### Added
+
+-  View modifier `background(_in:fillStyle:)` with OUDS color token (Orange-OpenSource/ouds-ios#1924)
+- `action card` component (Orange-OpenSource/ouds-ios#1868)
+- `card` component (Orange-OpenSource/ouds-ios#533)
+- `OUDSIntentButton` component for App Intent abd Live Activity (Orange-OpenSource/ouds-ios#1919)
+- `alert banner` component (Orange-OpenSource/ouds-ios#1665)
+- `accessibilityLabel` parameter for `top toolbar` component for `iOS / iPadOS` without large title nor principal item (Orange-OpenSource/ouds-ios#1900)
+- `action list item` component (Orange-OpenSource/ouds-ios#1771)
+
+### Changed
+
+- Rename the `OUDSAlertBanner` types `Layout` and `Alignment` to `HorizontalAlignment` and `VerticalAlignment`, respectively (Orange-OpenSource/ouds-ios#1929)
+- `shape` and `size` mutualized within `tag` components 
+- **BREAKING**: Rename the four OUDS list styles environment values
+- Default brand style for `bullet list` component (Orange-OpenSource/ouds-ios#1877)
+- Default status for `alert message` component (Orange-OpenSource/ouds-ios#1875)
+- Default size for `icon` and `standard` `badge` components (Orange-OpenSource/ouds-ios#1876)
+- Default length for `PIN code input` component (Orange-OpenSource/ouds-ios#1878)
+- Default appearance for `tag` component (Orange-OpenSource/ouds-ios#1880)
+- Default values and states for `typography` components: `heading`, `body`, `label` (Orange-OpenSource/ouds-ios#1881)
+- `alert` component tokens for `Sosh`, `Wireframe` themes (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `switch` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `line tabs` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `contained tabs` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `card` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- Definition of rounded corners in `tuning` (Orange-OpenSource/ouds-ios#1891)
+- Embed tokens library v2.9 (Orange-OpenSource/ouds-ios#1870)
+
+### Fixed
+
+- Change color of `typography` components if disabled or enabled
+- Management of `navigationBar` color mode for `colored surface`
+- Enable security margin by default for `skeleton` component (Orange-OpenSource/ouds-ios#1879)
+- Fix layout of disabled `Button` with strong appearance when on `OUDSColoredSurface` (Orange-OpenSource/ouds-ios#1914)
+
+### Deprecated
+
+- `overlayModalSheet*` and `overlaySticky*` `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+
+### Removed
+
+- **BREAKING**: Old cases of `label` for `list item data` without `OUDSTextualContent` parameter
+- **BREAKING**: Old cases of `status` for `text input` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old cases of `helper text` for `text area` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `list item data` and `navigation link` components without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `radio item` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `PIN code input` component without `OUDSTextualContent` parameter, status cases
+- **BREAKING**: Old initializers of `password input` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `checkbox item indeterminate` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `checkbox item` component without `OUDSTextualContent` parameter
+- **BREAKING**: Old initializers of `bullet list` component without `OUDSTextualContent` parameter
+- **BREAKING**: `overlayFloating` `color` semantic tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `size*CursorSelected` and `size*CursorUnselected` `switch` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `spacePaddingBlockTopHelperText` and `spacePaddingInlineTrailingAction` `text input` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `colorBgBadgeSafetyArea` `list item` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+- **BREAKING**: `size*Width` `PIN code input` component tokens (tokens library v2.10) (Orange-OpenSource/ouds-ios#1923)
+
+## [3.3.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.2.0...3.3.0) - 2026-11-13
 
 ### Added
 
@@ -14,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `line tabs` component tokens (tokens library v2.8) (Orange-OpenSource/ouds-ios#1856)
 - `contained tabs` component tokens (tokens library v2.8) (Orange-OpenSource/ouds-ios#1856)
 - `card` component tokens (tokens library v2.8) (Orange-OpenSource/ouds-ios#1856)
- 
+
 ### Changed
 
 - OS specificities for `navigation link` and `link` components

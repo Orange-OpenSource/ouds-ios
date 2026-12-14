@@ -110,14 +110,14 @@ import SwiftUI
 ///     // The value with the code
 ///     @State private var pinCode: String = ""
 ///
-///     // By default, the PIN code input displays only 6 boxes
+///     // By default, the PIN code input displays four boxes
 ///     OUDSPinCodeInput($pinCode)
 ///
-///     // It can have also up 4 or 8 boxes, with an helper text
+///     // Select six or eight boxes explicitly, with optional helper text
 ///     OUDSPinCodeInput($pinCode, length: .eight, helperText: "Enter your 8 secret digits")
 ///
 ///     // The component can be used in error contexts
-///     OUDSPinCodeInput($pinCode, length: .six, status: .textualError(message: "The OTP code you entered is not correct"))
+///     OUDSPinCodeInput($pinCode, length: .six, status: .error(message: "The OTP code you entered is not correct"))
 ///
 ///     // The helper text and the error message can be localized or rich texts
 ///     OUDSPinCodeInput($pinCode, helperText: .localized("pin_helper", bundle: Bundle.module))
@@ -126,7 +126,7 @@ import SwiftUI
 ///                      helperText: .rich(AttributedString(markdown: "Enter the **one-time code** sent to your device")))
 ///     OUDSPinCodeInput($pinCode,
 ///                      // Manage in your side errors for init
-///                      status: .textualError(message: .rich(AttributedString(markdown: "The code is **not correct**"))))
+///                      status: .error(message: .rich(AttributedString(markdown: "The code is **not correct**"))))
 ///
 ///     // Show the written characters
 ///     OUDSPinCodeInput($pinCode, hiddenCharacters: false)
@@ -159,23 +159,22 @@ import SwiftUI
 @available(iOS 15, visionOS 1, *)
 public struct OUDSPinCodeInput: View {
 
-    // MARK: - Constants
+    // MARK: - Properties
+
+    @Binding private var value: String
+
+    let length: Length
+    let hiddenCharacters: Bool
+    let helperText: OUDSTextualContent?
+    let isOutlined: Bool
+    let status: Self.Status
+    let autofocus: Bool
 
     /// The symbol used to hide a written digit.
     public static let obfuscationCharacter = "●"
 
     /// The symbol used as a placeholder for a digit not yet filled.
     public static let placeholderCharacter = "-"
-
-    // MARK: - Properties
-
-    @Binding private var value: String
-    private let length: Length
-    private let hiddenCharacters: Bool
-    private let helperText: OUDSTextualContent?
-    private let isOutlined: Bool
-    private let status: Self.Status
-    private let autofocus: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.skeletonState) private var skeletonState
@@ -203,26 +202,14 @@ public struct OUDSPinCodeInput: View {
 
         /// The `error` status indicates that the user input does not meet validation rules or expected formatting.
         /// It provides a clear accessible error `message` positioned below the input.
-        /// This message must not be empty.
-        @available(*, deprecated, message: "Use case .textualError(message:OUDSTextualContent) instead. See MIGRATION.md v3.2.0.")
-        case error(message: String)
-
-        /// The `error` status indicates that the user input does not meet validation rules or expected formatting.
-        /// It provides a clear accessible error `message` positioned below the input.
-        /// This message must not be empty. The message can be a rich text.
-        @available(*, deprecated, message: "Use case .textualError(message:OUDSTextualContent) instead. See MIGRATION.md v3.2.0.")
-        case richError(message: AttributedString)
-
-        /// The `error` status indicates that the user input does not meet validation rules or expected formatting.
-        /// It provides a clear accessible error `message` positioned below the input.
         /// This message must not be empty. The message is an ``OUDSTextualContent``: raw, localized or rich text.
         ///
         /// ```swift
-        ///     OUDSPinCodeInput($pinCode, status: .textualError(message: .raw("The code is not correct")))
+        ///     OUDSPinCodeInput($pinCode, status: .error(message: .raw("The code is not correct")))
         /// ```
         ///
-        /// - Since: 3.2.0
-        case textualError(message: OUDSTextualContent) // TODO: v4 - When .error and .richError removed, rename from "textualError" to "error"
+        /// - Since: 4.0.0
+        case error(message: OUDSTextualContent)
 
         // MARK: Equatable
 
@@ -262,7 +249,7 @@ public struct OUDSPinCodeInput: View {
     ///
     /// - Parameters:
     ///   - value: A *binding* exposing the value written by the user when the last symbol has been put
-    ///   - length: The number of required symbols for the input, default set to *six*
+    ///   - length: The number of required symbols for the input, default set to *four*
     ///   - hiddenCharacters: Flag to hide or show the characters, by default set to `true`.
     ///   - helperText: A text to display below the PIN code input container, raw, localized or rich text, default set to *nil*
     ///   - isOutlined: If *true*, draw a thing stroke around the input, otherwise use a background to fill instead, default set to *false*
@@ -271,7 +258,7 @@ public struct OUDSPinCodeInput: View {
     ///
     /// - Since: 3.2.0
     public init(_ value: Binding<String>,
-                length: OUDSPinCodeInput.Length = .six, // TODO: v4 - Move to length of .four instead of .six (#1878)
+                length: OUDSPinCodeInput.Length = .four,
                 hiddenCharacters: Bool = true,
                 helperText: OUDSTextualContent? = nil,
                 isOutlined: Bool = false,
@@ -307,6 +294,7 @@ public struct OUDSPinCodeInput: View {
         }
         .frame(minHeight: theme.textInput.sizeMinHeight,
                alignment: .leading)
+        .componentDebugOverlay()
     }
 }
 
@@ -322,10 +310,6 @@ extension OUDSPinCodeInput.Status {
         case .enabled:
             nil
         case let .error(message):
-            .raw(message)
-        case let .richError(message):
-            .rich(message)
-        case let .textualError(message):
             message
         }
     }

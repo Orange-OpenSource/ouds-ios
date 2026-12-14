@@ -28,7 +28,7 @@ struct CircularProgressIndicatorView: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsUseMonochrome) private var useMonochrome
+    @Environment(\.coloredSurfaceMode) private var coloredSurfaceMode
 
     // MARK: Initializer
 
@@ -74,10 +74,11 @@ struct CircularProgressIndicatorView: View {
     /// The color used for the foreground arc. Falls back to the monochrome content color when the
     /// indicator is placed on an ``OUDSColoredSurface``.
     private var foregroundColor: Color {
-        if useMonochrome {
-            return theme.colors.contentDefault.color(for: colorScheme)
+        if coloredSurfaceMode?.useMonochrome(in: theme) == true {
+            theme.colors.contentDefault.color(for: colorScheme)
+        } else {
+            statusColor.color(for: colorScheme)
         }
-        return statusColor.color(for: colorScheme)
     }
 
     private var trackColor: Color {

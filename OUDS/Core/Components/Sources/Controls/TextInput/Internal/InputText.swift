@@ -71,7 +71,7 @@ struct InputText: View {
 
     private var labelColor: MultipleColorSemanticToken {
         switch status {
-        case .enabled, .error, .richError, .textualError, .readOnly, .loading:
+        case .enabled, .error, .readOnly, .loading:
             text.wrappedValue.isEmpty ? theme.colors.contentMuted : theme.colors.contentDefault
         case .disabled:
             theme.colors.actionDisabled
@@ -80,7 +80,7 @@ struct InputText: View {
 
     private var cursorColor: MultipleColorSemanticToken {
         switch status {
-        case .error, .richError, .textualError:
+        case .error:
             theme.colors.actionNegativePressed
         default:
             theme.colors.contentDefault
@@ -89,7 +89,7 @@ struct InputText: View {
 
     private var inputTextColor: MultipleColorSemanticToken {
         switch status {
-        case .enabled, .error, .richError, .textualError, .loading, .readOnly:
+        case .enabled, .error, .loading, .readOnly:
             theme.colors.contentDefault
         case .disabled:
             theme.colors.actionDisabled

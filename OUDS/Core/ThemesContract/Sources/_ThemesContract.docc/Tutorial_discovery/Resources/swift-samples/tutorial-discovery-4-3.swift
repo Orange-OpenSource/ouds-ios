@@ -16,9 +16,9 @@ struct ContentView: View {
     var body: some View {
         VStack {
             HStack {
-                OUDSTag(label: "Welcome")
-                OUDSTag(label: "OUDS")
-                OUDSTag(label: "Tutorial")
+                OUDSTag(label: "Welcome", appearance: .emphasized)
+                OUDSTag(label: "OUDS", appearance: .emphasized)
+                OUDSTag(label: "Tutorial", appearance: .emphasized)
             }
 
             OUDSRadioPicker(selection: $selectedGender,

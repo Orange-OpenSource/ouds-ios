@@ -28,6 +28,8 @@ public protocol CardComponentTokens { // TODO: #533 - Add name of components in 
 
     var borderRadiusDefault: BorderRadiusSemanticToken { get }
     var borderRadiusRounded: BorderRadiusSemanticToken { get }
+    var colorBgElevatedDisabled: MultipleColorSemanticToken { get }
+    var colorBgElevatedEnabled: MultipleColorSemanticToken { get }
 }
 
 // swiftlint:enable missing_docs

@@ -11,6 +11,57 @@ Some components can be used for **dialogs**.
 
 Dialogs components are UI elements that display information, system feedback or status changes.
 
+### Alert Banner
+
+@TabNavigator {
+    @Tab("Orange") {
+        ![An alert banner component in light and dark modes with Orange theme](component_alertBanner_Orange)
+    }
+    @Tab("Orange Compact") {
+        ![An alert banner component in light and dark modes with Orange Compact theme](component_alertBanner_OrangeCompact)
+    }
+    @Tab("Sosh") {
+        ![An alert banner component in light and dark modes with Sosh theme](component_alertBanner_Sosh)
+    }
+    @Tab("Wireframe") {
+        ![An alert banner component in light and dark modes with Wireframe theme](component_alertBanner_Wireframe)
+    }
+}
+
+``OUDSAlertBanner`` communicates important information, system states, or service updates. It supports multiple semantic statuses, alignment options, and actions.
+
+Pass an `OUDSAlertBanner.HorizontalAlignment` to `layout:` to choose between:
+
+- `.center`: Centers the label and supports an optional action link.
+- `.start`: Aligns the label and optional description to the leading edge. Supports a close button and an action link at the top trailing edge or below the text.
+
+With `.start`, use `alignment:` to set the `OUDSAlertBanner.VerticalAlignment` of the icon, text, and actions to `.top` (the default) or `.center`.
+
+```swift
+    // A horizontally centered banner with a positive status
+    OUDSAlertBanner(layout: .center(label: "Label", status: .positive))
+
+    // A horizontally centered banner with a negative status and an action link
+    OUDSAlertBanner(layout: .center(label: "Label",
+                                    status: .negative,
+                                    action: (label: "Action", onClick: { /* Do something */ })))
+
+    // A more complex alert banner for warning status with a description and a close action
+    // to dismiss the banner.
+    OUDSAlertBanner(layout: .start(label: "Warning",
+                                   status: .warning,
+                                   description: "Some details about the warning",
+                                   onClose: { /* Dismiss the banner */ }))
+
+    // Add an action link below the text and center the containers vertically
+    let actionLink = OUDSAlertBanner.ActionLink(text: "Action", position: .bottom) { /* Handle the action */ }
+
+    OUDSAlertBanner(layout: .start(label: "Label",
+                                   status: .info,
+                                   actionLink: actionLink,
+                                   alignment: .center))
+```
+
 ### Alert Message
 
 @TabNavigator {

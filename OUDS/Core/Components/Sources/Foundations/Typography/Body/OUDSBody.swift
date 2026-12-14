@@ -69,8 +69,9 @@ public struct OUDSBody: View {
     // MARK: - Properties
 
     private let text: String
-    private let size: Size
-    private let weight: Weight
+
+    let size: Size
+    let weight: Weight
 
     @Environment(\.theme) private var theme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
@@ -113,9 +114,9 @@ public struct OUDSBody: View {
     ///
     /// - Parameters:
     ///    - text: The text to display.
-    ///    - size: The body size, default set to `.medium`.
+    ///    - size: The body size, default set to `.large`.
     ///    - weight: The body weight, default set to `.default`.
-    public init(text: String, size: Size = .medium, weight: Weight = .default) { // TODO: v4 - Must be .large size instead of .medium (#1881)
+    public init(text: String, size: Size = .large, weight: Weight = .default) {
         self.text = text
         self.size = size
         self.weight = weight
@@ -127,12 +128,12 @@ public struct OUDSBody: View {
     ///    - key: A `LocalizedStringKey` used to look up the text in the given bundle.
     ///    - tableName: The name of the `.strings` file, or `nil` for the default.
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
-    ///    - size: The body size, default set to `.medium`.
+    ///    - size: The body size, default set to `.large`.
     ///    - weight: The body weight, default set to `.default`.
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
-                size: Size = .medium, // TODO: v4 - Must be .large size instead of .medium (#1881)
+                size: Size = .large,
                 weight: Weight = .default)
     {
         self.init(text: key.resolved(tableName: tableName, bundle: bundle), size: size, weight: weight)
@@ -142,8 +143,9 @@ public struct OUDSBody: View {
 
     public var body: some View {
         styledText
-            .foregroundColor(theme.colors.contentDefault)
+            .modifier(TypographyColorModifier())
             .frame(maxWidth: maxWidth.dimension(for: horizontalSizeClass ?? .regular), alignment: .leading)
+            .componentDebugOverlay()
     }
 
     /// Applies the correct typography modifier based on the requested size and weight combination.

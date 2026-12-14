@@ -46,6 +46,9 @@ open class OrangeThemeContainedTabsComponentTokensProvider: AllContainedTabsComp
     /// Provider of dimension semantic tokens to use for contained tabs dimensions
     public let dimensions: AllDimensionSemanticTokensProvider
 
+    /// Provider of elevation semantic tokens to use for contained tabs dimensions
+    public let elevations: AllElevationSemanticTokensProvider
+
     /// Provider of space semantic tokens to use for contained tabs spaces
     public let spaces: AllSpaceSemanticTokensProvider
 
@@ -59,11 +62,13 @@ open class OrangeThemeContainedTabsComponentTokensProvider: AllContainedTabsComp
     ///    - colors: Provider for color semantic tokens. If nil, uses ``OrangeThemeColorSemanticTokensProvider``.
     ///    - opacities: Provider for opacity semantic tokens. If nil, uses ``OrangeThemeOpacitySemanticTokensProvider``.
     ///    - dimensions: Provider for dimension semantic tokens. If nil, uses ``OrangeThemeDimensionSemanticTokensProvider``.
+    ///    - elevations: Provider for elevation semantic tokens. If nil, uses ``OrangeThemeElevationSemanticTokensProvider``.
     ///    - spaces: Provider for space semantic tokens. If nil, uses ``OrangeThemeSpaceSemanticTokensProvider``.
     public init(borders: AllBorderSemanticTokensProvider? = nil,
                 colors: AllColorSemanticTokensProvider? = nil,
                 opacities: AllOpacitySemanticTokensProvider? = nil,
                 dimensions: AllDimensionSemanticTokensProvider? = nil,
+                elevations: AllElevationSemanticTokensProvider? = nil,
                 spaces: AllSpaceSemanticTokensProvider? = nil)
     {
         OL.debug("Init of OrangeThemeContainedTabsComponentTokensProvider")
@@ -71,6 +76,7 @@ open class OrangeThemeContainedTabsComponentTokensProvider: AllContainedTabsComp
         self.colors = (colors ?? OrangeThemeColorSemanticTokensProvider())
         self.opacities = (opacities ?? OrangeThemeOpacitySemanticTokensProvider())
         self.dimensions = (dimensions ?? OrangeThemeDimensionSemanticTokensProvider())
+        self.elevations = (elevations ?? OrangeThemeElevationSemanticTokensProvider())
         self.spaces = (spaces ?? OrangeThemeSpaceSemanticTokensProvider(dimensions: self.dimensions))
         #if DEBUG
         Self.instanceCount++

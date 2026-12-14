@@ -14,62 +14,14 @@
 import OUDSTokensSemantic
 import SwiftUI
 
-// MARK: - Environment values for oudsUseMonochrome
-
-private struct ColoredSurfaceUseMonochromeKey: EnvironmentKey {
-
-    static let defaultValue = false
-}
-
 extension EnvironmentValues {
 
-    /// Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) needs to switch to monochrome.
-    public var oudsUseMonochrome: Bool { // TODO: v4 - Rename to useMonochrome
-        get {
-            self[ColoredSurfaceUseMonochromeKey.self]
-        }
-        set {
-            self[ColoredSurfaceUseMonochromeKey.self] = newValue
-        }
-    }
-}
+    /// Updated by the ``OUDSColoredSurface``, the value tells that component (or `View`) is on colored surface and
+    /// which mode is applied.
+    /// From this mode it is possible to get some properties to let component adjust its conten like the color applied on surface from token
+    /// or if monochrome must be used.
+    @Entry public var coloredSurfaceMode: OUDSColoredSurface.SurfaceColor?
 
-// MARK: - Environment values for oudsSurfaceColor
-
-private struct SurfaceColor: EnvironmentKey {
-
-    static let defaultValue = MultipleColorSemanticToken("")
-}
-
-extension EnvironmentValues {
-
-    /// Updated by the ``OUDSColoredSurface``, the value tells the color token of the surface
-    public var oudsSurfaceColor: MultipleColorSemanticToken {
-        get {
-            self[SurfaceColor.self]
-        }
-        set {
-            self[SurfaceColor.self] = newValue
-        }
-    }
-}
-
-// MARK: - Environment values for oudsOnColoredSurface
-
-private struct OnColoredSurfaceKey: EnvironmentKey {
-
-    static let defaultValue = false
-}
-
-extension EnvironmentValues {
-
-    /// Updated by the ``OUDSColoredSurface``, the value tells the component (or `View`)  is on a colored surface or not.
-    public var oudsOnColoredSurface: Bool {
-        get {
-            self[OnColoredSurfaceKey.self]
-        }
-        set {
-            self[OnColoredSurfaceKey.self] = newValue
-        }
-    }
+    /// The original `SwiftUI.ColorScheme`before to be modified by the ``OUDSColoredSurface`` if needed.
+    @Entry public var coloredSurfaceOriginalColorScheme: ColorScheme?
 }

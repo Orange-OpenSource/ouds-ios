@@ -97,7 +97,7 @@ struct PinCodeInputContainer: View {
     private var skeletonRow: some View {
         HStack(spacing: theme.pinCodeInput.spaceColumnGapDigitInput) {
             ForEach(0 ..< length.rawValue, id: \.self) { _ in
-                OUDSSkeleton(shape: RoundedRectangle(cornerRadius: borderRadius))
+                OUDSSkeleton(securityMargin: false, shape: RoundedRectangle(cornerRadius: borderRadius))
                     .frame(
                         minWidth: theme.pinCodeInput.sizeMinWidthDigitInput,
                         maxWidth: theme.pinCodeInput.sizeMaxWidthDigitInput,
@@ -171,7 +171,7 @@ struct PinCodeInputContainer: View {
     }
 
     private var borderRadius: BorderRadiusSemanticToken {
-        theme.tuning.hasRoundedTextInputs ? theme.textInput.borderRadiusRounded : theme.textInput.borderRadiusDefault
+        theme.tuning.hasRoundedInputs ? theme.textInput.borderRadiusRounded : theme.textInput.borderRadiusDefault
     }
 
     private func backgroundColor(focused: Bool) -> Color {
@@ -217,11 +217,7 @@ struct PinCodeInputContainer: View {
         case .enabled:
             ""
         case let .error(message):
-            ", " + message
-        case let .richError(richMessage):
-            ", " + String(richMessage.characters)
-        case let .textualError(textualContent):
-            ", " + textualContent.rawValue
+            ", " + message.rawValue
         }
         return groupLabel + errorDescription
     }

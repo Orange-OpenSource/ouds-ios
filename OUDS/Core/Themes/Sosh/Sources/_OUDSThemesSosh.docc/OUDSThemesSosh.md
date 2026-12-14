@@ -16,7 +16,7 @@ The Sosh theme is the theme dedicated to the Sosh brand only.
 
 <!-- NOTE: Do not forget to update tokens version -->
 ```
-🧬 Theme version: 2.8.0
+🧬 Theme version: 2.10.0
 ```
 
 This is the Sosh theme any Sosh product must use, and cannot be subclassed.
@@ -95,6 +95,10 @@ You cannot derivate the Sosh theme.
 
 ![A bullet list component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_bullet_list_Sosh.png)
 
+#### Card
+
+![A card component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_card_Sosh.png)
+
 ### Controls
 
 #### Checkboxes
@@ -161,6 +165,10 @@ You cannot derivate the Sosh theme.
 ![A text input component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_textInput_Sosh.png)
 
 ### Dialogs
+
+#### Alert banner
+
+![An alert banner component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_alertBanner_Sosh.png)
 
 #### Alert message
 
@@ -244,6 +252,9 @@ You cannot derivate the Sosh theme.
 #### List item
 
 @TabNavigator {
+    @Tab("Action") {
+        ![An action list item component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_action_list_item_Sosh.png)
+    }
     @Tab("Static") {
         ![A static list item component in light and dark modes with Sosh theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_static_list_item_Sosh.png)
     }

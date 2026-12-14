@@ -43,7 +43,7 @@ import SwiftUI
 /// - **enabled (by default)**: Default neutral appearance, whether empty or filled.
 /// It allows users to click, focus, and type freely without restrictions.
 ///
-/// - **error**: The `error` status (`textualError(message:)`) indicates that the user input does not meet validation rules or
+/// - **error**: The `error(message:)` status indicates that the user input does not meet validation rules or
 /// expected formatting. It provides immediate visual feedback, typically through a red border,
 /// an error icon, and a clear, accessible error message positioned below the text area. The error message replaces the helper text.
 ///
@@ -121,7 +121,7 @@ import SwiftUI
 /// ## Rich text
 ///
 /// Rich text can be used for error and helper texts.
-/// The helper text (`HelperText.textual(_:)`) and the error message (`Status.textualError(message:)`) are ``OUDSTextualContent`` values:
+/// The helper text (`HelperText.textual(_:)`) and the error message (`Status.error(message:)`) are ``OUDSTextualContent`` values:
 /// a raw `String` (a string literal is enough), a localized string with `.localized(_:tableName:bundle:)` or a rich text with `.rich(_:)`
 /// and an `AttributedString`.
 ///
@@ -167,7 +167,7 @@ import SwiftUI
 ///     OUDSTextArea(label: "Comments", text: $text, placeholder: "Placeholder", helperLink: helperLink)
 ///
 ///     // With error status
-///     OUDSTextArea(label: "Comments", text: $text, status: .textualError(message: "This field can't be empty."))
+///     OUDSTextArea(label: "Comments", text: $text, status: .error(message: "This field can't be empty."))
 ///
 ///     // Outlined style
 ///     OUDSTextArea(label: "Comments", text: $text, isOutlined: true)
@@ -223,13 +223,13 @@ public struct OUDSTextArea: View {
     ///
     /// ```swift
     ///     // Raw text error
-    ///     OUDSTextArea(label: "Comments", text: $text, status: .textualError(message: "This field can't be empty."))
+    ///     OUDSTextArea(label: "Comments", text: $text, status: .error(message: "This field can't be empty."))
     ///
     ///     // Localized text error
-    ///     OUDSTextArea(label: "Comments", text: $text, status: .textualError(message: .localized("comments_error", bundle: Bundle.module)))
+    ///     OUDSTextArea(label: "Comments", text: $text, status: .error(message: .localized("comments_error", bundle: Bundle.module)))
     ///
     ///     // Rich text error
-    ///     OUDSTextArea(label: "Comments", text: $text, status: .textualError(message: .rich(AttributedString(markdown: "This field **must be defined**."))))
+    ///     OUDSTextArea(label: "Comments", text: $text, status: .error(message: .rich(AttributedString(markdown: "This field **must be defined**."))))
     ///     // Manage parsing of AttributedString on your side
     /// ```
     ///
@@ -241,23 +241,10 @@ public struct OUDSTextArea: View {
         /// The `error` status indicates that the user input does not meet validation rules or expected formatting.
         /// It provides immediate visual feedback, typically through a red border, an error icon, and a clear,
         /// accessible error `message` positioned below the text area.
-        @available(*, deprecated, message: "Use case .textualError(message:OUDSTextualContent) instead. See MIGRATION.md v3.2.0.")
-        case error(message: String)
-
-        /// The `error` status indicates that the user input does not meet validation rules or expected formatting.
-        /// It provides immediate visual feedback, typically through a red border, an error icon, and a clear,
-        /// accessible error `message` positioned below the text area.
-        /// The error message can be rich text.
-        @available(*, deprecated, message: "Use case .textualError(message:OUDSTextualContent) instead. See MIGRATION.md v3.2.0.")
-        case richError(message: AttributedString)
-
-        /// The `error` status indicates that the user input does not meet validation rules or expected formatting.
-        /// It provides immediate visual feedback, typically through a red border, an error icon, and a clear,
-        /// accessible error `message` positioned below the text area.
         /// The error message is an ``OUDSTextualContent``: raw, localized or rich text.
         ///
-        /// - Since: 3.2.0
-        case textualError(message: OUDSTextualContent) // TODO: v4 - When .error and .richError removed, rename from "textualError" to "error"
+        /// - Since: 4.0.0
+        case error(message: OUDSTextualContent)
 
         /// The `loading` state indicates that the system is processing or retrieving data related to the
         /// text entered. A circular progress indicator appears to inform the user that an action is in progress.
@@ -317,18 +304,10 @@ public struct OUDSTextArea: View {
     ///
     /// - Since: 1.4.0
     @frozen public enum HelperText {
-        /// A plain helper string defined by the caller.
-        @available(*, deprecated, message: "Use case .textual(_:OUDSTextualContent) with `.raw(_:)` instead. See MIGRATION.md v3.2.0.")
-        case plain(String)
-
-        /// A rich helper text defined by the caller.
-        @available(*, deprecated, message: "Use case .textual(_:OUDSTextualContent) with `.rich(_:)` instead. See MIGRATION.md v3.2.0.")
-        case rich(AttributedString)
-
         /// A helper text defined by the caller, which can be a raw string, a localized string or a rich text.
         ///
         /// - Since: 3.2.0
-        case textual(_: OUDSTextualContent) // TODO: v4 - When .plain and .rich removed, consider keeping "textual" or renaming
+        case textual(_: OUDSTextualContent)
 
         /// The **maximum number of characters** allowed in the text area.
         /// The component automatically computes and displays the number of characters remaining
@@ -342,7 +321,7 @@ public struct OUDSTextArea: View {
             switch self {
             case .charactersMaxCount:
                 String(format: "core_textArea_charactersRemaining".localized(), remainingCount)
-            case .plain, .rich, .textual:
+            case .textual:
                 textualContent?.rawValue ?? ""
             }
         }
@@ -350,10 +329,6 @@ public struct OUDSTextArea: View {
         /// The helper text as an ``OUDSTextualContent`` whatever the case used (`nil` for `.charactersMaxCount`)
         var textualContent: OUDSTextualContent? {
             switch self {
-            case let .plain(string):
-                .raw(string)
-            case let .rich(attributedString):
-                .rich(attributedString)
             case let .textual(content):
                 content
             case .charactersMaxCount:
@@ -541,6 +516,7 @@ public struct OUDSTextArea: View {
                minHeight: theme.textArea.sizeMinHeightInput,
                alignment: .leading)
         .skeleton()
+        .componentDebugOverlay()
     }
 }
 
@@ -554,10 +530,6 @@ extension OUDSTextArea.Status {
     var errorMessage: OUDSTextualContent? {
         switch self {
         case let .error(message):
-            .raw(message)
-        case let .richError(message):
-            .rich(message)
-        case let .textualError(message):
             message
         case .enabled, .loading, .readOnly, .disabled:
             nil

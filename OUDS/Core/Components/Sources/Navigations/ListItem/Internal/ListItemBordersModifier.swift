@@ -27,7 +27,7 @@ struct ListItemBordersModifier: ViewModifier {
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isEdgeToEdge) private var edgeToEdge
-    @Environment(\.oudsListItemContentStyle) private var style
+    @Environment(\.listItemContentStyle) private var style
 
     // MARK: Body
 
@@ -50,7 +50,7 @@ struct ListItemBordersModifier: ViewModifier {
     private var roundedCorners: Bool {
         switch style {
         case .card:
-            theme.tuning.hasRoundedListItems
+            theme.tuning.hasRoundedCardItems
         case .item:
             false
         }
