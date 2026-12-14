@@ -31,12 +31,14 @@ struct TextAreaContainer: View {
     let excessCount: Int
     let status: OUDSTextArea.Status
     let isOutlined: Bool
+    let minLinesNumber: Int
     let constrainedMaxHeight: Bool
     let accessibilityHint: String?
+    let bottomAction: AnyView?
+    let showExtraTrailingSpace: Bool
 
     @State private var hover: Bool = false
     @FocusState private var focused: Bool
-
     @Environment(\.theme) private var theme
 
     // MARK: - Body
@@ -44,43 +46,50 @@ struct TextAreaContainer: View {
     // swiftlint:disable accessibility_trait_for_button
     // Not a button; a11y trait for text editor defined elsewhere
     var body: some View {
-        HStack(alignment: .top, spacing: theme.textInput.spaceColumnGapDefault) {
-            // Main content: label + text editor
-            VStack(alignment: .leading, spacing: theme.textInput.spaceRowGapLabelInput) {
-                // Label is always at the top in small typography — same pattern as OUDSTextInput.
-                TextAreaLabelContainer(label: label,
-                                       isSmallLabel: isSmallLabel,
-                                       status: status,
-                                       interactionState: interactionState,
-                                       isOverLimit: isOverLimit)
+        VStack(spacing: 0) {
+            HStack(alignment: .top, spacing: theme.textInput.spaceColumnGapDefault) {
+                // Main content: label + text editor
+                VStack(alignment: .leading, spacing: theme.textInput.spaceRowGapLabelInput) {
+                    // Label is always at the top in small typography — same pattern as OUDSTextInput.
+                    TextAreaLabelContainer(label: label,
+                                           isSmallLabel: isSmallLabel,
+                                           status: status,
+                                           interactionState: interactionState,
+                                           isOverLimit: isOverLimit)
 
-                TextAreaInputText(placeholder: placeholder ?? "",
-                                  text: text,
-                                  status: status,
-                                  constrainedMaxHeight: constrainedMaxHeight)
-                    .frame(minHeight: theme.textArea.sizeMinHeightInput)
-                    .focused($focused)
-                    .allowsHitTesting(status != .readOnly && status != .disabled)
-                    .onTapGesture {
-                        guard status != .readOnly, status != .disabled else { return }
-                        focused = true
-                    }
+                    TextAreaInputText(placeholder: placeholder ?? "",
+                                      text: text,
+                                      status: status,
+                                      minLinesNumber: minLinesNumber,
+                                      constrainedMaxHeight: constrainedMaxHeight)
+                        .focused($focused)
+                        .allowsHitTesting(status != .readOnly && status != .disabled)
+                        .onTapGesture {
+                            guard status != .readOnly, status != .disabled else { return }
+                            focused = true
+                        }
+                }
+                .accessibilityLabel(accessibilityLabel)
+                .accessibilityValue(accessibilityValue)
+                .accessibilityHint(accessibilityHint ?? "")
+
+                // Trailing indicator: error icon or loading spinner.
+                // The top of the container is aligned with the top of the main content
+                TextAreaTrailingContainer(status: status,
+                                          interactionState: interactionState,
+                                          isOverLimit: isOverLimit,
+                                          isSmallLabel: isSmallLabel,
+                                          showExtraTrailingSpace: showExtraTrailingSpace)
             }
-            .accessibilityLabel(accessibilityLabel)
-            .accessibilityValue(accessibilityValue)
-            .accessibilityHint(accessibilityHint ?? "")
+            .padding(.top, paddingTop)
+            .padding(.bottom, paddingBottom)
+            .padding(.leading, theme.textInput.spacePaddingInlineDefault)
+            .padding(.trailing, theme.textInput.spacePaddingInlineLeadingTrailingAction)
 
-            // Trailing indicator: error icon or loading spinner.
-            // The top of the container is aligned with the top of the main content
-            TextAreaTrailingContainer(status: status,
-                                      interactionState: interactionState,
-                                      isOverLimit: isOverLimit,
-                                      isSmallLabel: isSmallLabel)
+            if let bottomAction {
+                bottomAction
+            }
         }
-        .padding(.top, paddingTop)
-        .padding(.bottom, paddingBottom)
-        .padding(.leading, theme.textInput.spacePaddingInlineDefault)
-        .padding(.trailing, theme.textInput.spacePaddingInlineLeadingTrailingAction)
         .modifier(TextAreaBackgroundModifier(status: status,
                                              interactionState: interactionState,
                                              isOverLimit: isOverLimit,
@@ -90,7 +99,7 @@ struct TextAreaContainer: View {
                                          isOverLimit: isOverLimit,
                                          isOutlined: isOutlined))
         #if !os(watchOS) && !os(tvOS)
-            .onHover { hover = $0 }
+        .onHover { hover = $0 }
         #endif
         // swiftlint:enable accessibility_trait_for_button
     }
@@ -102,7 +111,11 @@ struct TextAreaContainer: View {
     }
 
     private var paddingBottom: CGFloat {
-        isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
+        if bottomAction == nil {
+            isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
+        } else {
+            theme.spaces.fixedNone
+        }
     }
 
     private var interactionState: TextAreaInteractionState {

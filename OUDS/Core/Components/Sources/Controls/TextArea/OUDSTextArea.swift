@@ -391,7 +391,7 @@ public struct OUDSTextArea: View {
                 helperLink: Self.Helperlink? = nil,
                 isOutlined: Bool = false,
                 constrainedMaxWidth: Bool = false,
-                constrainedMaxHeight: Bool = false,
+                constrainedMaxHeight: Bool = true,
                 status: Self.Status = .enabled)
     {
         self.label = label
@@ -449,92 +449,20 @@ public struct OUDSTextArea: View {
 
     // swiftlint:enable function_default_parameter_at_end
 
-    // MARK: - Over-limit helpers
-
-    /// `true` when `helperText` is `.charactersMaxCount` and the current text exceeds the limit.
-    private var isOverLimit: Bool {
-        Self.textDoesExceedLimit(text.wrappedValue, helperText: helperText)
-    }
-
-    @inlinable static func textDoesExceedLimit(_ text: String, helperText: HelperText?) -> Bool {
-        guard case let .charactersMaxCount(limit) = helperText else { return false }
-        return text.count > Int(limit)
-    }
-
-    /// The number of characters beyond the limit, or 0 when within bounds.
-    private var excessCount: Int {
-        Self.textExceedingCount(text.wrappedValue, helperText: helperText)
-    }
-
-    @inlinable static func textExceedingCount(_ text: String, helperText: HelperText?) -> Int {
-        guard case let .charactersMaxCount(limit) = helperText else { return 0 }
-        return max(0, text.count - Int(limit))
-    }
-
-    /// How many characters the user can still type before hitting the limit.
-    /// Returns 0 when at or beyond the limit.
-    private var remainingCount: Int {
-        Self.textRemainingCount(text.wrappedValue, helperText: helperText)
-    }
-
-    @inlinable static func textRemainingCount(_ text: String, helperText: HelperText?) -> Int {
-        guard case let .charactersMaxCount(maxLength) = helperText else { return 0 }
-        return max(0, Int(maxLength) - text.count)
-    }
-
     // MARK: Body
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-            VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                TextAreaContainer(label: label,
-                                  text: text,
-                                  placeholder: placeholder,
-                                  isOverLimit: isOverLimit,
-                                  excessCount: excessCount,
-                                  status: status,
-                                  isOutlined: isOutlined,
-                                  constrainedMaxHeight: constrainedMaxHeight,
-                                  accessibilityHint: helperText?.accessibilityDescription(remainingCount: remainingCount))
-
-                TextAreaHelperErrorTextContainer(helperText: helperText,
-                                                 status: status,
-                                                 isOverLimit: isOverLimit,
-                                                 excessCount: excessCount,
-                                                 remainingCount: remainingCount)
-                    .accessibilityHidden(true)
-            }
-            .accessibilityElement(children: .contain)
-
-            if let helperLink, !helperLink.text.isEmpty {
-                OUDSLink(text: helperLink.text, size: .small, action: helperLink.action)
-                    .padding(.horizontal, theme.textInput.spacePaddingInlineDefault)
-            }
-        }
-        .frame(minWidth: theme.textInput.sizeMinWidth,
-               maxWidth: constrainedMaxWidth ? theme.textArea.sizeMaxWidth : .infinity,
-               minHeight: theme.textArea.sizeMinHeightInput,
-               alignment: .leading)
-        .skeleton()
-        .componentDebugOverlay()
+        TextArea(label: label,
+                 text: text,
+                 placeholder: placeholder,
+                 helperText: helperText,
+                 helperLink: helperLink,
+                 isOutlined: isOutlined,
+                 constrainedMaxWidth: constrainedMaxWidth,
+                 constrainedMaxHeight: constrainedMaxHeight,
+                 minLinesNumber: 3,
+                 showExtraTrailingSpace: true,
+                 status: status)
     }
 }
-
-// MARK: - Status helpers
-
-// swiftlint:disable no_grouping_extension
-@available(iOS 15, macOS 13, visionOS 1, *)
-extension OUDSTextArea.Status {
-
-    /// The error message as an ``OUDSTextualContent``, whatever the case used (`nil` if not an error status)
-    var errorMessage: OUDSTextualContent? {
-        switch self {
-        case let .error(message):
-            message
-        case .enabled, .loading, .readOnly, .disabled:
-            nil
-        }
-    }
-}
-// swiftlint:enable no_grouping_extension
 #endif

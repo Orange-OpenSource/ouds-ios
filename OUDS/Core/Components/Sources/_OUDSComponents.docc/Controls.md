@@ -9,6 +9,28 @@ Some components can be used for **controls** and **inputs**.
 
 ## Overview
 
+### Chat input
+
+@TabNavigator {
+    @Tab("Orange") {
+        ![A checkbox component in light and dark modes with Orange theme](component_checkbox_Orange)
+    }
+    @Tab("Orange Compact") {
+        ![A checkbox component in light and dark modes with Orange Compact theme](component_checkbox_OrangeCompact)
+    }
+    @Tab("Sosh") {
+        ![A checkbox component in light and dark modes with Sosh theme](component_checkbox_Sosh)
+    }
+    @Tab("Wireframe") {
+        ![A checkbox component in light and dark modes with Wireframe theme](component_checkbox_Wireframe)
+    }
+}
+
+The ``OUDSChatInput`` control is a placeholder for a future chat input component.
+It currently displays no content and does not provide text entry or message submission.
+
+Its design, behavior, accessibility, and usage documentation still need to be defined and implemented.
+
 ### Checkboxes
 
 #### Checkbox (only)
