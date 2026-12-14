@@ -152,10 +152,6 @@ extension OUDSTextArea.Status {
     var errorMessage: OUDSTextualContent? {
         switch self {
         case let .error(message):
-            .raw(message)
-        case let .richError(message):
-            .rich(message)
-        case let .textualError(message):
             message
         case .enabled, .loading, .readOnly, .disabled:
             nil

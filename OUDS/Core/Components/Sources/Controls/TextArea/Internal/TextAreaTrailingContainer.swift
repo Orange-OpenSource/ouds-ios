@@ -100,7 +100,7 @@ struct TextAreaTrailingContainer: View {
 
     private var hasIndicator: Bool {
         switch status {
-        case .error, .richError, .textualError, .loading:
+        case .error, .loading:
             true
         default:
             isOverLimit

@@ -11,25 +11,29 @@ Some components can be used for **controls** and **inputs**.
 
 ### Chat input
 
-@TabNavigator {
-    @Tab("Orange") {
-        ![A checkbox component in light and dark modes with Orange theme](component_checkbox_Orange)
-    }
-    @Tab("Orange Compact") {
-        ![A checkbox component in light and dark modes with Orange Compact theme](component_checkbox_OrangeCompact)
-    }
-    @Tab("Sosh") {
-        ![A checkbox component in light and dark modes with Sosh theme](component_checkbox_Sosh)
-    }
-    @Tab("Wireframe") {
-        ![A checkbox component in light and dark modes with Wireframe theme](component_checkbox_Wireframe)
-    }
+``OUDSChatInput`` is a multiline message composer based on ``OUDSTextArea``. It keeps the text area's label, placeholder, helper text, helper link, validation statuses, and outlined style, then adds a send button and optional app-specific icon actions.
+
+The input shows at least two lines. The label-based initializer keeps a compact fixed height by default; set `constrainedMaxHeight` to `false` to let it grow before scrolling. The localized-label initializer currently defaults `constrainedMaxHeight` to `false`, so pass `true` explicitly when you need the same compact layout.
+
+The send button calls the `sandAction` closure. The component does not send the message or clear the bound text automatically. In `.readOnly` and `.disabled` statuses, both the send button and additional action buttons are disabled. The localized-label initializer does not currently accept additional action buttons.
+
+```swift
+@State var message = ""
+
+OUDSChatInput(label: "Message",
+              text: $message,
+              placeholder: "Write a message",
+              bottomIconButton: [
+                  OUDSChatInput.BottomIconButton(image: OUDSImage(name: "functional-actions-attachment")) {
+                      addAttachment()
+                  }
+              ]) {
+    sendMessage(message)
+    message = ""
 }
+```
 
-The ``OUDSChatInput`` control is a placeholder for a future chat input component.
-It currently displays no content and does not provide text entry or message submission.
-
-Its design, behavior, accessibility, and usage documentation still need to be defined and implemented.
+Use ``OUDSTextArea`` when a form field is needed without a send button or chat-specific actions. See its documentation for helper text variants, character counts, and helper links.
 
 ### Checkboxes
 

@@ -20,165 +20,48 @@ import SwiftUI
 
 // swiftlint:disable file_length
 
-/// Text area is a UI element that allows to type, edit, or select longer blocks of textual data, such as comments, messages or descriptions;
-/// by expanding vertically and offering more space to input text.
-/// It provides a visual and interactive affordance for multiline text entry while supporting labels, placeholders, descriptions, and validation feedback.
+/// A multiline composer for drafting and sending chat messages.
 ///
-/// ## Layout
+/// `OUDSChatInput` uses the text-entry behavior of ``OUDSTextArea`` and adds a send button
+/// and optional action buttons below the editing area. The component calls the supplied
+/// `sandAction` closure when the send button is tapped; it does not clear the text, validate
+/// the message, or send it to a service. Implement those behaviors in the closure.
 ///
-/// Text area is based on several configurable UI elements:
+/// The input displays at least two lines. With the label-based initializer,
+/// `constrainedMaxHeight` defaults to `true`, so the composer stays at its minimum height
+/// and scrolls when the text overflows. Set it to `false` to let it grow up to the theme's
+/// maximum text-area height before scrolling. The localized-label initializer currently
+/// defaults this parameter to `false`; pass `true` explicitly for the same compact layout.
 ///
-/// - **label**: It is used to describe the purpose of the text area.
-/// In some UI contexts, especially when space is limited or when the text area is part of a compact layout, the label can be hidden.
-/// However, hiding the label should only be done if the purpose remains clear thanks to a placeholder or contextual icon
-/// and if the label is still accessible to screen readers.
-/// Hiding a label is a design choice that must balance visual simplicity and clarity of intent, without compromising inclusiveness or form guidance.
+/// The label, placeholder, helper text, helper link, outlined appearance, width constraint,
+/// and enabled, loading, error, read-only, and disabled statuses follow ``OUDSTextArea``.
+/// In read-only and disabled statuses, the send and optional action buttons are disabled too.
+/// An error message replaces the helper text.
 ///
-/// - **placeholder**: If the text of the text area is empty a placeholder provides a hint or guidance inside the field to suggest expected input.
+/// ## Additional action buttons
 ///
-/// ## Status
+/// Pass `BottomIconButton` values to `bottomIconButton` to show app-specific actions before
+/// the send button, such as adding an attachment. The buttons appear in the order provided.
+/// This parameter is available on the label-based initializer; the localized-label
+/// initializer does not currently expose it.
 ///
-/// Five status are proposed for all layouts:
-///
-/// - **enabled (by default)**: Default neutral appearance, whether empty or filled.
-/// It allows users to click, focus, and type freely without restrictions.
-///
-/// - **error**: The `error` status (`textualError(message:)`) indicates that the user input does not meet validation rules or
-/// expected formatting. It provides immediate visual feedback, typically through a red border,
-/// an error icon, and a clear, accessible error message positioned below the text area. The error message replaces the helper text.
-///
-/// - **loading**: The `loading` state indicates that the system is processing or retrieving data
-/// related to the text entered. A progress indicator appears to inform the user that an action is in progress.
-/// The field remains editable while loading.
-///
-/// - **readOnly**: The `readOnly` status lets the text visible but not editable.
-///
-/// - **disabled**: In `disabled` status, the field is non-interactive and grayed out to indicate it cannot be changed.
-/// Note the SwiftUI `View.disabled()` is ignored.
-///
-/// ## Helpers
-///
-/// - **Helper text (plain)**: A supporting text conveys additional information about the text area,
-/// such as how it will be used. It should ideally only take up a single line, though may wrap
-/// to multiple lines if required, and be either persistently visible or visible only on focus.
-///
-/// - **Helper text (characters max count)**: Uses an internal message displaying the count of remaining characters depending to the given value.
-/// This is a specific iOS library feature with 1.4.0
-///
-/// - **Helper link**: If the helper text is not sufficient, it's possible to offer the user
-/// an additional help link (the link can be external or open a modal).
-///
-/// ## Accessibility considerations
-///
-/// By default no haptics are done by the component.
-/// However you should think about cases where you will have to make the devices vibrate.
-/// You can refer to the [Human Interface Guidelines of Apple](https://developer.apple.com/design/human-interface-guidelines/playing-haptics).
-///
-/// ## Mandatory field indication
-///
-/// If all fields are mandatory (several fields present): display the message "All fields are mandatory" at the top of your form.
-/// Do not use an asterisk at the end of each field label, nor the word "mandatory."
-///
-/// If not all fields are mandatory (several fields present): display the message "All fields marked with an \* are mandatory" at the top of your form.
-/// Use an asterisk (\*) at the end of each mandatory field label, and ensures this is well vocalized.
-///
-/// UI rendering of the asterisk must be done with *bold font weight* and *negative content color* (red on light backgrounds).
-///
-/// Use the mention "(optional)" at the end of each optional field label. Note that this rule is not systematic, it remains an option, to be used if needed.
-///
-/// If there is only one field in the form, or if the mandatory nature is obvious,
-/// no mention is necessary since the fields are essential to the form's functionality.
-///
-/// ## Outlined style
-///
-/// By **default**, the text area uses a subtle background fill and a bottom border only, creating a softer and more contained look.
-///
-/// When **outlined**, the text area uses a transparent background and a visible stroke on all four sides.
-/// This style may be appropriate for contexts where inputs need to feel lightweight and unobtrusive,
-/// for example inside a card, a dialog, or a filtering panel.
+/// ## Example
 ///
 /// ```swift
-///     // An outlined text area
-///     OUDSTextArea(label: "Comments", text: $text, isOutlined: true)
+/// @State var message = ""
+///
+/// OUDSChatInput(label: "Message",
+///               text: $message,
+///               placeholder: "Write a message") {
+///     sendMessage(message)
+/// }
 /// ```
 ///
-/// ## Fixed height
-///
-/// By **default**, the text area grows vertically as the user types, up to a maximum height defined by the
-/// design system (token `sizeMaxHeightInput`). Once that height is reached, the content becomes scrollable.
-///
-/// When `constrainedMaxHeight` is set to `true`, the maximum height is capped to the **minimum** height
-/// (token `sizeMinHeightInput`), keeping the component at a fixed, compact size at all times.
-/// The content is immediately scrollable from the first overflow line.
-///
-/// This is useful in dense layouts — forms, filter panels, chat composers — where vertical space is at a premium.
-///
-/// ```swift
-///     // Height is fixed to the minimum (no vertical growth)
-///     OUDSTextArea(label: "Comments", text: $text, constrainedMaxHeight: true)
-/// ```
-///
-/// ## Rich text
-///
-/// Rich text can be used for error and helper texts.
-/// The helper text (`HelperText.textual(_:)`) and the error message (`Status.textualError(message:)`) are ``OUDSTextualContent`` values:
-/// a raw `String` (a string literal is enough), a localized string with `.localized(_:tableName:bundle:)` or a rich text with `.rich(_:)`
-/// and an `AttributedString`.
-///
-/// Strong text can be used sparingly to highlight key information within the content.
-/// No other text styles should be used.
-/// Underlined text must not be applied manually (e.g. in error message), as it is commonly associated with hyperlinks and may mislead users.
-///
-/// ## Code samples
-///
-/// ```swift
-///     // The text to display and edit
-///     @State var text: String = ""
-///
-///     // Empty text and no placeholder
-///     OUDSTextArea(label: "Comments", text: $text)
-///
-///     // Empty text with placeholder
-///     OUDSTextArea(label: "Comments", text: $text, placeholder: "Describe your issue in detail")
-///
-///     // With a helper text, raw, localized or rich
-///     OUDSTextArea(label: "Comments",
-///                  text: $text,
-///                  placeholder: "Describe your issue in detail",
-///                  helperText: .textual("Maximum 500 characters."))
-///     OUDSTextArea(label: "Comments", text: $text, helperText: .textual(.localized("comments_helper", bundle: Bundle.module)))
-///     OUDSTextArea(label: "Comments",
-///                  text: $text,
-///                  helperText: .textual(.rich(AttributedString(markdown: "Maximum **500** characters.")))) // Manage in your side errors for init
-///
-///     // With a maximum character count — the component shows "X characters remaining" (bold)
-///     // and switches to an error style when exceeded.
-///     OUDSTextArea(label: "Comments",
-///                  text: $text,
-///                  helperText: .charactersMaxCount(500))
-///
-///     // With helper link
-///     @Environment(\.openURL) private var openUrl
-///
-///     let helperLink = OUDSTextArea.Helperlink(text: "Helper Link") {
-///        openUrl.callAsFunction(url)
-///     }
-///
-///     OUDSTextArea(label: "Comments", text: $text, placeholder: "Placeholder", helperLink: helperLink)
-///
-///     // With error status
-///     OUDSTextArea(label: "Comments", text: $text, status: .textualError(message: "This field can't be empty."))
-///
-///     // Outlined style
-///     OUDSTextArea(label: "Comments", text: $text, isOutlined: true)
-///
-///     // Fixed height — no vertical growth
-///     OUDSTextArea(label: "Comments", text: $text, constrainedMaxHeight: true)
-/// ```
+/// For helper text, character counts, helper links, and error messages, see ``OUDSTextArea``.
 ///
 /// ## Design documentation
 ///
-/// [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-text-area)
+/// [unified-design-system.orange.com](https://r.orange.fr/r/S-ouds-doc-chat-input)
 ///
 /// ## Themes rendering
 ///
@@ -198,7 +81,7 @@ import SwiftUI
 ///
 /// ![A text area component in light and dark modes with Wireframe theme](component_textArea_Wireframe)
 ///
-/// - Version: 1.2.1 (Figma component design version)
+/// - Version: 1.0.0 (Figma component design version
 /// - Since: 1.4.0
 @available(iOS 15, macOS 13, visionOS 1, *)
 public struct OUDSChatInput: View {
@@ -219,11 +102,17 @@ public struct OUDSChatInput: View {
 
     @Environment(\.theme) private var theme
 
+    /// An app-specific icon action displayed below the chat input, before the send button.
     public struct BottomIconButton: View {
         let image: OUDSImage
         let action: () -> Void
         let id: UUID
 
+        /// Creates an additional chat input action.
+        ///
+        /// - Parameters:
+        ///   - image: The icon displayed for the action.
+        ///   - action: The closure called when the button is tapped.
         public init(image: OUDSImage, action: @escaping () -> Void) {
             self.image = image
             self.action = action
@@ -237,32 +126,29 @@ public struct OUDSChatInput: View {
 
     // MARK: - Initializers
 
-    /// Creates a text area.
+    /// Creates a chat input with a string label.
     ///
     /// ```swift
-    ///     OUDSTextArea(label: "Comments", text: $text)
+    ///     OUDSChatInput(label: "Message", text: $message) { sendMessage(message) }
     /// ```
     ///
     /// - Parameters:
-    ///    - label: The label displayed above the text area. It describes the purpose of the input
-    ///    - text: The text to display and edit
-    ///    - placeholder: The text displayed when the text area is empty, by default is *nil*
-    ///    - helperText: An optional helper text displayed below the text area. Use `.plain(_:)` for
-    ///      arbitrary copy or `.charactersMaxCount(_:)` to show a bold character count. By default
-    ///      is *nil*. Ignored when `status` is `.error`.
-    ///    - helperLink: An optional helper link displayed below the helper text, by default is *nil*
-    ///    - bottomIconButton: The [``BottomIconButton``] displayed at the bottom of the chat input
-    ///     for additional customizable options. These actions are limited to three.
-    ///    - isOutlined: When `true`, the text area uses a transparent background and a full-perimeter
-    ///      border. When `false` (default), a subtle background fill and a bottom border only are used.
-    ///    - constrainedMaxWidth: When `true`, the width is constrained to a maximum value defined by the design system.
-    ///      When `false`, no specific width constraint is applied, allowing the component to size itself or follow external
-    ///      modifier. Defaults to `false`.
-    ///    - constrainedMaxHeight: When `true`, the maximum height is capped to the minimum height token (`sizeMinHeightInput`),
-    ///      keeping the component at a fixed compact size. The content becomes immediately scrollable on overflow.
-    ///      When `false` (default), the component grows up to `sizeMaxHeightInput` before scrolling.
-    ///    - status: The current status of the text area, by default to set *enabled*
-    ///    - sandAction: The  action called when sand button is clicked
+    ///    - label: The label displayed above the composer.
+    ///    - text: The message being composed.
+    ///    - placeholder: A hint displayed when `text` is empty. Defaults to `nil`.
+    ///    - helperText: Optional supporting text or character limit, displayed below the composer.
+    ///      An error status replaces it. Defaults to `nil`.
+    ///    - helperLink: Optional link displayed below the helper text. Defaults to `nil`.
+    ///    - bottomIconButton: Optional app-specific actions displayed before the send button.
+    ///    - isOutlined: When `true`, draws a full border on a transparent background. Defaults to `false`.
+    ///    - constrainedMaxWidth: When `true`, limits the width to the theme's maximum text-area width.
+    ///      Defaults to `false`.
+    ///    - constrainedMaxHeight: When `true`, keeps the composer at its minimum height and scrolls
+    ///      overflowing text. When `false`, it grows up to the theme's maximum text-area height.
+    ///      Defaults to `true` for this initializer.
+    ///    - status: The composer status. Defaults to `.enabled`.
+    ///    - sandAction: The closure called when the send button is tapped. It is responsible for
+    ///      handling and, if needed, clearing the composed message.
     public init(label: String,
                 text: Binding<String>,
                 placeholder: String? = nil,
@@ -289,25 +175,31 @@ public struct OUDSChatInput: View {
     }
 
     // swiftlint:disable function_default_parameter_at_end
-    /// Creates a text area with a localized label, looking up the key in the given bundle.
+    /// Creates a chat input with a localized label, looking up the key in the given bundle.
     ///
     /// ```swift
-    ///     OUDSTextArea(LocalizedStringKey("comments_label"), bundle: Bundle.module, text: $text)
+    ///     OUDSChatInput(LocalizedStringKey("chat_input_label"), bundle: Bundle.module, text: $message) {
+    ///         sendMessage(message)
+    ///     }
     /// ```
     ///
     /// - Parameters:
-    ///    - key: A `LocalizedStringKey` used to look up the label in the given bundle
+    ///    - key: A `LocalizedStringKey` used to look up the label in the given bundle.
     ///    - tableName: The name of the `.strings` file, or `nil` for the default
     ///    - bundle: The bundle in which to look up the localized string. Defaults to `Bundle.main`.
-    ///    - text: The text to display and edit
-    ///    - placeholder: The text displayed when the text area is empty, by default is *nil*
-    ///    - helperText: An optional helper text, by default is *nil*
-    ///    - helperLink: An optional helper link, by default is *nil*
-    ///    - isOutlined: When `true`, the text area uses a full-perimeter border, defaults to `false`
-    ///    - constrainedMaxWidth: When `true`, the width is constrained, defaults to `false`
-    ///    - constrainedMaxHeight: When `true`, the height is fixed to the minimum token value, defaults to `false`
-    ///    - status: The current status of the text area, default set to *enabled*
-    ///    - sandAction: The  action called when sand button is clicked
+    ///    - text: The message being composed.
+    ///    - placeholder: A hint displayed when `text` is empty. Defaults to `nil`.
+    ///    - helperText: Optional supporting text or character limit. Defaults to `nil`.
+    ///    - helperLink: Optional link displayed below the helper text. Defaults to `nil`.
+    ///    - isOutlined: When `true`, draws a full border on a transparent background. Defaults to `false`.
+    ///    - constrainedMaxWidth: When `true`, limits the width to the theme's maximum text-area width.
+    ///      Defaults to `false`.
+    ///    - constrainedMaxHeight: When `true`, keeps the composer at its minimum height and scrolls
+    ///      overflowing text. When `false`, it grows up to the theme's maximum text-area height.
+    ///      Defaults to `false` for this initializer.
+    ///    - status: The composer status. Defaults to `.enabled`.
+    ///    - sandAction: The closure called when the send button is tapped. It is responsible for
+    ///      handling and, if needed, clearing the composed message.
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
                 bundle: Bundle = .main,
