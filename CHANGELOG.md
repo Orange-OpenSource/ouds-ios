@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...develop)
+## [4.0.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...4.0.0) - 2026-12-14
 
 ### Added
 
@@ -13,8 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `card` component (Orange-OpenSource/ouds-ios#533)
 - `OUDSIntentButton` component for App Intent abd Live Activity (Orange-OpenSource/ouds-ios#1919)
 - `alert banner` component (Orange-OpenSource/ouds-ios#1665)
-- `alert banner` component (Orange-OpenSource/ouds-ios#1665)
-- `accessibilityLabel` parameter for `top toolbar` component for `iOS / iPadOS` without large title nor principal item (Orange-OpenSourcer/ouds-ios#1900)
+- `accessibilityLabel` parameter for `top toolbar` component for `iOS / iPadOS` without large title nor principal item (Orange-OpenSource/ouds-ios#1900)
 - `action list item` component (Orange-OpenSource/ouds-ios#1771)
 
 ### Changed
