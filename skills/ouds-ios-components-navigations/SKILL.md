@@ -1,6 +1,6 @@
 ---
 name: ouds-ios-components-navigations
-description: Usage and code examples for OUDS iOS Navigations components — OUDSLink (text, indicator, icon, size), list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSTabBar (iOS 15–25 and iOS 26+ APIs) and Toolbars (toolBarTop / toolBarBottom + OUDSToolBarItem with back / close / icon / label / badge / prominent style). Load the ouds-ios-framework-usage skill first for imports, themes and image rules.
+description: Usage and code examples for OUDS iOS Navigations components — OUDSLink, list items, OUDSLineTabs, OUDSContainedTabs, OUDSTabBar and Toolbars (toolBarTop / toolBarBottom + OUDSToolBarItem). Load the ouds-ios-framework-usage skill first for imports, themes and image rules.
 license: MIT
 ---
 
@@ -17,6 +17,32 @@ OUDSLink(text: "Text", indicator: .previous, size: .default) {}
 OUDSLink(text: "Text", image: OUDSImage(asset: Image("ic")), size: .default) {}
 OUDSLink(text: "Text", image: OUDSImage(asset: Image("ic"), renderingMode: .original), size: .default) {} // raw image (not tinted)
 ```
+
+---
+
+## Line and Contained Tabs
+
+Use `OUDSLineTabs` or `OUDSContainedTabs` to switch between related sections of a screen.
+Available on iOS/iPadOS 15+, macOS 13+, tvOS 16+ and visionOS 1+.
+
+```swift
+@State private var section = 0
+@State private var showsMore = false
+
+OUDSLineTabs(selection: $section, distribution: .startAligned(showsPreviousButton: false)) {
+    OUDSTabItem(tag: 0, label: "Overview")
+    OUDSTabItem(tag: 1, label: .rich(detailsLabel), description: "Recent activity",
+                trailing: .badge(.count(3, accessibilityLabel: "3 new items")))
+    OUDSTabItem(tag: 2, label: "More", type: .expand(isExpanded: $showsMore))
+}
+```
+
+- The app supplies the selected section and any expanded content. An Expand tab toggles its binding independently of selection.
+- The builder accepts arrays, conditions and Swift `for` loops. The `tabs:` array initializer uses the same item model.
+- Defaults: justified distribution, text-only layout, strong labels and grid margins. Each asset layout needs an `OUDSImage` on every item; asset-only items still need accessible labels.
+- `trailing` accepts a standard badge (`.extraSmall`), a count badge (`.medium`) or an `OUDSTag`. Badge sizes are enforced by the tabs component.
+- `.startAligned()` scrolls when the items overflow. Previous and next buttons are optional and only scroll the row.
+- `hasStickyBackground` applies a background with grid margins; arrange pinning in the app. Use `.showSkeleton(isVisible:)` to replace the row while loading.
 
 ---
 

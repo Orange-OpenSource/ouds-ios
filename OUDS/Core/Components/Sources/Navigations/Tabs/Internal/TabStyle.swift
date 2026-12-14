@@ -107,10 +107,6 @@ struct TabStyle {
                 focus: tokens.colorBorderUnselectedFocus)
     }
 
-    var dividerColor: MultipleColorSemanticToken {
-        interaction == .disabled ? theme.containedTabs.colorBorderDividerDisabled : theme.containedTabs.colorBorderDividerEnabled
-    }
-
     var indicatorColor: MultipleColorSemanticToken {
         guard selected else { return theme.colors.opacityTransparent }
         if interaction == .disabled { return theme.colors.actionDisabled }
@@ -211,18 +207,12 @@ struct TabShape: Shape {
 
 struct TabBorder: View {
     let style: TabStyle
-    let hasDivider: Bool
     var body: some View {
         if style.appearance == .contained {
             Rectangle().fill(style.borderColor).frame(height: style.topWidth).frame(maxHeight: .infinity, alignment: .top)
             Rectangle().fill(style.borderColor).frame(height: style.bottomWidth).frame(maxHeight: .infinity, alignment: .bottom)
             Rectangle().fill(style.borderColor).frame(width: style.sideWidth).frame(maxWidth: .infinity, alignment: .leading)
             Rectangle().fill(style.borderColor).frame(width: style.sideWidth).frame(maxWidth: .infinity, alignment: .trailing)
-            if hasDivider, style.theme.containedTabs.divider, !style.selected {
-                Rectangle().fill(style.dividerColor)
-                    .frame(height: style.theme.containedTabs.borderWidthDivider)
-                    .frame(maxHeight: .infinity, alignment: .bottom)
-            }
         }
     }
 }

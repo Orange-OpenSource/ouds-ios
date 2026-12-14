@@ -18,9 +18,8 @@ import SwiftUI
 ///
 /// Unlike ``OUDSTabBar``, these tabs switch between related sections inside a screen.
 /// The application displays the content corresponding to `selection` below the tabs.
-/// Distribution is justified: tabs fill the grid, using equal widths when content fits.
-/// Otherwise header widths take priority and inline padding is reduced before text wraps.
-/// Left-aligned distribution and expand tabs are not supported.
+/// Use justified tabs to fill the grid, or start-aligned tabs to scroll horizontally
+/// when the items do not fit. Expandable items let the app display additional content.
 ///
 /// ```swift
 /// @State private var section = 0
@@ -43,6 +42,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
     @Binding private var selection: Tag
     private let tabs: [OUDSTabItem<Tag>]
     private let layout: OUDSTabsLayout
+    private let distribution: OUDSTabsDistribution
     private let hasDivider: Bool
     private let hasStrongLabel: Bool
     private let hasGridMargin: Bool
@@ -54,6 +54,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
     ///   - selection: The selected tag, owned by the application.
     ///   - tabs: Up to eight items with unique tags and nonempty labels, in reading order.
     ///   - layout: Text only by default. Asset layouts require an image on every item.
+    ///   - distribution: Justified by default. Start-aligned tabs scroll when they do not fit.
     ///   - hasDivider: Whether a divider is displayed below the row. Defaults to `true`.
     ///   - hasStrongLabel: Whether labels use strong typography. Defaults to `true`.
     ///   - hasGridMargin: Whether the row includes the theme's horizontal grid margins. Defaults to `true`.
@@ -62,6 +63,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
         selection: Binding<Tag>,
         tabs: [OUDSTabItem<Tag>],
         layout: OUDSTabsLayout = .textOnly,
+        distribution: OUDSTabsDistribution = .justified,
         hasDivider: Bool = true,
         hasStrongLabel: Bool = true,
         hasGridMargin: Bool = true,
@@ -71,17 +73,19 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
         _selection = selection
         self.tabs = tabs
         self.layout = layout
+        self.distribution = distribution
         self.hasDivider = hasDivider
         self.hasStrongLabel = hasStrongLabel
         self.hasGridMargin = hasGridMargin
         self.hasStickyBackground = hasStickyBackground
     }
 
-    /// Creates justified line tabs using a data builder. Supports items, arrays,
+    /// Creates line tabs using a data builder. Supports items, arrays,
     /// conditions and Swift `for` loops. The same limits and options as the array initializer apply.
     public init(
         selection: Binding<Tag>,
         layout: OUDSTabsLayout = .textOnly,
+        distribution: OUDSTabsDistribution = .justified,
         hasDivider: Bool = true,
         hasStrongLabel: Bool = true,
         hasGridMargin: Bool = true,
@@ -92,6 +96,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
             selection: selection,
             tabs: tabs(),
             layout: layout,
+            distribution: distribution,
             hasDivider: hasDivider,
             hasStrongLabel: hasStrongLabel,
             hasGridMargin: hasGridMargin,
@@ -105,6 +110,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
             items: tabs,
             appearance: .line,
             layout: layout,
+            distribution: distribution,
             hasDivider: hasDivider,
             hasStrongLabel: hasStrongLabel,
             hasGridMargin: hasGridMargin,

@@ -5,7 +5,8 @@ Switch between related sections within a screen using line or contained tabs.
 ## Overview
 
 ``OUDSLineTabs`` marks the selected tab with an underline. ``OUDSContainedTabs``
-also uses backgrounds, borders and a theme-controlled divider to distinguish sections.
+uses backgrounds and borders to distinguish sections, with a top indicator when
+the theme provides one.
 Both components are available on iOS/iPadOS 15+, macOS 13+, tvOS 16+ and visionOS 1+,
 but not on watchOS. They do not replace the app-level navigation of ``OUDSTabBar``.
 
@@ -109,34 +110,60 @@ explicit attributes supplied by the caller.
 
 ### Distribution, margins and sticky styling
 
-Only justified distribution and default tabs are supported. Left-aligned distribution,
-previous/next controls and expand tabs are intentionally outside the current scope.
-The row keeps equal columns and theme paddings when they fit. Otherwise it measures
+The default `.justified` distribution keeps equal columns and theme paddings when they fit. Otherwise it measures
 the natural width of each header (label, asset and indicator), adapts column widths,
 and reduces horizontal paddings proportionally. This keeps short labels such as
 "Label 1" on one line, including in contained tabs, without shrinking the font.
 Descriptions do not force header widths: they can wrap independently below the label.
-If the headers alone exceed the available width even with zero padding, wrapping
-remains the fallback rather than clipping, truncation or hidden horizontal overflow.
+If the headers alone exceed the available width even with zero padding, they wrap.
+
+Use `.startAligned()` to give each tab its own width in reading order and scroll
+horizontally when the tabs do not fit. The previous and next buttons scroll to the
+closest partially hidden or hidden tab without changing the selection. Each button
+can be hidden independently, and an available button is disabled at its end of the row.
+The row still scrolls when the buttons are hidden.
+
+```swift
+OUDSLineTabs(selection: $selection, distribution: .startAligned(showsPreviousButton: false)) {
+    sections.map { OUDSTabItem(tag: $0.id, label: .raw($0.title)) }
+}
+```
 
 Labels and descriptions wrap rather than truncate, even when a parent supplies a
 line limit. Each tab can grow vertically to fit its complete content; tabs in the
 same row share the height required by the tallest item, including contained tabs.
 
 With `hasGridMargin: true` (default), the row fills the available width with horizontal
-grid margins. With `false`, the row uses its intrinsic width and is centered on the page.
-The divider is shown by default and can be disabled with `hasDivider: false`.
+grid margins. With `false`, the row uses its intrinsic width up to the available space
+and is centered on the page. Line tabs show a divider by default, while the contained
+divider follows the theme. Use `hasDivider: false` to hide it in either variant.
 
 `hasStickyBackground: true` applies the semantic sticky background, elevation and
 component spacing **only when grid margins are enabled**. It does not pin the row;
 place it in the application's pinned section header to control scrolling behavior.
 No sticky treatment is applied by default.
 
+### Expandable tabs
+
+The default tab type updates `selection` when activated. An item with
+`type: .expand(isExpanded:)` displays a chevron and toggles its expansion binding.
+The app renders the expanded content and controls selection independently.
+
+```swift
+OUDSContainedTabs(selection: $selection) {
+    OUDSTabItem(tag: 0, label: "Overview")
+    OUDSTabItem(tag: 1, label: "More", type: .expand(isExpanded: $showsMore))
+}
+if showsMore {
+    Text("Additional content")
+}
+```
+
 ### Skeleton
 
 Use `.showSkeleton(isVisible: true)` on either variant or a parent. Tabs render
-using the shared OUDS skeleton mechanism, cannot be activated and are hidden from
-accessibility while placeholders are displayed.
+as a single skeleton covering the row. The row, including its scroll controls,
+is hidden from accessibility and cannot be activated while loading.
 
 ## Selection and accessibility
 
@@ -147,7 +174,8 @@ accessibility while placeholders are displayed.
   or disabling an item does not implicitly modify the binding.
 - Empty groups render no tabs. Disabled items cannot be activated.
 - Each tab exposes one accessible button combining its label, description and indicator
-  description, with the selected trait when appropriate. Images are decorative.
+  description, with the selected trait when appropriate. Expandable items also report
+  whether they are expanded or collapsed. Images are decorative.
 - Native buttons support activation by keyboard, VoiceOver and the tvOS remote.
   Focus styling uses the theme's focus colors and border width.
 - Typography follows Dynamic Type, and leading/trailing placement follows RTL layout.
@@ -163,4 +191,6 @@ accessibility while placeholders are displayed.
 - ``OUDSTabItem``
 - ``OUDSTabItemsBuilder``
 - ``OUDSTabsLayout``
+- ``OUDSTabsDistribution``
+- ``OUDSTabItemType``
 - ``OUDSTabItemTrailing``

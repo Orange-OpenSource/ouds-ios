@@ -24,9 +24,9 @@ struct OUDSTabsTests {
         var selection = "overview"
         let items = [OUDSTabItem(tag: "overview", label: "Overview"), OUDSTabItem(tag: "details", label: "Details")]
         let tabs = makeTabs(selection: Binding(get: { selection }, set: { selection = $0 }), items: items, appearance: appearance)
-        tabs.select(items[1])
+        tabs.activate("details")
         #expect(selection == "details")
-        tabs.select(items[1])
+        tabs.activate("details")
         #expect(selection == "details")
     }
 
@@ -35,18 +35,16 @@ struct OUDSTabsTests {
         var selection = 0
         let items = [OUDSTabItem(tag: 0, label: "Overview"), OUDSTabItem(tag: 1, label: "Details", isEnabled: false)]
         let tabs = makeTabs(selection: Binding(get: { selection }, set: { selection = $0 }), items: items, appearance: appearance)
-        tabs.select(items[1])
+        tabs.activate(1)
         #expect(selection == 0)
-        tabs.select(OUDSTabItem(tag: 2, label: "Unknown"))
-        #expect(selection == 0)
-        tabs.select(OUDSTabItem(tag: 1, label: "Disabled tag"))
+        tabs.activate(2)
         #expect(selection == 0)
     }
 
     @Test func emptyItemsPreserveSelection() {
         var selection = 42
         let tabs = makeTabs(selection: Binding(get: { selection }, set: { selection = $0 }), items: [], appearance: .line)
-        tabs.select(OUDSTabItem(tag: 0, label: "Missing"))
+        tabs.activate(0)
         #expect(selection == 42)
     }
 
@@ -55,8 +53,58 @@ struct OUDSTabsTests {
         let items = [OUDSTabItem(tag: 0, label: "Overview")]
         let tabs = makeTabs(selection: Binding(get: { selection }, set: { selection = $0 }), items: items, appearance: .contained)
         #expect(selection == 42)
-        tabs.select(items[0])
+        tabs.activate(0)
         #expect(selection == 0)
+    }
+
+    @Test(arguments: [TabsAppearance.line, .contained])
+    func expandTogglesOnlyItsBinding(appearance: TabsAppearance) {
+        var selection = 0
+        var expanded = false
+        let expansion = Binding(get: { expanded }, set: { expanded = $0 })
+        let items = [
+            OUDSTabItem(tag: 0, label: "Overview"),
+            OUDSTabItem(tag: 1, label: "More", type: .expand(isExpanded: expansion)),
+            OUDSTabItem(tag: 2, label: "Disabled", type: .expand(isExpanded: expansion), isEnabled: false),
+        ]
+        let tabs = makeTabs(selection: Binding(get: { selection }, set: { selection = $0 }), items: items, appearance: appearance)
+
+        tabs.activate(1)
+        #expect(expanded)
+        #expect(selection == 0)
+        tabs.activate(2)
+        #expect(expanded)
+        tabs.activate(1)
+        #expect(!expanded)
+        #expect(selection == 0)
+    }
+
+    @Test(arguments: [LayoutDirection.leftToRight, .rightToLeft])
+    func scrollTargetsFollowReadingOrderAndStopAtTheEnds(direction: LayoutDirection) {
+        let tags = Array(0 ..< 4)
+        let width: CGFloat = 150
+        let tabWidth: CGFloat = 60
+        func targets(scrolledBy offset: CGFloat) -> TabScrollTargets<Int> {
+            let frames = tags.map { tag in
+                let leading = CGFloat(tag) * tabWidth - offset
+                let x = direction == .leftToRight ? leading : width - leading - tabWidth
+                return CGRect(x: x, y: 0, width: tabWidth, height: 48)
+            }
+            return TabScrollTargets(tags: tags,
+                                    frames: Dictionary(uniqueKeysWithValues: zip(tags, frames)),
+                                    width: width,
+                                    layoutDirection: direction)
+        }
+
+        let start = targets(scrolledBy: 0)
+        #expect(start.previous == nil)
+        #expect(start.next == 2)
+        let middle = targets(scrolledBy: 45)
+        #expect(middle.previous == 0)
+        #expect(middle.next == 3)
+        let end = targets(scrolledBy: 90)
+        #expect(end.previous == 1)
+        #expect(end.next == nil)
     }
 
     @Test(arguments: [TabsAppearance.line, .contained])

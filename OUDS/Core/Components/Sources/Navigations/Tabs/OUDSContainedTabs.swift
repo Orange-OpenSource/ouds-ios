@@ -19,8 +19,8 @@ import SwiftUI
 /// The application owns the selection and displays its associated content. Uses the
 /// same item model and selection semantics as ``OUDSLineTabs``. Unlike a segmented
 /// control, tabs navigate between content sections rather than changing a setting.
-/// Header widths are measured before allocation: inline padding can shrink to keep
-/// labels on one line without reducing font size or truncating their content.
+/// Use justified tabs to fill the grid, or start-aligned tabs to scroll horizontally
+/// when the items do not fit. Expandable items let the app display additional content.
 ///
 /// ```swift
 /// OUDSContainedTabs(selection: $section, tabs: [
@@ -35,6 +35,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
     @Binding private var selection: Tag
     private let tabs: [OUDSTabItem<Tag>]
     private let layout: OUDSTabsLayout
+    private let distribution: OUDSTabsDistribution
     private let hasDivider: Bool
     private let hasStrongLabel: Bool
     private let hasGridMargin: Bool
@@ -46,7 +47,8 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
     ///   - selection: The selected tag, owned by the application.
     ///   - tabs: Up to eight items with unique tags and nonempty labels, in reading order.
     ///   - layout: Text only by default. Asset layouts require an image on every item.
-    ///   - hasDivider: Whether the theme-controlled bottom divider is shown. Defaults to `true`.
+    ///   - distribution: Justified by default. Start-aligned tabs scroll when they do not fit.
+    ///   - hasDivider: Set to `false` to hide the bottom divider. By default, the divider follows the theme.
     ///   - hasStrongLabel: Whether labels use strong typography. Defaults to `true`.
     ///   - hasGridMargin: Whether the row includes the theme's horizontal grid margins. Defaults to `true`.
     ///   - hasStickyBackground: Whether to apply sticky styling, only with grid margins. Does not pin the view.
@@ -54,6 +56,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
         selection: Binding<Tag>,
         tabs: [OUDSTabItem<Tag>],
         layout: OUDSTabsLayout = .textOnly,
+        distribution: OUDSTabsDistribution = .justified,
         hasDivider: Bool = true,
         hasStrongLabel: Bool = true,
         hasGridMargin: Bool = true,
@@ -63,17 +66,19 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
         _selection = selection
         self.tabs = tabs
         self.layout = layout
+        self.distribution = distribution
         self.hasDivider = hasDivider
         self.hasStrongLabel = hasStrongLabel
         self.hasGridMargin = hasGridMargin
         self.hasStickyBackground = hasStickyBackground
     }
 
-    /// Creates justified contained tabs using a data builder. Supports items, arrays,
+    /// Creates contained tabs using a data builder. Supports items, arrays,
     /// conditions and Swift `for` loops. The same limits and options as the array initializer apply.
     public init(
         selection: Binding<Tag>,
         layout: OUDSTabsLayout = .textOnly,
+        distribution: OUDSTabsDistribution = .justified,
         hasDivider: Bool = true,
         hasStrongLabel: Bool = true,
         hasGridMargin: Bool = true,
@@ -84,6 +89,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
             selection: selection,
             tabs: tabs(),
             layout: layout,
+            distribution: distribution,
             hasDivider: hasDivider,
             hasStrongLabel: hasStrongLabel,
             hasGridMargin: hasGridMargin,
@@ -97,6 +103,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
             items: tabs,
             appearance: .contained,
             layout: layout,
+            distribution: distribution,
             hasDivider: hasDivider,
             hasStrongLabel: hasStrongLabel,
             hasGridMargin: hasGridMargin,
