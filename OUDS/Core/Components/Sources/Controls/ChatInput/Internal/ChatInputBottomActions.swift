@@ -42,7 +42,7 @@ struct ChatInputBottomActions: View {
 
             Spacer()
 
-            OUDSButton(image: OUDSImage(name: "functional-actions-send"),
+            OUDSButton(image: OUDSImage(name: "functional-actions-send", accessibilityLabel: "core_chatInput_send_a11y".localized()),
                        appearance: .minimal,
                        size: .small,
                        action: sendAction)

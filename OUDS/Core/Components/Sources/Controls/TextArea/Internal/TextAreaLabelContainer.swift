@@ -41,8 +41,6 @@ struct TextAreaLabelContainer: View {
                         .labelDefaultLarge(theme)
                 }
             }
-            .lineLimit(1)
-            .minimumScaleFactor(1.0)
             .foregroundColor(color)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityHidden(true)

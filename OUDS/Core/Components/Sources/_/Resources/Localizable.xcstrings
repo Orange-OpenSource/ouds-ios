@@ -76,6 +76,30 @@
         }
       }
     },
+    "core_chatInput_send_a11y" : {
+      "comment" : "Component - Chat input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send"
+          }
+        }
+      }
+    },
     "core_bulletList_a11y_level" : {
       "comment" : "Component - Bullet List - VoiceOver: nesting level of an item (e.g. \"level 1\")",
       "extractionState" : "manual",
