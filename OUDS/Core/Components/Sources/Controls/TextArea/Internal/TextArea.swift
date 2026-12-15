@@ -28,6 +28,7 @@ struct TextArea: View {
     let placeholder: String?
     let helperText: OUDSTextArea.HelperText?
     let helperLink: OUDSTextArea.Helperlink?
+    let helperLinkDensity: OUDSLink.Density
     let status: OUDSTextArea.Status
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
@@ -46,6 +47,7 @@ struct TextArea: View {
          placeholder: String? = nil,
          helperText: OUDSTextArea.HelperText? = nil,
          helperLink: OUDSTextArea.Helperlink? = nil,
+         helperLinkDensity: OUDSLink.Density = .default,
          isOutlined: Bool = false,
          constrainedMaxWidth: Bool = false,
          initialNumberOfLines: Int,
@@ -59,6 +61,7 @@ struct TextArea: View {
         self.placeholder = placeholder
         self.helperText = helperText
         self.helperLink = helperLink
+        self.helperLinkDensity = helperLinkDensity
         self.isOutlined = isOutlined
         self.status = status
         self.constrainedMaxWidth = constrainedMaxWidth
@@ -129,7 +132,10 @@ struct TextArea: View {
             .accessibilityElement(children: .contain)
 
             if let helperLink, !helperLink.text.isEmpty {
-                OUDSLink(text: helperLink.text, size: .small, action: helperLink.action)
+                OUDSLink(text: helperLink.text,
+                         size: .small,
+                         density: helperLinkDensity,
+                         action: helperLink.action)
                     .padding(.horizontal, theme.textInput.spacePaddingInlineDefault)
             }
         }

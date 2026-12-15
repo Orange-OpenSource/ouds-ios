@@ -457,6 +457,7 @@ public struct OUDSTextArea: View {
                  placeholder: placeholder,
                  helperText: helperText,
                  helperLink: helperLink,
+                 helperLinkDensity: .default,
                  isOutlined: isOutlined,
                  constrainedMaxWidth: constrainedMaxWidth,
                  initialNumberOfLines: 3,

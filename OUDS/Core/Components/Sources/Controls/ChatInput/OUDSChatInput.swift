@@ -278,6 +278,7 @@ public struct OUDSChatInput: View {
                  placeholder: placeholder,
                  helperText: helperText,
                  helperLink: helperLink,
+                 helperLinkDensity: .compact,
                  isOutlined: isOutlined,
                  constrainedMaxWidth: constrainedMaxWidth,
                  initialNumberOfLines: 1,
