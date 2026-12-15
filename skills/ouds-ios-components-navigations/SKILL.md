@@ -39,6 +39,7 @@ OUDSLineTabs(selection: $section, distribution: .startAligned(showsPreviousButto
 - The builder accepts arrays, conditions and Swift `for` loops. The `tabs:` array initializer uses the same item model.
 - Defaults: justified distribution, text-only layout, strong labels and grid margins. Each asset layout needs an `OUDSImage` on every item; asset-only items still need accessible labels.
 - `trailing` accepts a standard badge (`.extraSmall`), a count badge (`.medium`) or an `OUDSTag`. Badge sizes are enforced by the tabs component.
+- `.justified` shares the available width and reduces padding if needed. If the headers still do not fit, the row scrolls at the tabs' preferred widths without scroll buttons.
 - `.startAligned()` scrolls when the items overflow. Previous and next buttons are optional and only scroll the row.
 - `hasStickyBackground` applies a background with grid margins; arrange pinning in the app. Use `.showSkeleton(isVisible:)` to replace the row while loading.
 

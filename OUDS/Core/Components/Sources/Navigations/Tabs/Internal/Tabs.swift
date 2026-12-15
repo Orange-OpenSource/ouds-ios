@@ -51,7 +51,9 @@ struct Tabs<Tag: Hashable>: View {
     var body: some View {
         if !items.isEmpty {
             distributedRow
-                .frame(maxWidth: hasGridMargin ? .infinity : preferredWidth ?? .infinity)
+                // Measure the justified viewport even when the row's intrinsic width is larger.
+                .frame(minWidth: distribution == .justified ? 0 : nil,
+                       maxWidth: hasGridMargin ? .infinity : preferredWidth ?? .infinity)
                 .background {
                     GeometryReader { geometry in
                         Color.clear.preference(key: TabsAvailableWidth.self, value: geometry.size.width)
@@ -76,26 +78,31 @@ struct Tabs<Tag: Hashable>: View {
     @ViewBuilder private var distributedRow: some View {
         switch distribution {
         case .justified:
-            row(allocations: allocations(within: availableWidth))
-        case let .startAligned(showsPreviousButton, showsNextButton):
-            TabsScrollRow(
-                tags: items.map(\.tag),
-                selection: selection,
-                width: availableWidth,
-                preferredWidth: preferredWidth,
-                gridMargin: gridMargin,
-                showsPreviousButton: showsPreviousButton,
-                showsNextButton: showsNextButton,
-                hasStickyBackground: usesStickyStyle)
-            { viewportWidth, coordinateSpace in
-                row(allocations: allocations(within: viewportWidth), scrollSpace: coordinateSpace)
+            switch justifiedLayout {
+            case let .fits(allocations):
+                row(allocations: allocationsByTag(allocations))
+            case .needsScrolling:
+                // The justified viewport is already inset by the parent.
+                scrollingRow(gridMargin: 0, showsPreviousButton: false, showsNextButton: false)
             }
+        case let .startAligned(showsPreviousButton, showsNextButton):
+            scrollingRow(gridMargin: gridMargin, showsPreviousButton: showsPreviousButton, showsNextButton: showsNextButton)
         }
     }
 
-    private var preferredWidth: CGFloat? {
+    private var orderedMeasurements: [TabItemMeasurement] {
         let measured = items.compactMap { measurements[$0.tag] }
-        guard measured.count == items.count else { return nil }
+        return measured.count == items.count ? measured : []
+    }
+
+    private var justifiedLayout: TabWidthAllocation.Result {
+        guard availableWidth > 0 else { return .fits([]) }
+        return TabWidthAllocation.calculate(width: availableWidth, spacing: spacing, items: orderedMeasurements)
+    }
+
+    private var preferredWidth: CGFloat? {
+        let measured = orderedMeasurements
+        guard !measured.isEmpty else { return nil }
         return measured.reduce(spacing * CGFloat(max(0, items.count - 1))) { width, header in
             width + max(theme.sizes.minInteractiveAreaDefault, header.preferredWidth)
         }
@@ -122,6 +129,22 @@ struct Tabs<Tag: Hashable>: View {
     private var gridMargin: CGFloat { hasGridMargin ? theme.gridMargin(for: gridSizeClass) : 0 }
 
     // MARK: Helpers
+
+    private func scrollingRow(gridMargin: CGFloat, showsPreviousButton: Bool, showsNextButton: Bool) -> some View {
+        TabsScrollRow(
+            tags: items.map(\.tag),
+            selection: selection,
+            width: availableWidth,
+            preferredWidth: preferredWidth,
+            gridMargin: gridMargin,
+            showsPreviousButton: showsPreviousButton,
+            showsNextButton: showsNextButton,
+            hasStickyBackground: usesStickyStyle)
+        { viewportWidth, coordinateSpace in
+            row(allocations: scrollingAllocations(maximumWidth: distribution == .justified ? nil : viewportWidth),
+                scrollSpace: coordinateSpace)
+        }
+    }
 
     private func row(allocations: [Tag: TabItemAllocation], scrollSpace: Namespace.ID? = nil) -> some View {
         HStack(alignment: .bottom, spacing: spacing) {
@@ -153,19 +176,15 @@ struct Tabs<Tag: Hashable>: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func allocations(within width: CGFloat) -> [Tag: TabItemAllocation] {
-        let measured = items.compactMap { measurements[$0.tag] }
-        guard width > 0, measured.count == items.count else { return [:] }
-        let allocations = switch distribution {
-        case .justified:
-            TabWidthAllocation.calculate(width: width, spacing: spacing, items: measured)
-        case .startAligned:
-            measured.flatMap { header in
-                let itemWidth = min(width, max(theme.sizes.minInteractiveAreaDefault, header.preferredWidth))
-                return TabWidthAllocation.calculate(width: itemWidth, spacing: 0, items: [header])
-            }
-        }
-        return Dictionary(uniqueKeysWithValues: zip(items.map(\.tag), allocations))
+    private func scrollingAllocations(maximumWidth: CGFloat?) -> [Tag: TabItemAllocation] {
+        guard (maximumWidth ?? .infinity) > 0 else { return [:] }
+        return allocationsByTag(TabWidthAllocation.scrolling(items: orderedMeasurements,
+                                                             minimumWidth: theme.sizes.minInteractiveAreaDefault,
+                                                             maximumWidth: maximumWidth))
+    }
+
+    private func allocationsByTag(_ allocations: [TabItemAllocation]) -> [Tag: TabItemAllocation] {
+        Dictionary(uniqueKeysWithValues: zip(items.map(\.tag), allocations))
     }
 
     func select(_ tag: Tag) {

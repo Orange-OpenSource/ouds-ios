@@ -115,7 +115,9 @@ the natural width of each header (label, asset and indicator), adapts column wid
 and reduces horizontal paddings proportionally. This keeps short labels such as
 "Label 1" on one line, including in contained tabs, without shrinking the font.
 Descriptions do not force header widths: they can wrap independently below the label.
-If the headers alone exceed the available width even with zero padding, they wrap.
+If the headers cannot fit even with zero padding, the row scrolls horizontally
+without previous or next buttons. Each tab uses its preferred width and paddings,
+even when its header is wider than the visible area.
 
 Use `.startAligned()` to give each tab its own width in reading order and scroll
 horizontally when the tabs do not fit. The previous and next buttons scroll to the
@@ -129,9 +131,10 @@ OUDSLineTabs(selection: $selection, distribution: .startAligned(showsPreviousBut
 }
 ```
 
-Labels and descriptions wrap rather than truncate, even when a parent supplies a
-line limit. Each tab can grow vertically to fit its complete content; tabs in the
-same row share the height required by the tallest item, including contained tabs.
+Descriptions wrap rather than truncate, even when a parent supplies a line limit.
+In the start-aligned distribution, labels wider than the visible area can also wrap.
+Each tab can grow vertically to fit its complete content; tabs in the same row
+share the height required by the tallest item, including contained tabs.
 
 With `hasGridMargin: true` (default), the row fills the available width with horizontal
 grid margins. With `false`, the row uses its intrinsic width up to the available space

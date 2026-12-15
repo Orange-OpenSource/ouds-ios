@@ -104,7 +104,7 @@ public struct OUDSTabItem<Tag: Hashable> {
 @available(iOS 15, macOS 13, tvOS 16, visionOS 1, *)
 @frozen public enum OUDSTabsDistribution: Equatable {
 
-    /// Distributes the items across the row. Labels can wrap when space is limited.
+    /// Distributes the items across the row. If the headers cannot fit, the row scrolls at their preferred widths.
     case justified
 
     /// Aligns items at the start of the row in reading order and scrolls when they do not fit.

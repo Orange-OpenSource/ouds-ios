@@ -22,7 +22,8 @@ import SwiftUI
 ///
 /// Unlike ``OUDSTabBar``, these tabs switch between related sections inside a screen.
 /// The application displays the content corresponding to `selection` below the tabs.
-/// Use justified tabs to fill the grid, or start-aligned tabs to scroll horizontally when the items do not fit.
+/// Use justified tabs to share the grid width, or start-aligned tabs to keep the items at the start of the row.
+/// Both distributions scroll when the items do not fit.
 ///
 /// ## Code samples
 ///

@@ -36,12 +36,16 @@ struct TabItemAllocation: Equatable {
 
 // MARK: - Tab Width Allocation
 
-/// Keeps equal columns when they fit. Otherwise respects the natural header widths
-/// and reduces padding proportionally before allowing any necessary text wrapping.
+/// Keeps equal columns when they fit, then reduces padding to fit the natural header widths.
 enum TabWidthAllocation {
 
-    static func calculate(width: CGFloat, spacing: CGFloat, items: [TabItemMeasurement]) -> [TabItemAllocation] {
-        guard !items.isEmpty else { return [] }
+    enum Result {
+        case fits([TabItemAllocation])
+        case needsScrolling
+    }
+
+    static func calculate(width: CGFloat, spacing: CGFloat, items: [TabItemMeasurement]) -> Result {
+        guard !items.isEmpty else { return .fits([]) }
 
         // Reserve room for the gaps between tabs.
         let count = CGFloat(items.count)
@@ -50,27 +54,38 @@ enum TabWidthAllocation {
 
         // Use equal columns when every tab fits with its preferred padding.
         if items.allSatisfy({ $0.preferredWidth <= equalWidth }) {
-            return items.map { TabItemAllocation(width: equalWidth, leadingPadding: $0.leadingPadding, trailingPadding: $0.trailingPadding) }
+            return .fits(items.map {
+                TabItemAllocation(width: equalWidth, leadingPadding: $0.leadingPadding, trailingPadding: $0.trailingPadding)
+            })
         }
 
         let contentWidth = items.reduce(0) { $0 + $1.contentWidth }
-        let padding = items.reduce(0) { $0 + $1.padding }
-        if contentWidth <= available {
-            // Preserve the header widths, reduce padding as needed, and share any leftover space evenly.
-            let paddingScale = padding > 0 ? min(1, max(0, (available - contentWidth) / padding)) : 0
-            let extraWidth = max(0, available - contentWidth - padding * paddingScale) / count
-            return items.map {
-                TabItemAllocation(
-                    width: $0.contentWidth + $0.padding * paddingScale + extraWidth,
-                    leadingPadding: $0.leadingPadding * paddingScale,
-                    trailingPadding: $0.trailingPadding * paddingScale)
-            }
-        }
+        guard contentWidth <= available else { return .needsScrolling }
 
-        // If the headers still don't fit without padding, use equal columns and let the text wrap.
-        return items.map { _ in
-            TabItemAllocation(width: equalWidth, leadingPadding: 0, trailingPadding: 0)
+        // Preserve the header widths, reduce padding as needed, and share any leftover space evenly.
+        let padding = items.reduce(0) { $0 + $1.padding }
+        let scale = paddingScale(padding, available: available - contentWidth)
+        let extraWidth = max(0, available - contentWidth - padding * scale) / count
+        return .fits(items.map {
+            TabItemAllocation(
+                width: $0.contentWidth + $0.padding * scale + extraWidth,
+                leadingPadding: $0.leadingPadding * scale,
+                trailingPadding: $0.trailingPadding * scale)
+        })
+    }
+
+    /// Gives each scrolling tab its preferred width. A capped tab may reduce padding or wrap.
+    static func scrolling(items: [TabItemMeasurement], minimumWidth: CGFloat, maximumWidth: CGFloat?) -> [TabItemAllocation] {
+        items.map { item in
+            let preferredWidth = max(minimumWidth, item.preferredWidth)
+            let width = min(preferredWidth, maximumWidth ?? preferredWidth)
+            let scale = item.preferredWidth <= width ? 1 : paddingScale(item.padding, available: width - item.contentWidth)
+            return TabItemAllocation(width: width, leadingPadding: item.leadingPadding * scale, trailingPadding: item.trailingPadding * scale)
         }
+    }
+
+    private static func paddingScale(_ padding: CGFloat, available: CGFloat) -> CGFloat {
+        padding > 0 ? min(1, max(0, available / padding)) : 0
     }
 }
 #endif
