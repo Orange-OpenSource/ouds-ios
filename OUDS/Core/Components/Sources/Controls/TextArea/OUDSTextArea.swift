@@ -391,7 +391,7 @@ public struct OUDSTextArea: View {
                 helperLink: Self.Helperlink? = nil,
                 isOutlined: Bool = false,
                 constrainedMaxWidth: Bool = false,
-                constrainedMaxHeight: Bool = true,
+                constrainedMaxHeight: Bool = false,
                 status: Self.Status = .enabled)
     {
         self.label = label
