@@ -19,9 +19,7 @@ import SwiftUI
 /// Its contained appearance visually groups the tabs within a shared container, clearly separating them from the surrounding content.
 /// It is dedicated to content navigation.
 ///
-/// The application owns the selection and displays its associated content. Uses the
-/// same item model and selection semantics as ``OUDSLineTabs``. Unlike a segmented
-/// control, tabs navigate between content sections rather than changing a setting.
+/// The application owns the selection and displays its associated content.
 /// Use justified tabs to share the grid width, or start-aligned tabs to keep the items at the start of the row.
 /// Both distributions scroll when the items do not fit.
 ///
@@ -52,19 +50,19 @@ import SwiftUI
 ///
 /// ### Orange
 ///
-/// ![Line tabs component in light and dark modes with Orange theme](component_lineTabs_Orange)
+/// ![Contained tabs component in light and dark modes with Orange theme](component_containedTabs_Orange)
 ///
 /// ### Orange Compact
 ///
-/// ![Line tabs component in light and dark modes with Orange Compact theme](component_lineTabs_OrangeCompact)
+/// ![Contained tabs component in light and dark modes with Orange Compact theme](component_containedTabs_OrangeCompact)
 ///
 /// ### Sosh
 ///
-/// ![Line tabs component in light and dark modes with Sosh theme](component_lineTabs_Sosh)
+/// ![Contained tabs component in light and dark modes with Sosh theme](component_containedTabs_Sosh)
 ///
 /// ### Wireframe
 ///
-/// ![Line tabs component in light and dark modes with Wireframe theme](component_lineTabs_Wireframe)
+/// ![Contained tabs component in light and dark modes with Wireframe theme](component_containedTabs_Wireframe)
 ///
 /// - SeeAlso: <doc:Tabs>, ``OUDSLineTabs``, ``OUDSTabItem``
 /// - Version: 1.0.0 (Figma component design version)
@@ -86,7 +84,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
     // MARK: - Initializers
 
     /// Creates contained tabs controlled by a selection binding.
-    /// Numbers of `tabs` should be short (less than 8).
+    /// Numbers of `tabs` should be small (less than 8).
     /// Each OUDS tab needs a nonempty label, including asset-only tabs for accessibility.
     ///
     /// ```swift
@@ -129,7 +127,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
     }
 
     /// Creates contained tabs using a data builder.
-    /// Numbers of `tabs` should be short (less than 8).
+    /// Numbers of `tabs` should be small (less than 8).
     /// Each OUDS tab needs a nonempty label, including asset-only tabs for accessibility.
     ///
     /// ```swift

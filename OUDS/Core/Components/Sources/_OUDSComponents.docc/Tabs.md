@@ -101,8 +101,9 @@ OUDSContainedTabs(selection: $selection) {
 ``OUDSTabItemTrailing`` deliberately supports fewer options than list-item trailing
 content: only standard badges (`.extraSmall`), count badges (`.medium`) and OUDS tags.
 Badge sizes are enforced internally; icon badges and arbitrary views are not supported.
-Trailing means **right in LTR, left in RTL**. Indicators follow the visible label,
-or the image in asset-only layout. Descriptions appear below the main text.
+Trailing means **right in LTR, left in RTL**. Badges follow the label when no image is
+displayed and overlay the image's top trailing corner when an image is displayed. Tags
+follow the visible label, or the image in asset-only layout. Descriptions appear below the main text.
 
 `hasStrongLabel` defaults to `true`. Setting it to `false` uses the theme's default
 body typography, including the medium weight defined by Sosh. Rich text retains

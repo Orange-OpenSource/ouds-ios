@@ -28,6 +28,7 @@ struct TabButton<Tag: Hashable>: View {
     let hasStrongLabel: Bool
     let allocation: TabItemAllocation?
     let action: () -> Void
+
     @FocusState private var isFocused: Bool
 
     @Environment(\.theme) private var theme
@@ -53,6 +54,13 @@ struct TabButton<Tag: Hashable>: View {
         if let description = item.description { parts.append(description.rawValue) }
         if let trailing = item.trailing { parts.append(trailing.accessibilityLabel) }
         return parts.filter { !$0.isEmpty }.joined(separator: ", ")
+    }
+
+    private var displayedImage: OUDSImage? { layout.hasAsset ? item.image : nil }
+
+    private var imageBadge: OUDSTabItemTrailing.Badge? {
+        guard displayedImage != nil, case let .badge(badge)? = item.trailing else { return nil }
+        return badge
     }
 
     private var contentPadding: EdgeInsets {
@@ -105,13 +113,23 @@ struct TabButton<Tag: Hashable>: View {
 
     @ViewBuilder
     private var image: some View {
-        if layout.hasAsset, let image = item.image {
-            OUDSScaledIcon(
-                image: image,
-                size: sizeClass == .compact
-                    ? theme.sizes.iconWithBodyLargeSizeMediumMobile
-                    : theme.sizes.iconWithBodyLargeSizeMediumTablet)
-                .accessibilityHidden(true)
+        if let displayedImage {
+            ZStack(alignment: .topTrailing) {
+                OUDSScaledIcon(
+                    image: displayedImage,
+                    size: sizeClass == .compact
+                        ? theme.sizes.iconWithBodyLargeSizeMediumMobile
+                        : theme.sizes.iconWithBodyLargeSizeMediumTablet)
+
+                if let imageBadge {
+                    // Center the badge on the image's corner and include its overhang in the layout.
+                    badge(imageBadge)
+                        .fixedSize()
+                        .alignmentGuide(.top) { $0[VerticalAlignment.center] }
+                        .alignmentGuide(.trailing) { $0[HorizontalAlignment.center] }
+                }
+            }
+            .accessibilityHidden(true)
         }
     }
 
@@ -122,19 +140,17 @@ struct TabButton<Tag: Hashable>: View {
                 .lineLimit(nil)
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(1)
-            trailing
+            inlineTrailing
         }
     }
 
     @ViewBuilder
-    private var trailing: some View {
-        if let trailing = item.trailing {
+    private var inlineTrailing: some View {
+        if let trailing = item.trailing, imageBadge == nil {
             Group {
                 switch trailing {
-                case let .badge(.standard(label, status)):
-                    OUDSBadgeStandard(accessibilityLabel: label, status: status, size: .extraSmall)
-                case let .badge(.count(count, label, status)):
-                    OUDSBadgeCount(count, accessibilityLabel: label, status: status, size: .medium)
+                case let .badge(value):
+                    badge(value)
                 case let .tag(tag):
                     tag
                 }
@@ -162,11 +178,21 @@ struct TabButton<Tag: Hashable>: View {
     }
 
     @ViewBuilder
+    private func badge(_ value: OUDSTabItemTrailing.Badge) -> some View {
+        switch value {
+        case let .standard(label, status):
+            OUDSBadgeStandard(accessibilityLabel: label, status: status, size: .extraSmall)
+        case let .count(count, label, status):
+            OUDSBadgeCount(count, accessibilityLabel: label, status: status, size: .medium)
+        }
+    }
+
+    @ViewBuilder
     private func content(includesDescription: Bool) -> some View {
         if layout == .assetOnly {
             HStack(spacing: theme.spaces.columnGap2xsmall) {
                 image
-                trailing
+                inlineTrailing
             }
         } else if layout == .textAndTopAsset {
             VStack(spacing: theme.spaces.rowGap3xsmall) {

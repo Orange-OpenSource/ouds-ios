@@ -45,11 +45,25 @@ struct TabsScrollRow<Tag: Hashable, Content: View>: View {
 
     // MARK: Computed properties
 
-    private var showsPrevious: Bool { reservesSpaceForControls && showsPreviousButton }
-    private var showsNext: Bool { reservesSpaceForControls && showsNextButton }
-    private var leadingInset: CGFloat { showsPrevious ? buttonWidth : gridMargin }
-    private var trailingInset: CGFloat { showsNext ? buttonWidth : gridMargin }
-    private var viewportWidth: CGFloat { max(0, width - leadingInset - trailingInset) }
+    private var showsPrevious: Bool {
+        reservesSpaceForControls && showsPreviousButton
+    }
+
+    private var showsNext: Bool {
+        reservesSpaceForControls && showsNextButton
+    }
+
+    private var leadingInset: CGFloat {
+        showsPrevious ? buttonWidth : gridMargin
+    }
+
+    private var trailingInset: CGFloat {
+        showsNext ? buttonWidth : gridMargin
+    }
+
+    private var viewportWidth: CGFloat {
+        max(0, width - leadingInset - trailingInset)
+    }
 
     private var targets: TabScrollTargets<Tag> {
         TabScrollTargets(tags: tags, frames: frames, width: viewportWidth, layoutDirection: layoutDirection)

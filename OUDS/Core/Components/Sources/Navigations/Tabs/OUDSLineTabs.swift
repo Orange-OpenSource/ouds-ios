@@ -52,19 +52,19 @@ import SwiftUI
 ///
 /// ### Orange
 ///
-/// ![Contained tabs component in light and dark modes with Orange theme](component_lineTabs_Orange)
+/// ![Line tabs component in light and dark modes with Orange theme](component_lineTabs_Orange)
 ///
 /// ### Orange Compact
 ///
-/// ![Contained tabs component in light and dark modes with Orange Compact theme](component_lineTabs_OrangeCompact)
+/// ![Line tabs component in light and dark modes with Orange Compact theme](component_lineTabs_OrangeCompact)
 ///
 /// ### Sosh
 ///
-/// ![Contained tabs component in light and dark modes with Sosh theme](component_lineTabs_Sosh)
+/// ![Line tabs component in light and dark modes with Sosh theme](component_lineTabs_Sosh)
 ///
 /// ### Wireframe
 ///
-/// ![Contained tabs component in light and dark modes with Wireframe theme](component_lineTabs_Wireframe)
+/// ![Line tabs component in light and dark modes with Wireframe theme](component_lineTabs_Wireframe)
 ///
 /// - SeeAlso: <doc:Tabs>, ``OUDSContainedTabs``, ``OUDSTabItem``
 /// - Version: 1.0.0 (Figma component design version)
@@ -86,7 +86,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
     // MARK: - Initializers
 
     /// Creates line tabs controlled by a selection binding.
-    /// Numbers of `tabs` should be short (less than 8).
+    /// Numbers of `tabs` should be small (less than 8).
     /// Each OUDS tab needs a nonempty label, including asset-only tabs for accessibility.
     ///
     /// ```swift
@@ -129,7 +129,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
     }
 
     /// Creates line tabs using a data builder.
-    /// Numbers of `tabs` should be short (less than 8).
+    /// Numbers of `tabs` should be small (less than 8).
     /// Each OUDS tab needs a nonempty label, including asset-only tabs for accessibility.
     ///
     /// ```swift

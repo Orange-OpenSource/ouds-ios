@@ -38,7 +38,7 @@ public struct OUDSTabItem<Tag: Hashable> {
     /// An optional decorative image.
     let image: OUDSImage?
 
-    /// An optional badge or tag, displayed at the trailing edge of the label or asset.
+    /// An optional badge or tag, positioned as described by ``OUDSTabItemTrailing``.
     let trailing: OUDSTabItemTrailing?
 
     /// Whether this tab can be activated.

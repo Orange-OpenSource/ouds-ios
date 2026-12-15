@@ -47,7 +47,9 @@ struct TabStyle: ViewModifier {
 
     // MARK: Computed properties
 
-    private var indicatorOnTop: Bool { appearance == .contained }
+    private var indicatorOnTop: Bool {
+        appearance == .contained
+    }
 
     private var currentIndicator: some View {
         TabShape(topRadius: indicatorTopRadius, bottomRadius: indicatorBottomRadius)

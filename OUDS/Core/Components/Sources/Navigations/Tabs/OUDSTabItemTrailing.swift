@@ -12,7 +12,7 @@
 //
 
 #if !os(watchOS)
-/// Supplementary information following a tab's label (right in LTR, left in RTL).
+/// Supplementary information accompanying a tab's label or image.
 /// Only one trailing indicator can be supplied. Unlike list items, tabs do not accept
 /// arbitrary views or icon badges. Badge sizes are fixed by the design specification.
 ///

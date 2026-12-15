@@ -42,9 +42,9 @@ struct Tabs<Tag: Hashable>: View {
     @State private var measurements: [Tag: TabItemMeasurement] = [:]
 
     @Environment(\.theme) private var theme
+    @Environment(\.skeletonState) private var skeletonState
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.oudsHorizontalSizeClass) private var gridSizeClass
-    @Environment(\.skeletonState) private var skeletonState
 
     // MARK: Body
 
@@ -197,6 +197,7 @@ struct Tabs<Tag: Hashable>: View {
 
 /// Sticky styling only changes the surface. The host decides whether to pin the row.
 private struct TabsStickyStyle: ViewModifier {
+
     let appearance: TabsAppearance
     let isEnabled: Bool
 
@@ -214,6 +215,8 @@ private struct TabsStickyStyle: ViewModifier {
         }
     }
 }
+
+// MARK: - Tabs Available Width
 
 private struct TabsAvailableWidth: PreferenceKey {
     static var defaultValue: CGFloat { 0 }
