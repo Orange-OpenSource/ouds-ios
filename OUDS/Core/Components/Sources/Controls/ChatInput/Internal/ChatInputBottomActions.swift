@@ -11,6 +11,7 @@
 // Software description: A SwiftUI components library with code examples for Orange Unified Design System
 //
 
+#if !os(watchOS) && !os(tvOS)
 import OUDSThemesContract
 import SwiftUI
 
@@ -60,3 +61,4 @@ struct ChatInputBottomActions: View {
         }
     }
 }
+#endif
