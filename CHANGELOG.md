@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-ios/compare/4.0.0...develop)
 
+### Added
+
+- `chat input` component (Orange-OpenSource/ouds-ios#1790)
+
 ### Changed
 
 - RubyGem `fastlane` from v2.241.2 to v2.243.0
