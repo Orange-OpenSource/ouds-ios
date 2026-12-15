@@ -12,12 +12,13 @@
 //
 
 #if !os(watchOS)
-/// Constructs tab data using statements, arrays, `if`, `if/else` and `for` loops.
-/// Shared by ``OUDSLineTabs`` and ``OUDSContainedTabs``. This is a data builder:
-/// use Swift `for` loops rather than SwiftUI `ForEach`, and do not nest tab groups.
+/// Constructs tab data with a builder and a DSL.
+///
+/// - Since: 4.1.0
 @available(iOS 15, macOS 13, tvOS 16, visionOS 1, *)
 @resultBuilder
 @frozen public enum OUDSTabItemsBuilder<Tag: Hashable> {
+
     /// Converts one item into a builder component.
     public static func buildExpression(_ expression: OUDSTabItem<Tag>) -> [OUDSTabItem<Tag>] { [expression] }
 

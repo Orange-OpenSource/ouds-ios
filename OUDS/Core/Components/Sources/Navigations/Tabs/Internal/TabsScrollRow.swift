@@ -13,10 +13,12 @@
 
 #if !os(watchOS)
 import OUDSThemesContract
-import OUDSTokensSemantic
 import SwiftUI
 
+// MARK: - Tabs Scroll Row
+
 struct TabsScrollRow<Tag: Hashable, Content: View>: View {
+
     let tags: [Tag]
     let selection: Tag
     let width: CGFloat
@@ -27,23 +29,50 @@ struct TabsScrollRow<Tag: Hashable, Content: View>: View {
     let hasStickyBackground: Bool
     @ViewBuilder let content: (CGFloat, Namespace.ID?) -> Content
 
-    @Namespace private var coordinateSpace
+    @Namespace private var coordinateSpace // To compute easily scrolls, for a relative 2D reference
     @State private var frames: [Tag: CGRect] = [:]
     @ScaledMetric private var iconScale: CGFloat = 1
+
     @Environment(\.theme) private var theme
-    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.oudsOnColoredSurface) private var onColoredSurface
-    @Environment(\.oudsSurfaceColor) private var surfaceColor
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    // MARK: Body
 
     var body: some View {
-        let showsPrevious = reservesSpaceForControls && showsPreviousButton
-        let showsNext = reservesSpaceForControls && showsNextButton
-        let leadingInset = showsPrevious ? buttonWidth : gridMargin
-        let trailingInset = showsNext ? buttonWidth : gridMargin
-        let viewportWidth = max(0, width - leadingInset - trailingInset)
-        let targets = TabScrollTargets(tags: tags, frames: frames, width: viewportWidth, layoutDirection: layoutDirection)
+        scrollRow(targets: targets)
+    }
 
+    // MARK: Computed properties
+
+    private var showsPrevious: Bool { reservesSpaceForControls && showsPreviousButton }
+    private var showsNext: Bool { reservesSpaceForControls && showsNextButton }
+    private var leadingInset: CGFloat { showsPrevious ? buttonWidth : gridMargin }
+    private var trailingInset: CGFloat { showsNext ? buttonWidth : gridMargin }
+    private var viewportWidth: CGFloat { max(0, width - leadingInset - trailingInset) }
+
+    private var targets: TabScrollTargets<Tag> {
+        TabScrollTargets(tags: tags, frames: frames, width: viewportWidth, layoutDirection: layoutDirection)
+    }
+
+    private var buttonWidth: CGFloat {
+        let iconWidth = theme.button.sizeIconOnlyDefault * iconScale + 2 * theme.button.spaceInsetIconOnlyDefault
+        return max(iconWidth, theme.button.sizeMinWidthDefault, theme.sizes.minInteractiveAreaDefault)
+    }
+
+    private var reservesSpaceForControls: Bool {
+        let requestedLeadingInset = showsPreviousButton ? buttonWidth : gridMargin
+        let requestedTrailingInset = showsNextButton ? buttonWidth : gridMargin
+        // Keep at least one usable tab visible in narrow containers. The row still
+        // scrolls using a gesture, keyboard or remote when the buttons do not fit.
+        guard tags.count > 1, let preferredWidth else { return false }
+        return preferredWidth + 2 * gridMargin > width
+            && width - requestedLeadingInset - requestedTrailingInset >= theme.sizes.minInteractiveAreaDefault
+    }
+
+    // MARK: Helpers
+
+    private func scrollRow(targets: TabScrollTargets<Tag>) -> some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
                 content(viewportWidth, showsPrevious || showsNext ? coordinateSpace : nil)
@@ -73,21 +102,6 @@ struct TabsScrollRow<Tag: Hashable, Content: View>: View {
         }
     }
 
-    private var buttonWidth: CGFloat {
-        let iconWidth = theme.button.sizeIconOnlyDefault * iconScale + 2 * theme.button.spaceInsetIconOnlyDefault
-        return max(iconWidth, theme.button.sizeMinWidthDefault, theme.sizes.minInteractiveAreaDefault)
-    }
-
-    private var reservesSpaceForControls: Bool {
-        let leadingInset = showsPreviousButton ? buttonWidth : gridMargin
-        let trailingInset = showsNextButton ? buttonWidth : gridMargin
-        // Keep at least one usable tab visible in narrow containers. The row still
-        // scrolls using a gesture, keyboard or remote when the buttons do not fit.
-        guard tags.count > 1, let preferredWidth else { return false }
-        return preferredWidth + 2 * gridMargin > width
-            && width - leadingInset - trailingInset >= theme.sizes.minInteractiveAreaDefault
-    }
-
     private func scrollButton(previous: Bool, target: Tag?, proxy: ScrollViewProxy) -> some View {
         let asset = previous ? "Component-list-item-previous" : "Component-list-item-next"
         let label = previous ? "core_tabs_previous_a11y".localized() : "core_tabs_next_a11y".localized()
@@ -103,7 +117,7 @@ struct TabsScrollRow<Tag: Hashable, Content: View>: View {
     }
 
     private func fade(atStart: Bool) -> some View {
-        let background = hasStickyBackground ? theme.colors.overlaySticky : (onColoredSurface ? surfaceColor : theme.colors.bgPrimary)
+        let background = hasStickyBackground ? theme.colors.overlaySticky : theme.colors.bgPrimary
         let color = background.color(for: colorScheme)
         return LinearGradient(colors: [color, color.opacity(0)],
                               startPoint: atStart ? .leading : .trailing,
@@ -113,6 +127,8 @@ struct TabsScrollRow<Tag: Hashable, Content: View>: View {
             .accessibilityHidden(true)
     }
 }
+
+// MARK: - Tab Scroll Targets
 
 /// The closest tab hidden or partially hidden beyond either edge, in reading order.
 struct TabScrollTargets<Tag: Hashable> {
@@ -132,6 +148,8 @@ struct TabScrollTargets<Tag: Hashable> {
         }
     }
 }
+
+// MARK: - Tab Scroll Frames
 
 struct TabScrollFrames<Tag: Hashable>: PreferenceKey {
     static var defaultValue: [Tag: CGRect] { [:] }

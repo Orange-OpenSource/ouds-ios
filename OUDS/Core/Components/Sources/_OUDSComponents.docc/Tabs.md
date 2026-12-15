@@ -73,7 +73,7 @@ struct Sections: View {
 Replace `OUDSLineTabs` with `OUDSContainedTabs` to change the appearance while
 keeping the same selection and items. Each ``OUDSTabItem`` accepts a localized,
 raw or rich label, optional description, ``OUDSImage``, trailing badge or tag,
-disabled state and accessibility identifier. Both variants support these layouts:
+and disabled state. Both variants support these layouts:
 
 - `.textOnly` (default): labels without images.
 - `.textAndLeadingAsset`: images before the labels.
@@ -143,22 +143,6 @@ component spacing **only when grid margins are enabled**. It does not pin the ro
 place it in the application's pinned section header to control scrolling behavior.
 No sticky treatment is applied by default.
 
-### Expandable tabs
-
-The default tab type updates `selection` when activated. An item with
-`type: .expand(isExpanded:)` displays a chevron and toggles its expansion binding.
-The app renders the expanded content and controls selection independently.
-
-```swift
-OUDSContainedTabs(selection: $selection) {
-    OUDSTabItem(tag: 0, label: "Overview")
-    OUDSTabItem(tag: 1, label: "More", type: .expand(isExpanded: $showsMore))
-}
-if showsMore {
-    Text("Additional content")
-}
-```
-
 ### Skeleton
 
 Use `.showSkeleton(isVisible: true)` on either variant or a parent. Tabs render
@@ -167,15 +151,13 @@ is hidden from accessibility and cannot be activated while loading.
 
 ## Selection and accessibility
 
-- A group supports up to eight items. Tags must be unique and labels must be nonempty,
-  including asset-only labels. Invalid configurations fail with a diagnostic; items
-  are never silently truncated. Use stable domain identifiers, not changing array positions.
+- Keep the number of tabs small. Use unique, stable tags and nonempty labels,
+  including for asset-only items.
 - Selection is owned by the application. An unknown tag selects no item; removing
   or disabling an item does not implicitly modify the binding.
 - Empty groups render no tabs. Disabled items cannot be activated.
 - Each tab exposes one accessible button combining its label, description and indicator
-  description, with the selected trait when appropriate. Expandable items also report
-  whether they are expanded or collapsed. Images are decorative.
+  description, with the selected trait when appropriate. Images are decorative.
 - Native buttons support activation by keyboard, VoiceOver and the tvOS remote.
   Focus styling uses the theme's focus colors and border width.
 - Typography follows Dynamic Type, and leading/trailing placement follows RTL layout.
@@ -192,5 +174,4 @@ is hidden from accessibility and cannot be activated while loading.
 - ``OUDSTabItemsBuilder``
 - ``OUDSTabsLayout``
 - ``OUDSTabsDistribution``
-- ``OUDSTabItemType``
 - ``OUDSTabItemTrailing``

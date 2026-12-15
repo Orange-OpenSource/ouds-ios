@@ -16,48 +16,98 @@ import OUDSThemesContract
 import OUDSTokensSemantic
 import SwiftUI
 
-/// Resolves each state using the component provider, rather than borrowing another component's colors.
-struct TabStyle {
-    let theme: OUDSTheme
+// MARK: - Tab Style
+
+struct TabStyle: ViewModifier {
+
     let appearance: TabsAppearance
     let selected: Bool
     let interaction: OUDSButtonInteractionState
     let isFocused: Bool
+    let usesMinimumWidth: Bool
 
-    var contentColor: MultipleColorSemanticToken {
-        if appearance == .contained {
-            let tokens = theme.containedTabs
-            return selected
-                ? resolve(
-                    enabled: tokens.colorContentSelectedEnabled,
-                    hover: tokens.colorContentSelectedHover,
-                    pressed: tokens.colorContentSelectedPressed,
-                    disabled: tokens.colorContentSelectedDisabled,
-                    focus: tokens.colorContentSelectedFocus)
-                : resolve(
-                    enabled: tokens.colorContentUnselectedEnabled,
-                    hover: tokens.colorContentUnselectedHover,
-                    pressed: tokens.colorContentUnselectedPressed,
-                    disabled: tokens.colorContentUnselectedDisabled,
-                    focus: tokens.colorContentUnselectedFocus)
-        }
-        let tokens = theme.lineTabs
-        return selected
-            ? resolve(
-                enabled: tokens.colorContentSelectedEnabled,
-                hover: tokens.colorContentSelectedHover,
-                pressed: tokens.colorContentSelectedPressed,
-                disabled: theme.colors.actionDisabled,
-                focus: tokens.colorContentSelectedFocus)
-            : resolve(
-                enabled: tokens.colorContentUnselectedEnabled,
-                hover: tokens.colorContentUnselectedHover,
-                pressed: tokens.colorContentUnselectedPressed,
-                disabled: theme.colors.actionDisabled,
-                focus: tokens.colorContentUnselectedFocus)
+    @Environment(\.theme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
+    // MARK: Body
+
+    func body(content: Content) -> some View {
+        content
+            // A negative gap lets the indicator overlap the content's padding.
+            .padding(indicatorOnTop ? .top : .bottom, indicatorHeight + indicatorGap)
+            .overlay(alignment: indicatorOnTop ? .top : .bottom) { currentIndicator }
+            .frame(minWidth: usesMinimumWidth ? theme.sizes.minInteractiveAreaDefault : nil,
+                   minHeight: theme.sizes.minInteractiveAreaDefault)
+            .foregroundColor(contentColor)
+            .background(backgroundColor)
+            .overlay { tabBorder }
+            .clipShape(shape)
+            .overlay { focusRing }
     }
 
-    var backgroundColor: MultipleColorSemanticToken {
+    // MARK: Computed properties
+
+    private var indicatorOnTop: Bool { appearance == .contained }
+
+    private var currentIndicator: some View {
+        TabShape(topRadius: indicatorTopRadius, bottomRadius: indicatorBottomRadius)
+            .fill(indicatorColor)
+            .frame(height: indicatorHeight)
+            .opacity(indicatorOpacity)
+    }
+
+    @ViewBuilder
+    private var tabBorder: some View {
+        if appearance == .contained {
+            let color = borderColor
+            Rectangle().fill(color).frame(height: topWidth).frame(maxHeight: .infinity, alignment: .top)
+            Rectangle().fill(color).frame(height: bottomWidth).frame(maxHeight: .infinity, alignment: .bottom)
+            Rectangle().fill(color).frame(width: sideWidth).frame(maxWidth: .infinity, alignment: .leading)
+            Rectangle().fill(color).frame(width: sideWidth).frame(maxWidth: .infinity, alignment: .trailing)
+        }
+    }
+
+    @ViewBuilder
+    private var focusRing: some View {
+        if isFocused, interaction != .disabled {
+            shape
+                .stroke(theme.colors.borderFocus.color(for: colorScheme), lineWidth: theme.borders.widthFocus)
+                .padding(theme.borders.widthFocus / 2)
+        }
+    }
+
+    private var contentColor: MultipleColorSemanticToken {
+        if appearance == .contained {
+            return selected
+                ? resolve(
+                    enabled: theme.containedTabs.colorContentSelectedEnabled,
+                    hover: theme.containedTabs.colorContentSelectedHover,
+                    pressed: theme.containedTabs.colorContentSelectedPressed,
+                    disabled: theme.containedTabs.colorContentSelectedDisabled,
+                    focus: theme.containedTabs.colorContentSelectedFocus)
+                : resolve(
+                    enabled: theme.containedTabs.colorContentUnselectedEnabled,
+                    hover: theme.containedTabs.colorContentUnselectedHover,
+                    pressed: theme.containedTabs.colorContentUnselectedPressed,
+                    disabled: theme.containedTabs.colorContentUnselectedDisabled,
+                    focus: theme.containedTabs.colorContentUnselectedFocus)
+        }
+        return selected
+            ? resolve(
+                enabled: theme.lineTabs.colorContentSelectedEnabled,
+                hover: theme.lineTabs.colorContentSelectedHover,
+                pressed: theme.lineTabs.colorContentSelectedPressed,
+                disabled: theme.colors.actionDisabled,
+                focus: theme.lineTabs.colorContentSelectedFocus)
+            : resolve(
+                enabled: theme.lineTabs.colorContentUnselectedEnabled,
+                hover: theme.lineTabs.colorContentUnselectedHover,
+                pressed: theme.lineTabs.colorContentUnselectedPressed,
+                disabled: theme.colors.actionDisabled,
+                focus: theme.lineTabs.colorContentUnselectedFocus)
+    }
+
+    private var backgroundColor: MultipleColorSemanticToken {
         if appearance == .contained {
             let tokens = theme.containedTabs
             return selected
@@ -90,7 +140,7 @@ struct TabStyle {
                 focus: tokens.colorBgUnselectedFocus)
     }
 
-    var borderColor: MultipleColorSemanticToken {
+    private var borderColor: MultipleColorSemanticToken {
         let tokens = theme.containedTabs
         return selected
             ? resolve(
@@ -107,58 +157,55 @@ struct TabStyle {
                 focus: tokens.colorBorderUnselectedFocus)
     }
 
-    var indicatorColor: MultipleColorSemanticToken {
+    private var indicatorColor: MultipleColorSemanticToken {
         guard selected else { return theme.colors.opacityTransparent }
         if interaction == .disabled { return theme.colors.actionDisabled }
         return theme.colors.actionSelected
     }
 
-    var indicatorOpacity: Double {
+    private var indicatorOpacity: Double {
         if appearance == .contained {
             return selected ? theme.containedTabs.opacityCurrentIndicatorSelected : theme.containedTabs.opacityCurrentIndicatorUnselected
         }
         return selected ? 1 : theme.lineTabs.opacityCurrentIndicatorUnselected
     }
 
-    var indicatorHeight: CGFloat {
+    private var indicatorHeight: CGFloat {
         appearance == .line ? theme.lineTabs.sizeHeightCurrentIndicator : theme.containedTabs.sizeHeightCurrentIndicator
     }
 
-    var indicatorGap: CGFloat {
+    private var indicatorGap: CGFloat {
         appearance == .line ? theme.lineTabs.spaceRowGapCurrentIndicator : theme.containedTabs.spaceRowGapCurrentIndicator
     }
 
-    var blockPadding: CGFloat {
-        appearance == .line ? theme.lineTabs.spacePaddingBlockTab : theme.containedTabs.spacePaddingBlockTab
+    private var shape: TabShape {
+        switch appearance {
+        case .line:
+            TabShape(topRadius: theme.lineTabs.borderRadiusTopTab, bottomRadius: theme.lineTabs.borderRadiusBottomTab)
+        case .contained:
+            TabShape(topRadius: theme.containedTabs.borderRadiusTopTab, bottomRadius: theme.containedTabs.borderRadiusBottomTab)
+        }
     }
 
-    var topRadius: CGFloat {
-        appearance == .line ? theme.lineTabs.borderRadiusTopTab : theme.containedTabs.borderRadiusTopTab
-    }
-
-    var bottomRadius: CGFloat {
-        appearance == .line ? theme.lineTabs.borderRadiusBottomTab : theme.containedTabs.borderRadiusBottomTab
-    }
-
-    var indicatorTopRadius: CGFloat {
+    private var indicatorTopRadius: CGFloat {
         appearance == .line ? theme.lineTabs.borderRadiusTopCurrentIndicator : theme.borders.radiusNone
     }
 
-    var indicatorBottomRadius: CGFloat {
+    private var indicatorBottomRadius: CGFloat {
         appearance == .line ? theme.lineTabs.borderRadiusBottomCurrentIndicator : theme.borders.radiusNone
     }
 
-    var topWidth: CGFloat {
+    private var topWidth: CGFloat {
         if selected { return theme.containedTabs.borderWidthSelectedTopTab }
         return isInteracting ? theme.containedTabs.borderWidthUnselectedTopTabInteraction : theme.containedTabs.borderWidthUnselectedTopTab
     }
 
-    var bottomWidth: CGFloat {
+    private var bottomWidth: CGFloat {
         if selected { return theme.containedTabs.borderWidthSelectedBottomTab }
         return isInteracting ? theme.containedTabs.borderWidthUnselectedBottomTabInteraction : theme.containedTabs.borderWidthUnselectedBottomTab
     }
 
-    var sideWidth: CGFloat {
+    private var sideWidth: CGFloat {
         if selected { return theme.containedTabs.borderWidthSelectedStartEndTab }
         return isInteracting ? theme.containedTabs.borderWidthUnselectedStartEndInteraction : theme.containedTabs.borderWidthUnselectedStartEndTab
     }
@@ -166,6 +213,8 @@ struct TabStyle {
     private var isInteracting: Bool {
         interaction != .disabled && (isFocused || interaction == .hover || interaction == .pressed)
     }
+
+    // MARK: Helpers
 
     private func resolve(
         enabled: MultipleColorSemanticToken,
@@ -181,8 +230,9 @@ struct TabStyle {
     }
 }
 
-/// Different top/bottom radii, also available on iOS 15 (unlike UnevenRoundedRectangle).
-struct TabShape: Shape {
+// MARK: - Tag Shape
+
+private struct TabShape: Shape {
     let topRadius: CGFloat
     let bottomRadius: CGFloat
 
@@ -205,15 +255,4 @@ struct TabShape: Shape {
     }
 }
 
-struct TabBorder: View {
-    let style: TabStyle
-    var body: some View {
-        if style.appearance == .contained {
-            Rectangle().fill(style.borderColor).frame(height: style.topWidth).frame(maxHeight: .infinity, alignment: .top)
-            Rectangle().fill(style.borderColor).frame(height: style.bottomWidth).frame(maxHeight: .infinity, alignment: .bottom)
-            Rectangle().fill(style.borderColor).frame(width: style.sideWidth).frame(maxWidth: .infinity, alignment: .leading)
-            Rectangle().fill(style.borderColor).frame(width: style.sideWidth).frame(maxWidth: .infinity, alignment: .trailing)
-        }
-    }
-}
 #endif

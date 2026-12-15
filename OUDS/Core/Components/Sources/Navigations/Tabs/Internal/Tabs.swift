@@ -16,22 +16,28 @@ import OUDSFoundations
 import OUDSThemesContract
 import SwiftUI
 
+// MARK: - Tabs Appearance
+
 enum TabsAppearance {
     case line, contained
 }
 
+// MARK: - Tabs
+
 struct Tabs<Tag: Hashable>: View {
+
+    // MARK: Properties
+
     @Binding var selection: Tag
     let items: [OUDSTabItem<Tag>]
     let appearance: TabsAppearance
     let layout: OUDSTabsLayout
-    var distribution: OUDSTabsDistribution = .justified
+    let distribution: OUDSTabsDistribution
     let hasDivider: Bool
     let hasStrongLabel: Bool
-    var hasGridMargin = true
-    var hasStickyBackground = false
+    let hasGridMargin: Bool
+    let hasStickyBackground: Bool
 
-    @State private var contentHeight: CGFloat = 0
     @State private var availableWidth: CGFloat = 0
     @State private var measurements: [Tag: TabItemMeasurement] = [:]
 
@@ -39,6 +45,8 @@ struct Tabs<Tag: Hashable>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.oudsHorizontalSizeClass) private var gridSizeClass
     @Environment(\.skeletonState) private var skeletonState
+
+    // MARK: Body
 
     var body: some View {
         if !items.isEmpty {
@@ -58,11 +66,12 @@ struct Tabs<Tag: Hashable>: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityHidden(skeletonState != nil)
                 .frame(maxWidth: .infinity)
-                .onPreferenceChange(TabContentHeight.self) { contentHeight = $0 }
                 .onPreferenceChange(TabsAvailableWidth.self) { availableWidth = $0 }
                 .onPreferenceChange(TabMeasurements<Tag>.self) { measurements = $0 }
         }
     }
+
+    // MARK: Computer properties
 
     @ViewBuilder private var distributedRow: some View {
         switch distribution {
@@ -84,56 +93,12 @@ struct Tabs<Tag: Hashable>: View {
         }
     }
 
-    private func row(allocations: [Tag: TabItemAllocation], scrollSpace: Namespace.ID? = nil) -> some View {
-        HStack(alignment: .bottom, spacing: spacing) {
-            ForEach(items, id: \.tag) { item in
-                let selected = selection == item.tag
-                TabButton(item: item,
-                          selected: selected,
-                          appearance: appearance,
-                          layout: layout,
-                          hasStrongLabel: hasStrongLabel,
-                          allocation: allocations[item.tag],
-                          contentHeight: contentHeight)
-                {
-                    activate(item.tag)
-                }
-                .frame(width: allocations[item.tag]?.width)
-                .anchorPreference(key: TabsDividerBounds.self, value: .bounds) {
-                    appearance == .contained && hasDivider && selected ? [.selection: $0] : [:]
-                }
-                .background {
-                    if let scrollSpace {
-                        GeometryReader { geometry in
-                            Color.clear.preference(key: TabScrollFrames<Tag>.self, value: [item.tag: geometry.frame(in: .named(scrollSpace))])
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     private var preferredWidth: CGFloat? {
         let measured = items.compactMap { measurements[$0.tag] }
         guard measured.count == items.count else { return nil }
         return measured.reduce(spacing * CGFloat(max(0, items.count - 1))) { width, header in
             width + max(theme.sizes.minInteractiveAreaDefault, header.preferredWidth)
         }
-    }
-
-    private func allocations(within width: CGFloat) -> [Tag: TabItemAllocation] {
-        let measured = items.compactMap { measurements[$0.tag] }
-        guard width > 0, measured.count == items.count else { return [:] }
-        let allocations = switch distribution {
-        case .justified:
-            TabWidthAllocation.calculate(width: width, spacing: spacing, items: measured)
-        case .startAligned:
-            measured.flatMap { header in
-                let itemWidth = min(width, max(theme.sizes.minInteractiveAreaDefault, header.preferredWidth))
-                return TabWidthAllocation.calculate(width: itemWidth, spacing: 0, items: [header])
-            }
-        }
-        return Dictionary(uniqueKeysWithValues: zip(items.map(\.tag), allocations))
     }
 
     private var spacing: CGFloat {
@@ -156,16 +121,60 @@ struct Tabs<Tag: Hashable>: View {
 
     private var gridMargin: CGFloat { hasGridMargin ? theme.gridMargin(for: gridSizeClass) : 0 }
 
-    func activate(_ tag: Tag) {
-        guard let item = items.first(where: { $0.tag == tag }), item.isEnabled else { return }
-        switch item.type {
-        case .default:
-            selection = tag
-        case let .expand(isExpanded):
-            isExpanded.wrappedValue.toggle()
+    // MARK: Helpers
+
+    private func row(allocations: [Tag: TabItemAllocation], scrollSpace: Namespace.ID? = nil) -> some View {
+        HStack(alignment: .bottom, spacing: spacing) {
+            ForEach(items, id: \.tag) { item in
+                let selected = selection == item.tag
+                TabButton(item: item,
+                          selected: selected,
+                          appearance: appearance,
+                          layout: layout,
+                          hasStrongLabel: hasStrongLabel,
+                          allocation: allocations[item.tag])
+                {
+                    select(item.tag)
+                }
+                .frame(width: allocations[item.tag]?.width)
+                .anchorPreference(key: TabsDividerBounds.self, value: .bounds) {
+                    appearance == .contained && hasDivider && selected ? [.selection: $0] : [:]
+                }
+                .background {
+                    if let scrollSpace {
+                        GeometryReader { geometry in
+                            Color.clear.preference(key: TabScrollFrames<Tag>.self, value: [item.tag: geometry.frame(in: .named(scrollSpace))])
+                        }
+                    }
+                }
+            }
         }
+        // Let the tallest tab determine the height the other tabs fill.
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func allocations(within width: CGFloat) -> [Tag: TabItemAllocation] {
+        let measured = items.compactMap { measurements[$0.tag] }
+        guard width > 0, measured.count == items.count else { return [:] }
+        let allocations = switch distribution {
+        case .justified:
+            TabWidthAllocation.calculate(width: width, spacing: spacing, items: measured)
+        case .startAligned:
+            measured.flatMap { header in
+                let itemWidth = min(width, max(theme.sizes.minInteractiveAreaDefault, header.preferredWidth))
+                return TabWidthAllocation.calculate(width: itemWidth, spacing: 0, items: [header])
+            }
+        }
+        return Dictionary(uniqueKeysWithValues: zip(items.map(\.tag), allocations))
+    }
+
+    func select(_ tag: Tag) {
+        guard let item = items.first(where: { $0.tag == tag }), item.isEnabled else { return }
+        selection = item.tag
     }
 }
+
+// MARK: Tabs Sticky Style
 
 /// Sticky styling only changes the surface. The host decides whether to pin the row.
 private struct TabsStickyStyle: ViewModifier {

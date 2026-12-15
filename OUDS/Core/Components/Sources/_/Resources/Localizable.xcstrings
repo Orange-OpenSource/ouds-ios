@@ -1258,54 +1258,6 @@
         }
       }
     },
-    "core_tabs_collapsed_a11y" : {
-      "comment" : "Component - Tabs: collapsed expand tab",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مطوي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Collapsed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replié"
-          }
-        }
-      }
-    },
-    "core_tabs_expanded_a11y" : {
-      "comment" : "Component - Tabs: expanded expand tab",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "موسّع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expanded"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déplié"
-          }
-        }
-      }
-    },
     "core_tabs_next_a11y" : {
       "comment" : "Component - Tabs: scroll to the next tabs",
       "extractionState" : "manual",

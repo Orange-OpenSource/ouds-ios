@@ -15,16 +15,20 @@
 import OUDSThemesContract
 import SwiftUI
 
+// MARK: - Tabs Divider
+
 /// The contained divider continues across grid margins and gaps, leaving an opening
 /// only for the visible part of the selected tab.
 struct TabsDivider: ViewModifier {
+
     let appearance: TabsAppearance
     let isVisible: Bool
 
     @Environment(\.theme) private var theme
     @Environment(\.isEnabled) private var isEnabled
 
-    @ViewBuilder func body(content: Content) -> some View {
+    @ViewBuilder
+    func body(content: Content) -> some View {
         if isVisible, appearance == .line {
             content.background(alignment: .bottom) {
                 OUDSHorizontalDivider()
@@ -60,6 +64,8 @@ struct TabsDivider: ViewModifier {
         }
     }
 }
+
+// MARK: - Tabs Divider Bounds
 
 struct TabsDividerBounds: PreferenceKey {
     enum Element {

@@ -14,6 +14,8 @@
 #if !os(watchOS)
 import CoreGraphics
 
+// MARK: - Tab Item Measurement
+
 /// Natural header width, excluding the description, and preferred theme spacing.
 struct TabItemMeasurement: Equatable {
     let contentWidth: CGFloat
@@ -24,22 +26,29 @@ struct TabItemMeasurement: Equatable {
     var preferredWidth: CGFloat { contentWidth + padding }
 }
 
+// MARK: - Tab Item Allocation
+
 struct TabItemAllocation: Equatable {
     let width: CGFloat
     let leadingPadding: CGFloat
     let trailingPadding: CGFloat
 }
 
+// MARK: - Tab Width Allocation
+
 /// Keeps equal columns when they fit. Otherwise respects the natural header widths
 /// and reduces padding proportionally before allowing any necessary text wrapping.
-/// It never shrinks the font, truncates text or adds a scrolling distribution.
 enum TabWidthAllocation {
+
     static func calculate(width: CGFloat, spacing: CGFloat, items: [TabItemMeasurement]) -> [TabItemAllocation] {
         guard !items.isEmpty else { return [] }
+
+        // Reserve room for the gaps between tabs.
         let count = CGFloat(items.count)
         let available = max(0, width - max(0, spacing) * (count - 1))
         let equalWidth = available / count
 
+        // Use equal columns when every tab fits with its preferred padding.
         if items.allSatisfy({ $0.preferredWidth <= equalWidth }) {
             return items.map { TabItemAllocation(width: equalWidth, leadingPadding: $0.leadingPadding, trailingPadding: $0.trailingPadding) }
         }
@@ -47,6 +56,7 @@ enum TabWidthAllocation {
         let contentWidth = items.reduce(0) { $0 + $1.contentWidth }
         let padding = items.reduce(0) { $0 + $1.padding }
         if contentWidth <= available {
+            // Preserve the header widths, reduce padding as needed, and share any leftover space evenly.
             let paddingScale = padding > 0 ? min(1, max(0, (available - contentWidth) / padding)) : 0
             let extraWidth = max(0, available - contentWidth - padding * paddingScale) / count
             return items.map {
@@ -57,8 +67,7 @@ enum TabWidthAllocation {
             }
         }
 
-        // Even zero padding cannot fit intrinsically oversized headers. Let complete
-        // text wrap at its existing font size rather than clip or overflow the grid.
+        // If the headers still don't fit without padding, use equal columns and let the text wrap.
         return items.map { _ in
             TabItemAllocation(width: equalWidth, leadingPadding: 0, trailingPadding: 0)
         }
