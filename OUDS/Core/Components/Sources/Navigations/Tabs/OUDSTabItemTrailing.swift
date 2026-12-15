@@ -43,7 +43,7 @@
         case let .badge(.standard(label, _)), let .badge(.count(_, label, _)):
             label
         case let .tag(tag):
-            tag.accessibilityLabel
+            tag.type.accessibilityLabel
         }
     }
 }

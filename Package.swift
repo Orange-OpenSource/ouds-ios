@@ -316,7 +316,7 @@ let package = Package(
             dependencies: ["OUDSComponents", "OUDSThemesContract"],
             path: "OUDS/Core/Components/Tests",
             resources: [.process("Resources")]),
-        
+
         .target(
             name: "OUDSTokensComponent",
             dependencies: ["OUDSTokensSemantic"],
