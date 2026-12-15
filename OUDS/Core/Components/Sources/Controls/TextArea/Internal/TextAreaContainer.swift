@@ -31,8 +31,8 @@ struct TextAreaContainer: View {
     let excessCount: Int
     let status: OUDSTextArea.Status
     let isOutlined: Bool
-    let minLinesNumber: Int
-    let constrainedMaxHeight: Bool
+    let initialNumberOfLines: Int
+    let numberOfLinesBeforeScroll: Int
     let accessibilityHint: String?
     let bottomContent: AnyView?
     let showExtraTrailingSpace: Bool
@@ -60,8 +60,8 @@ struct TextAreaContainer: View {
                     TextAreaInputText(placeholder: placeholder ?? "",
                                       text: text,
                                       status: status,
-                                      minLinesNumber: minLinesNumber,
-                                      constrainedMaxHeight: constrainedMaxHeight)
+                                      initialNumberOfLines: initialNumberOfLines,
+                                      numberOfLinesBeforeScroll: numberOfLinesBeforeScroll)
                         .focused($focused)
                         .allowsHitTesting(status != .readOnly && status != .disabled)
                         .onTapGesture {

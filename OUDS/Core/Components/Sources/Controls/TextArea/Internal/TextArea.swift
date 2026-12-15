@@ -31,8 +31,8 @@ struct TextArea: View {
     let status: OUDSTextArea.Status
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
-    let constrainedMaxHeight: Bool
-    let minLinesNumber: Int
+    let initialNumberOfLines: Int
+    let numberOfLinesBeforeScroll: Int
     let showExtraTrailingSpace: Bool
     let bottomContent: AnyView?
 
@@ -48,8 +48,8 @@ struct TextArea: View {
          helperLink: OUDSTextArea.Helperlink? = nil,
          isOutlined: Bool = false,
          constrainedMaxWidth: Bool = false,
-         constrainedMaxHeight: Bool = true,
-         minLinesNumber: Int,
+         initialNumberOfLines: Int,
+         numberOfLinesBeforeScroll: Int,
          showExtraTrailingSpace: Bool,
          status: OUDSTextArea.Status = .enabled,
          bottomContent: AnyView? = nil)
@@ -62,8 +62,8 @@ struct TextArea: View {
         self.isOutlined = isOutlined
         self.status = status
         self.constrainedMaxWidth = constrainedMaxWidth
-        self.constrainedMaxHeight = constrainedMaxHeight
-        self.minLinesNumber = minLinesNumber
+        self.initialNumberOfLines = initialNumberOfLines
+        self.numberOfLinesBeforeScroll = numberOfLinesBeforeScroll
         self.bottomContent = bottomContent
         self.showExtraTrailingSpace = showExtraTrailingSpace
     }
@@ -113,8 +113,8 @@ struct TextArea: View {
                                   excessCount: excessCount,
                                   status: status,
                                   isOutlined: isOutlined,
-                                  minLinesNumber: minLinesNumber,
-                                  constrainedMaxHeight: constrainedMaxHeight,
+                                  initialNumberOfLines: initialNumberOfLines,
+                                  numberOfLinesBeforeScroll: numberOfLinesBeforeScroll,
                                   accessibilityHint: helperText?.accessibilityDescription(remainingCount: remainingCount),
                                   bottomContent: bottomContent,
                                   showExtraTrailingSpace: showExtraTrailingSpace)

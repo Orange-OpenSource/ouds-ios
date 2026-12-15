@@ -459,10 +459,14 @@ public struct OUDSTextArea: View {
                  helperLink: helperLink,
                  isOutlined: isOutlined,
                  constrainedMaxWidth: constrainedMaxWidth,
-                 constrainedMaxHeight: constrainedMaxHeight,
-                 minLinesNumber: 3,
+                 initialNumberOfLines: 3,
+                 numberOfLinesBeforeScroll: numberOfLinesBeforeScroll,
                  showExtraTrailingSpace: true,
                  status: status)
+    }
+
+    private var numberOfLinesBeforeScroll: Int {
+        constrainedMaxHeight ? 3 : 1_000_000
     }
 }
 #endif
