@@ -125,9 +125,11 @@ public final class OrangeCompactTheme: OUDSTheme, @unchecked Sendable {
     /// It uses also the providers of charts colors from Orange theme (`OrangeThemeColorChartSemanticTokensProvider`).
     ///
     /// - Parameters:
+    ///    - name: A name to give to the theme
     ///    - fontFamily: The font family to apply, by default `OrangeBrandFontRawTokens.familyBrandDefault`
     ///    - tuning: The `Tuning` to apply to the theme, by default `Tuning.OrangeFrance`
-    public init(fontFamily: FontFamilySemanticToken? = OrangeBrandFontRawTokens.familyBrandDefault,
+    public init(name: String = OrangeCompactTheme.name,
+                fontFamily: FontFamilySemanticToken? = OrangeBrandFontRawTokens.familyBrandDefault,
                 tuning: Tuning = Tuning.OrangeFrance)
     {
         let borders = OrangeCompactThemeBorderSemanticTokensProvider()
@@ -219,7 +221,7 @@ public final class OrangeCompactTheme: OUDSTheme, @unchecked Sendable {
                    toast: toast,
                    typography: typography,
                    resourcesBundle: Bundle.OrangeCompactTheme,
-                   name: Self.name,
+                   name: name,
                    fontFamily: fontFamily,
                    tuning: tuning)
     }
