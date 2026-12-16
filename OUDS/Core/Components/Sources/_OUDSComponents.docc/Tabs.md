@@ -48,6 +48,7 @@ but not on watchOS. They do not replace the app-level navigation of ``OUDSTabBar
 
 ```swift
 import OUDSSwiftUI
+import SwiftUI
 
 struct Sections: View {
     enum Section: Hashable { case overview, details }
@@ -76,8 +77,8 @@ raw or rich label, optional description, ``OUDSImage``, trailing badge or tag,
 and disabled state. Both variants support these layouts:
 
 - `.textOnly` (default): labels without images.
-- `.textAndLeadingAsset`: images before the labels.
-- `.textAndTopAsset`: images above the labels.
+- `.textLeadingAsset`: images before the labels.
+- `.textTopAsset`: images above the labels.
 - `.assetOnly`: images without visible labels or descriptions. Labels remain mandatory for accessibility.
 
 Each item must supply an image in an asset layout. The builder supports items,

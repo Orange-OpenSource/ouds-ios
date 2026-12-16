@@ -30,14 +30,25 @@ Available on iOS/iPadOS 15+, macOS 13+, tvOS 16+ and visionOS 1+.
 
 OUDSLineTabs(selection: $section, distribution: .startAligned(showsPreviousButton: false)) {
     OUDSTabItem(tag: 0, label: "Overview")
-    OUDSTabItem(tag: 1, label: .rich(detailsLabel), description: "Recent activity",
+    OUDSTabItem(tag: 1, label: .rich(AttributedString("Details")), description: "Recent activity",
                 trailing: .badge(.count(3, accessibilityLabel: "3 new items")))
 }
 ```
 
+The array initializer works with the same selection binding:
+
+```swift
+OUDSContainedTabs(selection: $section, tabs: [
+    OUDSTabItem(tag: 0, label: "Overview"),
+    OUDSTabItem(tag: 1, label: "Details", trailing: .tag(OUDSTag(label: "New", size: .small))),
+], hasDivider: false)
+```
+
 - Activating an enabled tab updates the selection binding. The app renders the selected section.
 - The builder accepts arrays, conditions and Swift `for` loops. The `tabs:` array initializer uses the same item model.
-- Defaults: justified distribution, text-only layout, strong labels and grid margins. Each asset layout needs an `OUDSImage` on every item; asset-only items still need accessible labels.
+- Both variants default to justified distribution, strong labels and grid margins.
+- Layouts: `.textOnly` (default), `.textLeadingAsset` (asset before the label), `.textTopAsset` (asset above the label) and `.assetOnly` (asset without visible text). Supply an `OUDSImage` on every tab in an asset layout and keep the label for accessibility in `.assetOnly`.
+- Line tabs show the bottom divider by default. Contained tabs follow the theme when `hasDivider` is `true` (the default). Set `hasDivider: false` to hide the divider in either variant.
 - `trailing` accepts a standard badge (`.extraSmall`), a count badge (`.medium`) or an `OUDSTag`. Badge sizes are enforced by the tabs component.
 - Badges follow the label on tabs without an image and overlay the image's top trailing corner on tabs that display one. Tags follow the visible label or the image in asset-only layout.
 - `.justified` shares the available width and reduces padding if needed. If the headers still do not fit, the row scrolls at the tabs' preferred widths without scroll buttons.

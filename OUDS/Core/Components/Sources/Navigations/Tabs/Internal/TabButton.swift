@@ -13,6 +13,7 @@
 
 #if !os(watchOS)
 import OUDSThemesContract
+import OUDSTokensSemantic
 import SwiftUI
 
 // MARK: - Tab Button
@@ -71,7 +72,7 @@ struct TabButton<Tag: Hashable>: View {
 
     private var preferredInlinePadding: (leading: CGFloat, trailing: CGFloat) {
         let compact = sizeClass == .compact
-        let hasLeadingAsset = layout == .textAndLeadingAsset
+        let hasLeadingAsset = layout == .textLeadingAsset
         let hasTrailingIndicator = item.trailing != nil
 
         if appearance == .contained {
@@ -81,7 +82,7 @@ struct TabButton<Tag: Hashable>: View {
             return (hasLeadingAsset ? iconStart : standard, hasTrailingIndicator ? indicatorEnd : standard)
         }
 
-        if layout == .textAndTopAsset || layout == .assetOnly {
+        if layout == .textTopAsset || layout == .assetOnly {
             let vertical = compact ? theme.lineTabs.spacePaddingInlineTabVerticalMobile : theme.lineTabs.spacePaddingInlineTabVerticalTablet
             return (vertical, vertical)
         }
@@ -94,7 +95,7 @@ struct TabButton<Tag: Hashable>: View {
 
     private var headerMeasurement: some View {
         let padding = preferredInlinePadding
-        return content(includesDescription: false)
+        return content(descriptionColor: nil)
             .fixedSize(horizontal: true, vertical: true)
             .hidden()
             .background {
@@ -163,15 +164,20 @@ struct TabButton<Tag: Hashable>: View {
     // MARK: Helpers
 
     private func tabContent(for interaction: OUDSButtonInteractionState) -> some View {
-        content(includesDescription: true)
+        let style = TabStyle(appearance: appearance,
+                             selected: selected,
+                             interaction: interaction,
+                             isFocused: isFocused,
+                             usesMinimumWidth: allocation == nil)
+        let descriptionColor = layout.hasText && item.description != nil
+            ? style.contentColor(in: theme, forDescription: true)
+            : nil
+
+        return content(descriptionColor: descriptionColor)
             .fixedSize(horizontal: false, vertical: true)
             .padding(contentPadding)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .modifier(TabStyle(appearance: appearance,
-                               selected: selected,
-                               interaction: interaction,
-                               isFocused: isFocused,
-                               usesMinimumWidth: allocation == nil))
+            .modifier(style)
             .overlay(alignment: .topLeading) { headerMeasurement }
             .contentShape(Rectangle())
             .accessibilityHidden(true)
@@ -188,32 +194,33 @@ struct TabButton<Tag: Hashable>: View {
     }
 
     @ViewBuilder
-    private func content(includesDescription: Bool) -> some View {
+    private func content(descriptionColor: MultipleColorSemanticToken?) -> some View {
         if layout == .assetOnly {
             HStack(spacing: theme.spaces.columnGap2xsmall) {
                 image
                 inlineTrailing
             }
-        } else if layout == .textAndTopAsset {
+        } else if layout == .textTopAsset {
             VStack(spacing: theme.spaces.rowGap3xsmall) {
                 image
-                texts(includesDescription: includesDescription)
+                texts(descriptionColor: descriptionColor)
             }
-        } else { // .textAndLeadingAsset or .textOnly
+        } else { // .textLeadingAsset or .textOnly
             HStack(spacing: theme.spaces.columnGapXsmall) {
                 image
-                texts(includesDescription: includesDescription)
+                texts(descriptionColor: descriptionColor)
                     .layoutPriority(1)
             }
         }
     }
 
-    private func texts(includesDescription: Bool) -> some View {
+    private func texts(descriptionColor: MultipleColorSemanticToken?) -> some View {
         VStack(spacing: theme.spaces.fixedNone) {
             labelRow
-            if includesDescription, let description = item.description {
+            if let descriptionColor, let description = item.description {
                 text(description)
                     .bodyDefaultSmall(theme)
+                    .foregroundColor(descriptionColor)
                     .lineLimit(nil)
                     .fixedSize(horizontal: false, vertical: true)
             }

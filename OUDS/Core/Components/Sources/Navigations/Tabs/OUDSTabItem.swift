@@ -84,10 +84,10 @@ public struct OUDSTabItem<Tag: Hashable> {
     case textOnly
 
     /// An asset before the label, respecting the reading direction.
-    case textAndLeadingAsset
+    case textLeadingAsset
 
     /// An asset above the label.
-    case textAndTopAsset
+    case textTopAsset
 
     /// An asset without visible text. The item's label is still required for accessibility.
     case assetOnly

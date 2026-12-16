@@ -492,6 +492,7 @@ The same `OUDSTextualContent` (`"literal"` / `.raw(_:)`, `.localized(_:tableName
 | Component | Parameters |
 |---|---|
 | `OUDSListItemData` | `label` (through `.textual(_:isBold:)`), `description`, `overline`, `extraLabel`, `helperText` |
+| `OUDSTabItem` | `label` and `description`, in both `OUDSLineTabs` and `OUDSContainedTabs` |
 | `OUDSBulletList.Item` | the text (first parameter) |
 | `OUDSAlertMessage` | `description`, `bulletList` (array of `OUDSTextualContent`) |
 | `OUDSSwitchItem`, `OUDSCheckboxItem`, `OUDSCheckboxItemIndeterminate`, `OUDSRadioItem` | `errorText` |
@@ -541,7 +542,7 @@ Load the matching skill for the component family you need. Each family skill mir
 | Foundations | `ouds-ios-components-foundations` | OUDSDisplay, OUDSHeading, OUDSLabel, OUDSBody, OUDSCode |
 | Indicators | `ouds-ios-components-indicators` | OUDSBadge*, OUDSTag, OUDSInputTag, OUDSCircularProgressIndicator, OUDSLinearProgressIndicator |
 | Layouts | `ouds-ios-components-layouts` | OUDSColoredSurface, OUDSHorizontalDivider, OUDSVerticalDivider |
-| Navigations | `ouds-ios-components-navigations` | OUDSLink, list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSTabBar, OUDSToolBarItem / `toolBarTop` / `toolBarBottom` |
+| Navigations | `ouds-ios-components-navigations` | OUDSLink, list items (OUDSStaticListItem, OUDSNavigationListItem, OUDSActionListItem, OUDSNavigationLink), OUDSLineTabs, OUDSContainedTabs, OUDSTabBar, OUDSToolBarItem / `toolBarTop` / `toolBarBottom` |
 
 ---
 ## Detection grep commands

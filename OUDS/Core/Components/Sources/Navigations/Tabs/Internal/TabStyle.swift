@@ -38,7 +38,7 @@ struct TabStyle: ViewModifier {
             .overlay(alignment: indicatorOnTop ? .top : .bottom) { currentIndicator }
             .frame(minWidth: usesMinimumWidth ? theme.sizes.minInteractiveAreaDefault : nil,
                    minHeight: theme.sizes.minInteractiveAreaDefault)
-            .foregroundColor(contentColor)
+            .foregroundColor(contentColor(in: theme))
             .background(backgroundColor)
             .overlay { tabBorder }
             .clipShape(shape)
@@ -78,35 +78,37 @@ struct TabStyle: ViewModifier {
         }
     }
 
-    private var contentColor: MultipleColorSemanticToken {
+    func contentColor(in theme: OUDSTheme, forDescription: Bool = false) -> MultipleColorSemanticToken {
         if appearance == .contained {
+            let tokens = theme.containedTabs
             return selected
                 ? resolve(
-                    enabled: theme.containedTabs.colorContentSelectedEnabled,
-                    hover: theme.containedTabs.colorContentSelectedHover,
-                    pressed: theme.containedTabs.colorContentSelectedPressed,
-                    disabled: theme.containedTabs.colorContentSelectedDisabled,
-                    focus: theme.containedTabs.colorContentSelectedFocus)
+                    enabled: forDescription ? tokens.colorContentSelectedEnabledDescription : tokens.colorContentSelectedEnabled,
+                    hover: tokens.colorContentSelectedHover,
+                    pressed: tokens.colorContentSelectedPressed,
+                    disabled: tokens.colorContentSelectedDisabled,
+                    focus: tokens.colorContentSelectedFocus)
                 : resolve(
-                    enabled: theme.containedTabs.colorContentUnselectedEnabled,
-                    hover: theme.containedTabs.colorContentUnselectedHover,
-                    pressed: theme.containedTabs.colorContentUnselectedPressed,
-                    disabled: theme.containedTabs.colorContentUnselectedDisabled,
-                    focus: theme.containedTabs.colorContentUnselectedFocus)
+                    enabled: forDescription ? tokens.colorContentUnselectedEnabledDescription : tokens.colorContentUnselectedEnabled,
+                    hover: tokens.colorContentUnselectedHover,
+                    pressed: tokens.colorContentUnselectedPressed,
+                    disabled: tokens.colorContentUnselectedDisabled,
+                    focus: tokens.colorContentUnselectedFocus)
         }
+        let tokens = theme.lineTabs
         return selected
             ? resolve(
-                enabled: theme.lineTabs.colorContentSelectedEnabled,
-                hover: theme.lineTabs.colorContentSelectedHover,
-                pressed: theme.lineTabs.colorContentSelectedPressed,
+                enabled: forDescription ? tokens.colorContentSelectedEnabledDescription : tokens.colorContentSelectedEnabled,
+                hover: tokens.colorContentSelectedHover,
+                pressed: tokens.colorContentSelectedPressed,
                 disabled: theme.colors.actionDisabled,
-                focus: theme.lineTabs.colorContentSelectedFocus)
+                focus: tokens.colorContentSelectedFocus)
             : resolve(
-                enabled: theme.lineTabs.colorContentUnselectedEnabled,
-                hover: theme.lineTabs.colorContentUnselectedHover,
-                pressed: theme.lineTabs.colorContentUnselectedPressed,
+                enabled: forDescription ? tokens.colorContentUnselectedEnabledDescription : tokens.colorContentUnselectedEnabled,
+                hover: tokens.colorContentUnselectedHover,
+                pressed: tokens.colorContentUnselectedPressed,
                 disabled: theme.colors.actionDisabled,
-                focus: theme.lineTabs.colorContentUnselectedFocus)
+                focus: tokens.colorContentUnselectedFocus)
     }
 
     private var backgroundColor: MultipleColorSemanticToken {

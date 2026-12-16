@@ -99,10 +99,10 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
     ///
     /// - Parameters:
     ///   - selection: The selected tag, owned by the application.
-    ///   - tabs: Up to eight items with unique tags and nonempty labels, in reading order.
+    ///   - tabs: The tabs with unique tags and nonempty labels, in reading order.
     ///   - layout: Text only by default. Asset layouts require an image on every item.
     ///   - distribution: Justified by default. Start-aligned tabs scroll when they do not fit.
-    ///   - hasDivider: Set to `false` to hide the bottom divider. By default, the divider follows the theme.
+    ///   - hasDivider: Defaults to `true`, which follows the theme. Set to `false` to hide the bottom divider.
     ///   - hasStrongLabel: Whether labels use strong typography. Defaults to `true`.
     ///   - hasGridMargin: Whether the row includes the theme's horizontal grid margins. Defaults to `true`.
     ///   - hasStickyBackground: Whether to apply sticky styling, only with grid margins. Does not pin the view.
@@ -144,7 +144,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
     ///   - selection: The selected tag, owned by the application.
     ///   - layout: Text only by default. Asset layouts require an image on every item.
     ///   - distribution: Justified by default. Start-aligned tabs scroll when they do not fit.
-    ///   - hasDivider: Whether a divider is displayed below the row. Defaults to `true`.
+    ///   - hasDivider: Defaults to `true`, which follows the theme. Set to `false` to hide the bottom divider.
     ///   - hasStrongLabel: Whether labels use strong typography. Defaults to `true`.
     ///   - hasGridMargin: Whether the row includes the theme's horizontal grid margins. Defaults to `true`.
     ///   - hasStickyBackground: Whether to apply the sticky background and spacing. Only active with grid margins; does not pin the view.
