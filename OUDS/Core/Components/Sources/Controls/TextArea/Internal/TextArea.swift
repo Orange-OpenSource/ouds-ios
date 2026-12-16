@@ -18,7 +18,7 @@ import OUDSTokensComponent
 import OUDSTokensSemantic
 import SwiftUI
 
-/// Internal Text Area used by ``OUDSTextArea`` and ``OUDSChatInput``.
+/// Internal text area used by ``OUDSTextArea`` and ``OUDSChatInput``.
 struct TextArea: View {
 
     // MARK: - Properties
@@ -41,6 +41,7 @@ struct TextArea: View {
 
     // MARK: - Initializers
 
+    // swiftlint:disable function_default_parameter_at_end
     /// Creates a text area.
     init(label: String,
          text: Binding<String>,
@@ -70,6 +71,8 @@ struct TextArea: View {
         self.bottomContent = bottomContent
         self.showExtraTrailingSpace = showExtraTrailingSpace
     }
+
+    // swiftlint:enable function_default_parameter_at_end
 
     // MARK: - Over-limit helpers
 
@@ -144,13 +147,11 @@ struct TextArea: View {
                minHeight: theme.textArea.sizeMinHeightInput,
                alignment: .leading)
         .skeleton()
-        .componentDebugOverlay()
     }
 }
 
 // MARK: - Status helpers
 
-// swiftlint:disable no_grouping_extension
 @available(iOS 15, macOS 13, visionOS 1, *)
 extension OUDSTextArea.Status {
 
@@ -164,5 +165,4 @@ extension OUDSTextArea.Status {
         }
     }
 }
-// swiftlint:enable no_grouping_extension
 #endif

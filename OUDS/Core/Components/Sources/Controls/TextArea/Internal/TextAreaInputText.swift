@@ -31,10 +31,10 @@ struct TextAreaInputText: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.additionalTraits) private var additionalTraits
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.additionalTraits) private var additionalTraits
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     // MARK: - Body
 
@@ -65,14 +65,16 @@ struct TextAreaInputText: View {
         }
     }
 
+    // MARK: - Private helpers
+
     private var lineHeight: CGFloat {
-        let sementiToken = if horizontalSizeClass == .compact || verticalSizeClass == .compact {
+        let token = if horizontalSizeClass == .compact || verticalSizeClass == .compact {
             theme.fonts.labelModerateLarge.compact
         } else {
             theme.fonts.labelModerateLarge.regular
         }
 
-        return sementiToken.lineHeight * dynamicTypeSize.percentageRate / 100
+        return token.lineHeight * dynamicTypeSize.percentageRate / 100
     }
 
     private var minHeight: CGFloat {
@@ -82,8 +84,6 @@ struct TextAreaInputText: View {
     private var maxHeight: CGFloat {
         CGFloat(numberOfLinesBeforeScroll) * lineHeight
     }
-
-    // MARK: - Private helpers
 
     @ViewBuilder
     private var rawTextEditor: some View {

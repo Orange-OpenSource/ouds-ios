@@ -20,7 +20,7 @@ struct ChatInputBottomActions: View {
     // MARK: Properties
 
     let sendAction: () -> Void
-    let iconButtons: [OUDSChatInput.BottomIconButton]
+    let iconButtons: [OUDSChatInput.IconButton]
     let slot: AnyView?
     let status: OUDSTextArea.Status
 
@@ -36,7 +36,6 @@ struct ChatInputBottomActions: View {
 
             if let slot {
                 Spacer()
-
                 slot
             }
 

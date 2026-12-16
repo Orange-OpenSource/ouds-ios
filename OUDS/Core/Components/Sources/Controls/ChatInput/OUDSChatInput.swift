@@ -18,27 +18,20 @@ import OUDSTokensComponent
 import OUDSTokensSemantic
 import SwiftUI
 
-// swiftlint:disable file_length
-
 /// A multiline composer for drafting and sending chat messages.
 ///
 /// ``OUDSChatInput`` uses the text-entry behavior of ``OUDSTextArea`` and adds a send button
 /// and optional action buttons below the editing area. The component calls the supplied
-/// `sandAction` closure when the send button is tapped; it does not clear the text, validate
+/// `sendAction` closure when the send button is tapped; it does not clear the text, validate
 /// the message, or send it to a service. Implement those behaviors in the closure.
 ///
 /// The editor starts at one line and grows until it reaches `numberOfLinesBeforeScroll`,
-/// then scrolls its text. This parameter defaults to ``OUDSChatInput/MaxLines`` (10) for
+/// then scrolls its text. This parameter defaults to ``OUDSChatInput/maxLines`` (10) for
 /// both initializers. Choose a value from 2 through 10 to stay within the documented range.
-///
-/// The label, placeholder, helper text, helper link, outlined appearance, width constraint,
-/// and enabled, loading, error, read-only, and disabled statuses follow ``OUDSTextArea``.
-/// In read-only and disabled statuses, the send and optional action buttons are disabled too.
-/// An error message replaces the helper text.
 ///
 /// ## Additional action buttons
 ///
-/// Pass `BottomIconButton` values to `bottomIconButton` to show app-specific actions before
+/// Pass `IconButton` values to `bottomButtons` to show app-specific actions before
 /// the send button, such as adding an attachment. The buttons appear in the order provided.
 /// Both initializers support this parameter.
 ///
@@ -50,7 +43,7 @@ import SwiftUI
 /// ## Fixed height (number of lines)
 ///
 /// Set `numberOfLinesBeforeScroll` to choose how many lines can be visible before the editor scrolls.
-/// It defaults to ``OUDSChatInput/MaxLines`` (10); values from 2 through 10 are the documented range.
+/// It defaults to ``OUDSChatInput/maxLines`` (10); values from 2 through 10 are the documented range.
 /// For example, set `numberOfLinesBeforeScroll` to `4` for a shorter composer.
 ///
 /// ## Code samples
@@ -81,8 +74,8 @@ import SwiftUI
 /// ```swift
 /// OUDSChatInput(label: "Message",
 ///               text: $message,
-///               bottomIconButton: [
-///                   OUDSChatInput.BottomIconButton(image: OUDSImage(name: "functional-actions-attachment")) {
+///               bottomButtons: [
+///                   OUDSChatInput.IconButton(image: OUDSImage(name: "functional-actions-attachment")) {
 ///                       selectAttachment()
 ///                   }
 ///               ],
@@ -116,7 +109,7 @@ import SwiftUI
 /// ![A chat input component in light and dark modes with Wireframe theme](component_chatInput_Wireframe)
 ///
 /// - Version: 1.0.0 (Figma component design version)
-/// - Since: 1.4.0
+/// - Since: 4.1.0
 @available(iOS 15, macOS 13, visionOS 1, *)
 public struct OUDSChatInput: View {
 
@@ -128,23 +121,23 @@ public struct OUDSChatInput: View {
     let helperText: OUDSTextArea.HelperText?
     let helperLink: OUDSTextArea.Helperlink?
     let status: OUDSTextArea.Status
-    let bottomIconButton: [BottomIconButton]
+    let bottomButtons: [IconButton]
     let bottomSlot: AnyView?
-    let sandAction: () -> Void
+    let sendAction: () -> Void
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
     let numberOfLinesBeforeScroll: Int
 
     /// The maximum number of lines visible before scroll
-    public static let MaxLines: Int = 10
+    public static let maxLines: Int = 10
 
-    @Environment(\.theme) private var theme
+    // MARK: - Icon Button
 
     /// An app-specific icon action displayed below the chat input, before the send button.
-    public struct BottomIconButton: View {
+    public struct IconButton: View {
+        let id: UUID
         let image: OUDSImage
         let action: () -> Void
-        let id: UUID
 
         /// Creates an additional chat input action.
         ///
@@ -177,40 +170,40 @@ public struct OUDSChatInput: View {
     ///    - helperText: Optional supporting text or character limit, displayed below the composer.
     ///      An error status replaces it. Defaults to `nil`.
     ///    - helperLink: Optional link displayed below the helper text. Defaults to `nil`.
-    ///    - bottomIconButton: Optional app-specific actions displayed before the send button.
+    ///    - bottomButtons: Optional app-specific actions displayed before the send button.
     ///    - bottomSlot: Optional custom content displayed between the bottom icon buttons and the send button.
     ///    - isOutlined: When `true`, draws a full border on a transparent background. Defaults to `false`.
     ///    - constrainedMaxWidth: When `true`, limits the width to the theme's maximum text-area width.
     ///      Defaults to `false`.
-    ///    - numberOfLinesBeforeScroll: The maximum number of visible lines before the editor scrolls. Defaults to ``OUDSChatInput/MaxLines`` (10); choose a value from 2 through 10.
+    ///    - numberOfLinesBeforeScroll: The maximum number of visible lines before the editor scrolls. Defaults to ``OUDSChatInput/maxLines`` (10).
     ///    - status: The composer status. Defaults to `.enabled`.
-    ///    - sandAction: The closure called when the send button is tapped. It is responsible for
+    ///    - sendAction: The closure called when the send button is tapped. It is responsible for
     ///      handling and, if needed, clearing the composed message.
     public init(label: String,
                 text: Binding<String>,
                 placeholder: String? = nil,
                 helperText: OUDSTextArea.HelperText? = nil,
                 helperLink: OUDSTextArea.Helperlink? = nil,
-                bottomIconButton: [BottomIconButton] = [],
+                bottomButtons: [IconButton] = [],
                 bottomSlot: AnyView? = nil,
                 isOutlined: Bool = false,
                 constrainedMaxWidth: Bool = false,
-                numberOfLinesBeforeScroll: Int = Self.MaxLines,
+                numberOfLinesBeforeScroll: Int = Self.maxLines,
                 status: OUDSTextArea.Status = .enabled,
-                sandAction: @escaping () -> Void)
+                sendAction: @escaping () -> Void)
     {
         self.label = label
         self.text = text
         self.placeholder = placeholder
         self.helperText = helperText
         self.helperLink = helperLink
-        self.bottomIconButton = bottomIconButton
+        self.bottomButtons = bottomButtons
         self.bottomSlot = bottomSlot
         self.isOutlined = isOutlined
         self.status = status
         self.constrainedMaxWidth = constrainedMaxWidth
         self.numberOfLinesBeforeScroll = numberOfLinesBeforeScroll
-        self.sandAction = sandAction
+        self.sendAction = sendAction
     }
 
     // swiftlint:disable function_default_parameter_at_end
@@ -230,14 +223,14 @@ public struct OUDSChatInput: View {
     ///    - placeholder: A hint displayed when `text` is empty. Defaults to `nil`.
     ///    - helperText: Optional supporting text or character limit. Defaults to `nil`.
     ///    - helperLink: Optional link displayed below the helper text. Defaults to `nil`.
-    ///    - bottomIconButton: Optional app-specific actions displayed before the send button.
+    ///    - bottomButtons: Optional app-specific actions displayed before the send button.
     ///    - bottomSlot: Optional custom content displayed between the bottom icon buttons and the send button.
     ///    - isOutlined: When `true`, draws a full border on a transparent background. Defaults to `false`.
     ///    - constrainedMaxWidth: When `true`, limits the width to the theme's maximum text-area width.
     ///      Defaults to `false`.
-    ///    - numberOfLinesBeforeScroll: The maximum number of visible lines before the editor scrolls. Defaults to ``OUDSChatInput/MaxLines`` (10); choose a value from 2 through 10.
+    ///    - numberOfLinesBeforeScroll: The maximum number of visible lines before the editor scrolls. Defaults to ``OUDSChatInput/maxLines`` (10).
     ///    - status: The composer status. Defaults to `.enabled`.
-    ///    - sandAction: The closure called when the send button is tapped. It is responsible for
+    ///    - sendAction: The closure called when the send button is tapped. It is responsible for
     ///      handling and, if needed, clearing the composed message.
     public init(_ key: LocalizedStringKey,
                 tableName: String? = nil,
@@ -246,26 +239,26 @@ public struct OUDSChatInput: View {
                 placeholder: String? = nil,
                 helperText: OUDSTextArea.HelperText? = nil,
                 helperLink: OUDSTextArea.Helperlink? = nil,
-                bottomIconButton: [BottomIconButton] = [],
+                bottomButtons: [IconButton] = [],
                 bottomSlot: AnyView? = nil,
                 isOutlined: Bool = false,
                 constrainedMaxWidth: Bool = false,
-                numberOfLinesBeforeScroll: Int = Self.MaxLines,
+                numberOfLinesBeforeScroll: Int = Self.maxLines,
                 status: OUDSTextArea.Status = .enabled,
-                sandAction: @escaping () -> Void)
+                sendAction: @escaping () -> Void)
     {
         self.init(label: key.resolved(tableName: tableName, bundle: bundle),
                   text: text,
                   placeholder: placeholder,
                   helperText: helperText,
                   helperLink: helperLink,
-                  bottomIconButton: bottomIconButton,
+                  bottomButtons: bottomButtons,
                   bottomSlot: bottomSlot,
                   isOutlined: isOutlined,
                   constrainedMaxWidth: constrainedMaxWidth,
                   numberOfLinesBeforeScroll: numberOfLinesBeforeScroll,
                   status: status,
-                  sandAction: sandAction)
+                  sendAction: sendAction)
     }
 
     // swiftlint:enable function_default_parameter_at_end
@@ -286,16 +279,15 @@ public struct OUDSChatInput: View {
                  showExtraTrailingSpace: false,
                  status: status,
                  bottomContent: bottomContent)
+            .componentDebugOverlay()
     }
 
     /// Build the bottom action area with customer buttons and the send button
     private var bottomContent: AnyView {
-        AnyView(ChatInputBottomActions(sendAction: sandAction,
-                                       iconButtons: bottomIconButton,
+        AnyView(ChatInputBottomActions(sendAction: sendAction,
+                                       iconButtons: bottomButtons,
                                        slot: bottomSlot,
                                        status: status))
     }
 }
-
-// swiftlint:enable no_grouping_extension
 #endif

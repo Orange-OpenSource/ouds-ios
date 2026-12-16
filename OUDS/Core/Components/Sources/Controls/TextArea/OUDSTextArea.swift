@@ -18,8 +18,6 @@ import OUDSTokensComponent
 import OUDSTokensSemantic
 import SwiftUI
 
-// swiftlint:disable file_length
-
 /// Text area is a UI element that allows to type, edit, or select longer blocks of textual data, such as comments, messages or descriptions;
 /// by expanding vertically and offering more space to input text.
 /// It provides a visual and interactive affordance for multiline text entry while supporting labels, placeholders, descriptions, and validation feedback.
@@ -214,8 +212,6 @@ public struct OUDSTextArea: View {
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
     let constrainedMaxHeight: Bool
-
-    @Environment(\.theme) private var theme
 
     // MARK: - Status
 
@@ -464,10 +460,11 @@ public struct OUDSTextArea: View {
                  numberOfLinesBeforeScroll: numberOfLinesBeforeScroll,
                  showExtraTrailingSpace: true,
                  status: status)
+            .componentDebugOverlay()
     }
 
     private var numberOfLinesBeforeScroll: Int {
-        constrainedMaxHeight ? 3 : 1_000_000
+        constrainedMaxHeight ? 3 : 1_000_000 // NOTE: #1790 - Why 1,000,000?
     }
 }
 #endif

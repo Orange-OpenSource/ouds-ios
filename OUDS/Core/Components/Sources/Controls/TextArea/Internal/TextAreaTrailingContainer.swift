@@ -36,14 +36,14 @@ struct TextAreaTrailingContainer: View {
     let isSmallLabel: Bool
     /// `true` if an extra space if reserved even if there is no error or progress indicator (OUDSTextArea)
     let showExtraTrailingSpace: Bool
+    let isChatInput: Bool
 
     @Environment(\.theme) private var theme
 
     // MARK: - Body
 
     var body: some View {
-        // Check if space must be reserved if there is no indicator (i.e. error icon
-        // or progress indicator)
+        // Check if space must be reserved if there is no indicator (i.e. error icon or progress indicator)
         if showExtraTrailingSpace || hasIndicator {
             // Here, space must be reserved or an indicator should be presented:
             // The slot size is always button.sizeIconOnlyDefault + 2 × button.spaceInsetIconOnlyDefault (horizontal).
@@ -51,7 +51,7 @@ struct TextAreaTrailingContainer: View {
             ZStack {
                 // Invisible placeholder — always present to hold the slot size.
                 Color.clear
-                    .frame(width: theme.button.sizeIconOnlyDefault + 2 * theme.button.spaceInsetIconOnlyDefault,
+                    .frame(width: theme.button.sizeIconOnlyDefault + 2 * horizontalPadding,
                            height: theme.button.sizeIconOnlyDefault)
 
                 if status.errorMessage != nil {
@@ -60,15 +60,24 @@ struct TextAreaTrailingContainer: View {
                     errorIcon
                 } else if case let .loading(progress) = status {
                     TextInputCircularProgressIndicator(progress: progress)
-                        .padding(.horizontal, theme.button.spaceInsetIconOnlyDefault)
+                        .padding(.horizontal, horizontalPadding)
                         .padding(.vertical, verticalPadding)
                 }
             }
-            .frame(minWidth: theme.button.sizeMinWidthDefault)
+            .frame(minWidth: isChatInput ? nil : theme.button.sizeMinWidthDefault)
         }
     }
 
     // MARK: - Helpers
+
+    var hasIndicator: Bool {
+        switch status {
+        case .error, .loading:
+            true
+        default:
+            isOverLimit
+        }
+    }
 
     private var errorIcon: some View {
         Image(decorative: "Component-alert-important-fill", bundle: theme.resourcesBundle)
@@ -79,7 +88,7 @@ struct TextAreaTrailingContainer: View {
             .frame(width: theme.button.sizeIconOnlyDefault,
                    height: theme.button.sizeIconOnlyDefault,
                    alignment: .center)
-            .padding(.horizontal, theme.button.spaceInsetIconOnlyDefault)
+            .padding(.horizontal, horizontalPadding)
             .padding(.vertical, verticalPadding)
     }
 
@@ -94,17 +103,13 @@ struct TextAreaTrailingContainer: View {
         }
     }
 
-    private var verticalPadding: SpaceSemanticToken {
-        isSmallLabel ? theme.textArea.spacePaddingBlockTrailingContainer : theme.textArea.spacePaddingBlockEmptyTrailingContainer
+    private var horizontalPadding: SpaceSemanticToken {
+        isChatInput ? theme.spaces.paddingInlineMedium : theme.button.spaceInsetIconOnlyDefault
     }
 
-    private var hasIndicator: Bool {
-        switch status {
-        case .error, .loading:
-            true
-        default:
-            isOverLimit
-        }
+    private var verticalPadding: SpaceSemanticToken {
+        if isChatInput { return theme.spaces.paddingBlock2xsmall }
+        return isSmallLabel ? theme.textArea.spacePaddingBlockTrailingContainer : theme.textArea.spacePaddingBlockEmptyTrailingContainer
     }
 }
 #endif

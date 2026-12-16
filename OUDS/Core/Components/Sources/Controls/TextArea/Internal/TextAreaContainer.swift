@@ -46,10 +46,16 @@ struct TextAreaContainer: View {
     // swiftlint:disable accessibility_trait_for_button
     // Not a button; a11y trait for text editor defined elsewhere
     var body: some View {
+        let trailing = TextAreaTrailingContainer(status: status,
+                                                 interactionState: interactionState,
+                                                 isOverLimit: isOverLimit,
+                                                 isSmallLabel: isSmallLabel,
+                                                 showExtraTrailingSpace: showExtraTrailingSpace,
+                                                 isChatInput: isChatInput)
         VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: theme.textInput.spaceColumnGapDefault) {
+            HStack(alignment: isChatInput ? .center : .top, spacing: theme.textInput.spaceColumnGapDefault) {
                 // Main content: label + text editor
-                VStack(alignment: .leading, spacing: theme.textInput.spaceRowGapLabelInput) {
+                VStack(alignment: .leading, spacing: isChatInput ? 0 : theme.textInput.spaceRowGapLabelInput) {
                     // Label is always at the top in small typography — same pattern as OUDSTextInput.
                     TextAreaLabelContainer(label: label,
                                            isSmallLabel: isSmallLabel,
@@ -73,18 +79,14 @@ struct TextAreaContainer: View {
                 .accessibilityValue(accessibilityValue)
                 .accessibilityHint(accessibilityHint ?? "")
 
-                // Trailing indicator: error icon or loading spinner.
-                // The top of the container is aligned with the top of the main content
-                TextAreaTrailingContainer(status: status,
-                                          interactionState: interactionState,
-                                          isOverLimit: isOverLimit,
-                                          isSmallLabel: isSmallLabel,
-                                          showExtraTrailingSpace: showExtraTrailingSpace)
+                trailing
             }
             .padding(.top, paddingTop)
             .padding(.bottom, paddingBottom)
             .padding(.leading, theme.textInput.spacePaddingInlineDefault)
-            .padding(.trailing, theme.textInput.spacePaddingInlineLeadingTrailingAction)
+            .padding(.trailing, isChatInput && !trailing.hasIndicator
+                ? theme.textInput.spacePaddingInlineDefault
+                : theme.textInput.spacePaddingInlineLeadingTrailingAction)
 
             if let bottomContent {
                 bottomContent
@@ -97,21 +99,26 @@ struct TextAreaContainer: View {
         .modifier(TextAreaBorderModifier(status: status,
                                          interactionState: interactionState,
                                          isOverLimit: isOverLimit,
-                                         isOutlined: isOutlined))
+                                         isOutlined: isOutlined,
+                                         isChatInput: isChatInput))
         #if !os(watchOS) && !os(tvOS)
-        .onHover { hover = $0 }
+            .onHover { hover = $0 }
         #endif
         // swiftlint:enable accessibility_trait_for_button
     }
 
     // MARK: - Helpers
 
+    private var isChatInput: Bool {
+        bottomContent != nil
+    }
+
     private var paddingTop: CGFloat {
-        isSmallLabel ? theme.textArea.spacePaddingBlock : theme.textArea.spacePaddingBlockTopEmpty
+        isChatInput || isSmallLabel ? theme.textArea.spacePaddingBlock : theme.textArea.spacePaddingBlockTopEmpty
     }
 
     private var paddingBottom: CGFloat {
-        isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
+        isChatInput || isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
     }
 
     private var interactionState: TextAreaInteractionState {
@@ -119,7 +126,7 @@ struct TextAreaContainer: View {
     }
 
     private var isSmallLabel: Bool {
-        !text.wrappedValue.isEmpty || placeholder?.isEmpty == false || interactionState == .focused
+        isChatInput || !text.wrappedValue.isEmpty || placeholder?.isEmpty == false || interactionState == .focused
     }
 
     private var accessibilityLabel: String {

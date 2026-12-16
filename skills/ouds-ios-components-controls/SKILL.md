@@ -33,7 +33,35 @@ These patterns apply to Checkbox, Radio, Switch, TextInput, TextArea, PinCodeInp
 
 ## Chat Input
 
-`OUDSChatInput` is a scaffold only: it displays no content and does not yet support text entry or message submission. Do not use it as a functional control.
+`OUDSChatInput` is a multiline message composer with a send button. Bind it to a `String` and handle validation, sending, and clearing the draft in `sendAction`. The editor starts at one line, grows up to `numberOfLinesBeforeScroll`, then scrolls. The documented range is 2–10, and the default is `OUDSChatInput.maxLines` (10).
+
+```swift
+@State private var draft = ""
+
+// In the view body:
+OUDSChatInput(label: "Message", text: $draft, placeholder: "Write a message", numberOfLinesBeforeScroll: 4) {
+    guard !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+    sendMessage(draft)
+    draft = ""
+}
+```
+
+Use the `LocalizedStringKey` initializer for a localized label. Use `bottomButtons` for icon actions in display order, and `bottomSlot` for custom content between those actions and the send button.
+
+```swift
+OUDSChatInput(LocalizedStringKey("chat_message_label"), text: $draft,
+              bottomButtons: [
+                  .init(image: OUDSImage(name: "functional-actions-attachment",
+                                         accessibilityLabel: "Add attachment"),
+                        action: selectAttachment),
+              ],
+              bottomSlot: AnyView(Button("Add participant", action: addParticipant)),
+              sendAction: submitDraft)
+```
+
+> - `status` uses `OUDSTextArea.Status` and defaults to `.enabled`. Use `.loading()` for indeterminate progress or `.loading(progress: 0.5)` for determinate progress.
+> - `.readOnly` and `.disabled` disable the bottom actions. `.loading()` leaves them enabled, so guard against duplicate submissions in `sendAction` when needed.
+> - `helperText` supports `.textual(...)` and `.charactersMaxCount(...)`. An explicit `.error(message: ...)` replaces the helper text.
 
 ---
 

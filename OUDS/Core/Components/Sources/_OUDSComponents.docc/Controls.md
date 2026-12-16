@@ -26,11 +26,14 @@ Some components can be used for **controls** and **inputs**.
     }
 }
 
-``OUDSChatInput`` is a multiline message composer based on ``OUDSTextArea``. It keeps the text area's label, placeholder, helper text, helper link, validation statuses, and outlined style, then adds a send button and optional app-specific icon actions.
+``OUDSChatInput`` is a multiline message composer based on ``OUDSTextArea``. 
+It keeps the text area's label, placeholder, helper text, helper link, validation statuses, and outlined style, then adds a send button and optional app-specific icon actions.
 
-The editor starts at one line and grows up to `numberOfLinesBeforeScroll` lines before scrolling. This parameter defaults to 10 (`OUDSChatInput.MaxLines`) for both initializers; values from 2 through 10 are the documented range.
+The editor starts at one line and grows up to `numberOfLinesBeforeScroll` lines before scrolling. This parameter defaults to 10 (`OUDSChatInput.maxLines`) for both initializers; values from 2 through 10 are the documented range.
 
-The send button calls the `sandAction` closure. The component does not send the message or clear the bound text automatically. In `.readOnly` and `.disabled` statuses, both the send button and additional action buttons are disabled. Both initializers accept additional icon buttons and optional `bottomSlot` content, which is displayed between the icon buttons and the send button.
+The send button calls the `sendAction` closure. The component does not send the message or clear the bound text automatically. 
+In `.readOnly` and `.disabled` statuses, both the send button and additional action buttons are disabled. 
+Both initializers accept additional icon buttons and optional `bottomSlot` content, which is displayed between the icon buttons and the send button.
 
 ```swift
 @State var message = ""
@@ -39,7 +42,7 @@ OUDSChatInput(label: "Message",
               text: $message,
               placeholder: "Write a message",
               numberOfLinesBeforeScroll: 4,
-              bottomIconButton: [
+              bottomButtons: [
                   OUDSChatInput.BottomIconButton(image: OUDSImage(name: "functional-actions-attachment")) {
                       addAttachment()
                   }
