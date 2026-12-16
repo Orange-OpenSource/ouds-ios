@@ -184,6 +184,7 @@ public struct OUDSContainedTabs<Tag: Hashable>: View {
             hasStrongLabel: hasStrongLabel,
             hasGridMargin: hasGridMargin,
             hasStickyBackground: hasStickyBackground)
+            .componentDebugOverlay()
     }
 }
 #endif

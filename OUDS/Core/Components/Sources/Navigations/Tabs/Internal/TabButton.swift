@@ -180,7 +180,6 @@ struct TabButton<Tag: Hashable>: View {
             .modifier(style)
             .overlay(alignment: .topLeading) { headerMeasurement }
             .contentShape(Rectangle())
-            .accessibilityHidden(true)
     }
 
     @ViewBuilder

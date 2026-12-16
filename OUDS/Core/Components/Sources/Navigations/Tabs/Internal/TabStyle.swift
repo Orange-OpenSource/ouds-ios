@@ -62,10 +62,21 @@ struct TabStyle: ViewModifier {
     private var tabBorder: some View {
         if appearance == .contained {
             let color = borderColor
-            Rectangle().fill(color).frame(height: topWidth).frame(maxHeight: .infinity, alignment: .top)
-            Rectangle().fill(color).frame(height: bottomWidth).frame(maxHeight: .infinity, alignment: .bottom)
-            Rectangle().fill(color).frame(width: sideWidth).frame(maxWidth: .infinity, alignment: .leading)
-            Rectangle().fill(color).frame(width: sideWidth).frame(maxWidth: .infinity, alignment: .trailing)
+
+            if topWidth == sideWidth, bottomWidth == sideWidth {
+                if sideWidth > 0 {
+                    shape.stroke(color.color(for: colorScheme), lineWidth: 2 * sideWidth)
+                }
+            } else if topWidth == sideWidth, sideWidth > 0, bottomWidth == 0, shape.bottomRadius == 0 {
+                TabShape(topRadius: shape.topRadius, bottomRadius: 0, drawsBottomEdge: false)
+                    .stroke(color.color(for: colorScheme),
+                            style: StrokeStyle(lineWidth: 2 * sideWidth, lineCap: .butt))
+            } else {
+                Rectangle().fill(color).frame(height: topWidth).frame(maxHeight: .infinity, alignment: .top)
+                Rectangle().fill(color).frame(height: bottomWidth).frame(maxHeight: .infinity, alignment: .bottom)
+                Rectangle().fill(color).frame(width: sideWidth).frame(maxWidth: .infinity, alignment: .leading)
+                Rectangle().fill(color).frame(width: sideWidth).frame(maxWidth: .infinity, alignment: .trailing)
+            }
         }
     }
 
@@ -239,22 +250,49 @@ struct TabStyle: ViewModifier {
 private struct TabShape: Shape {
     let topRadius: CGFloat
     let bottomRadius: CGFloat
+    let drawsBottomEdge: Bool
+
+    init(topRadius: CGFloat, bottomRadius: CGFloat, drawsBottomEdge: Bool = true) {
+        self.topRadius = topRadius
+        self.bottomRadius = bottomRadius
+        self.drawsBottomEdge = drawsBottomEdge
+    }
 
     func path(in rect: CGRect) -> Path {
         let maximum = min(rect.width, rect.height) / 2
         let top = max(0, min(topRadius, maximum))
         let bottom = max(0, min(bottomRadius, maximum))
+
         var path = Path()
         path.move(to: CGPoint(x: rect.minX + top, y: rect.minY))
         path.addLine(to: CGPoint(x: rect.maxX - top, y: rect.minY))
-        path.addQuadCurve(to: CGPoint(x: rect.maxX, y: rect.minY + top), control: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addQuadCurve(
+            to: CGPoint(x: rect.maxX, y: rect.minY + top),
+            control: CGPoint(x: rect.maxX, y: rect.minY))
         path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY - bottom))
-        path.addQuadCurve(to: CGPoint(x: rect.maxX - bottom, y: rect.maxY), control: CGPoint(x: rect.maxX, y: rect.maxY))
-        path.addLine(to: CGPoint(x: rect.minX + bottom, y: rect.maxY))
-        path.addQuadCurve(to: CGPoint(x: rect.minX, y: rect.maxY - bottom), control: CGPoint(x: rect.minX, y: rect.maxY))
+        path.addQuadCurve(
+            to: CGPoint(x: rect.maxX - bottom, y: rect.maxY),
+            control: CGPoint(x: rect.maxX, y: rect.maxY))
+
+        let bottomLeft = CGPoint(x: rect.minX + bottom, y: rect.maxY)
+        if drawsBottomEdge {
+            path.addLine(to: bottomLeft)
+        } else {
+            path.move(to: bottomLeft)
+        }
+
+        path.addQuadCurve(
+            to: CGPoint(x: rect.minX, y: rect.maxY - bottom),
+            control: CGPoint(x: rect.minX, y: rect.maxY))
         path.addLine(to: CGPoint(x: rect.minX, y: rect.minY + top))
-        path.addQuadCurve(to: CGPoint(x: rect.minX + top, y: rect.minY), control: CGPoint(x: rect.minX, y: rect.minY))
-        path.closeSubpath()
+        path.addQuadCurve(
+            to: CGPoint(x: rect.minX + top, y: rect.minY),
+            control: CGPoint(x: rect.minX, y: rect.minY))
+
+        if drawsBottomEdge {
+            path.closeSubpath()
+        }
+
         return path
     }
 }

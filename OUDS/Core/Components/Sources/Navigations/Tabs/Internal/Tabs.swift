@@ -63,10 +63,6 @@ struct Tabs<Tag: Hashable>: View {
                 .modifier(TabsDivider(appearance: appearance, isVisible: hasDivider))
                 .modifier(TabsStickyStyle(appearance: appearance, isEnabled: usesStickyStyle))
                 .skeleton()
-                .disabled(skeletonState != nil)
-                .allowsHitTesting(skeletonState == nil)
-                .accessibilityElement(children: .contain)
-                .accessibilityHidden(skeletonState != nil)
                 .frame(maxWidth: .infinity)
                 .onPreferenceChange(TabsAvailableWidth.self) { availableWidth = $0 }
                 .onPreferenceChange(TabMeasurements<Tag>.self) { measurements = $0 }

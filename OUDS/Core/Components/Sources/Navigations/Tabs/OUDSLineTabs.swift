@@ -186,6 +186,7 @@ public struct OUDSLineTabs<Tag: Hashable>: View {
             hasStrongLabel: hasStrongLabel,
             hasGridMargin: hasGridMargin,
             hasStickyBackground: hasStickyBackground)
+            .componentDebugOverlay()
     }
 }
 #endif
