@@ -50,19 +50,19 @@ import SwiftUI
 ///
 /// ### Orange
 ///
-/// ![Contained tabs component in light and dark modes with Orange theme](component_containedTabs_Orange)
+/// ![Contained tabs component in light and dark modes with Orange theme](component_contained_tabs_Orange)
 ///
 /// ### Orange Compact
 ///
-/// ![Contained tabs component in light and dark modes with Orange Compact theme](component_containedTabs_OrangeCompact)
+/// ![Contained tabs component in light and dark modes with Orange Compact theme](component_contained_tabs_OrangeCompact)
 ///
 /// ### Sosh
 ///
-/// ![Contained tabs component in light and dark modes with Sosh theme](component_containedTabs_Sosh)
+/// ![Contained tabs component in light and dark modes with Sosh theme](component_contained_tabs_Sosh)
 ///
 /// ### Wireframe
 ///
-/// ![Contained tabs component in light and dark modes with Wireframe theme](component_containedTabs_Wireframe)
+/// ![Contained tabs component in light and dark modes with Wireframe theme](component_contained_tabs_Wireframe)
 ///
 /// - SeeAlso: <doc:Tabs>, ``OUDSLineTabs``, ``OUDSTabItem``
 /// - Version: 1.0.0 (Figma component design version)

@@ -13,31 +13,31 @@ Some components can be used for **navigation**.
 
 @TabNavigator {
     @Tab("Orange") {
-        ![A line tabs component in light and dark modes with Orange theme](component_lineTabs_Orange)
+        ![A line tabs component in light and dark modes with Orange theme](component_line_tabs_Orange)
     }
     @Tab("Orange Compact") {
-        ![A line tabs component in light and dark modes with Orange Compact theme](component_lineTabs_OrangeCompact)
+        ![A line tabs component in light and dark modes with Orange Compact theme](component_line_tabs_OrangeCompact)
     }
     @Tab("Sosh") {
-        ![A line tabs component in light and dark modes with Sosh theme](component_lineTabs_Sosh)
+        ![A line tabs component in light and dark modes with Sosh theme](component_line_tabs_Sosh)
     }
     @Tab("Wireframe") {
-        ![A line tabs component in light and dark modes with Wireframe theme](component_lineTabs_Wireframe)
+        ![A line tabs component in light and dark modes with Wireframe theme](component_line_tabs_Wireframe)
     }
 }
 
 @TabNavigator {
     @Tab("Orange") {
-        ![A contained tabs component in light and dark modes with Orange theme](component_containedTabs_Orange)
+        ![A contained tabs component in light and dark modes with Orange theme](component_contained_tabs_Orange)
     }
     @Tab("Orange Compact") {
-        ![A contained tabs component in light and dark modes with Orange Compact theme](component_containedTabs_OrangeCompact)
+        ![A contained tabs component in light and dark modes with Orange Compact theme](component_contained_tabs_OrangeCompact)
     }
     @Tab("Sosh") {
-        ![A contained tabs component in light and dark modes with Sosh theme](component_containedTabs_Sosh)
+        ![A contained tabs component in light and dark modes with Sosh theme](component_contained_tabs_Sosh)
     }
     @Tab("Wireframe") {
-        ![A contained tabs component in light and dark modes with Wireframe theme](component_containedTabs_Wireframe)
+        ![A contained tabs component in light and dark modes with Wireframe theme](component_contained_tabs_Wireframe)
     }
 }
 
