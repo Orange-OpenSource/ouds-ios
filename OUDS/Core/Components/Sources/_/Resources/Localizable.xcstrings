@@ -28,30 +28,6 @@
       },
       "shouldTranslate" : false
     },
-    "core_alertBanner_close_a11y" : {
-        "comment" : "Component - Alert Banner",
-        "extractionState" : "manual",
-        "localizations" : {
-            "ar" : {
-                "stringUnit" : {
-                    "state" : "translated",
-                    "value" : "إغلاق شريط التنبيه"
-                }
-            },
-            "en" : {
-                "stringUnit" : {
-                    "state" : "translated",
-                    "value" : "Close alert banner"
-                }
-            },
-            "fr" : {
-                "stringUnit" : {
-                    "state" : "translated",
-                    "value" : "Fermer la bannière d'alerte"
-                }
-            }
-        }
-    },
     "core_alert_close_a11y" : {
       "comment" : "Component - Alert",
       "extractionState" : "manual",
@@ -72,6 +48,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fermer l'alerte"
+          }
+        }
+      }
+    },
+    "core_alertBanner_close_a11y" : {
+      "comment" : "Component - Alert Banner",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق شريط التنبيه"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close alert banner"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer la bannière d'alerte"
           }
         }
       }
@@ -180,6 +180,30 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "core_chatInput_send_a11y" : {
+      "comment" : "Component - Chat input",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إرسال"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
           }
         }
       }
@@ -1138,6 +1162,30 @@
         }
       }
     },
+    "core_shared_info_a11y" : {
+      "comment" : "Shared (alert message, alert banner)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معلومة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information"
+          }
+        }
+      }
+    },
     "core_shared_negative_a11y" : {
       "comment" : "Shared (progress indicators, alert messages)",
       "extractionState" : "manual",
@@ -1185,30 +1233,6 @@
           }
         }
       }
-    },
-    "core_shared_info_a11y" : {
-        "comment" : "Shared (alert message, alert banner)",
-        "extractionState" : "manual",
-        "localizations" : {
-            "ar" : {
-                "stringUnit" : {
-                    "state" : "translated",
-                    "value" : "معلومة"
-                }
-            },
-            "en" : {
-                "stringUnit" : {
-                    "state" : "translated",
-                    "value" : "Information"
-                }
-            },
-            "fr" : {
-                "stringUnit" : {
-                    "state" : "translated",
-                    "value" : "Information"
-                }
-            }
-        }
     },
     "core_switch_hint_a11y" : {
       "comment" : "Component - Switch",

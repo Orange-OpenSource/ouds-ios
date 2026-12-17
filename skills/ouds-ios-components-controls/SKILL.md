@@ -1,6 +1,6 @@
 ---
 name: ouds-ios-components-controls
-description: Usage and code examples for OUDS iOS Controls components — OUDSCheckbox / OUDSCheckboxItem / OUDSCheckboxPicker / OUDSCheckboxIndeterminate, OUDSRadio / OUDSRadioItem / OUDSRadioPicker, OUDSSwitch / OUDSSwitchItem, OUDSSuggestionChip / OUDSFilterChip / OUDSChipPicker, OUDSPinCodeInput, OUDSPasswordInput, OUDSTextInput, OUDSTextArea. Load the ouds-ios-framework-usage skill first for imports, themes and image rules.
+description: Usage and code examples for OUDS iOS Controls components — OUDSCheckbox / OUDSCheckboxItem / OUDSCheckboxPicker / OUDSCheckboxIndeterminate, OUDSRadio / OUDSRadioItem / OUDSRadioPicker, OUDSSwitch / OUDSSwitchItem, OUDSSuggestionChip / OUDSFilterChip / OUDSChipPicker, OUDSPinCodeInput, OUDSPasswordInput, OUDSTextInput, OUDSTextArea, OUDSChatInput. Load the ouds-ios-framework-usage skill first for imports, themes and image rules.
 license: MIT
 ---
 
@@ -28,6 +28,39 @@ These patterns apply to Checkbox, Radio, Switch, TextInput, TextArea, PinCodeInp
 > **Literal pitfall**: a bare `errorText: "abc"` may select a deprecated initializer (warning) because `AttributedString` is expressible by a string literal. Write `errorText: .raw("abc")`.
 
 > **Forbidden combinations** (fatal error at runtime): `isError` + `isReadOnly`, `isError` + `.disabled`, `isReadOnly` + `.disabled`
+
+---
+
+## Chat Input
+
+`OUDSChatInput` is a multiline message composer with a send button. Bind it to a `String` and handle validation, sending, and clearing the draft in `sendAction`. The editor starts at one line, grows up to `numberOfLinesBeforeScroll`, then scrolls. The documented range is 2–10, and the default is `OUDSChatInput.maxLines` (10).
+
+```swift
+@State private var draft = ""
+
+// In the view body:
+OUDSChatInput(label: "Message", text: $draft, placeholder: "Write a message", numberOfLinesBeforeScroll: 4) {
+    guard !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+    sendMessage(draft)
+    draft = ""
+}
+```
+
+Use the `LocalizedStringKey` initializer for a localized label. Use `bottomButtons` for icon actions in display order, and `bottomSlot` for custom content between those actions and the send button.
+
+```swift
+OUDSChatInput(LocalizedStringKey("chat_message_label"), text: $draft,
+              bottomButtons: [
+                  .init(image: OUDSImage(asset: Image("functional-actions-attachment"), accessibilityLabel: "Add attachment"),
+                        action: selectAttachment),
+              ],
+              bottomSlot: AnyView(Button("Add participant", action: addParticipant)),
+              sendAction: submitDraft)
+```
+
+> - `status` uses `OUDSTextArea.Status` and defaults to `.enabled`. Use `.loading()` for indeterminate progress or `.loading(progress: 0.5)` for determinate progress.
+> - `.readOnly` and `.disabled` disable the bottom actions. `.loading()` leaves them enabled, so guard against duplicate submissions in `sendAction` when needed.
+> - `helperText` supports `.textual(...)` and `.charactersMaxCount(...)`. An explicit `.error(message: ...)` replaces the helper text.
 
 ---
 

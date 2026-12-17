@@ -9,6 +9,51 @@ Some components can be used for **controls** and **inputs**.
 
 ## Overview
 
+### Chat input
+
+@TabNavigator {
+    @Tab("Orange") {
+        ![A chat input component in light and dark modes with Orange theme](component_chatInput_Orange)
+    }
+    @Tab("Orange Compact") {
+        ![A chat input component in light and dark modes with Orange Compact theme](component_chatInput_OrangeCompact)
+    }
+    @Tab("Sosh") {
+        ![A chat input component in light and dark modes with Sosh theme](component_chatInput_Sosh)
+    }
+    @Tab("Wireframe") {
+        ![A chat input component in light and dark modes with Wireframe theme](component_chatInput_Wireframe)
+    }
+}
+
+``OUDSChatInput`` is a multiline message composer based on ``OUDSTextArea``. 
+It keeps the text area's label, placeholder, helper text, helper link, validation statuses, and outlined style, then adds a send button and optional app-specific icon actions.
+
+The editor starts at one line and grows up to `numberOfLinesBeforeScroll` lines before scrolling. This parameter defaults to 10 (`OUDSChatInput.maxLines`) for both initializers; values from 2 through 10 are the documented range.
+
+The send button calls the `sendAction` closure. The component does not send the message or clear the bound text automatically. 
+In `.readOnly` and `.disabled` statuses, both the send button and additional action buttons are disabled. 
+Both initializers accept additional icon buttons and optional `bottomSlot` content, which is displayed between the icon buttons and the send button.
+
+```swift
+@State var message = ""
+
+OUDSChatInput(label: "Message",
+              text: $message,
+              placeholder: "Write a message",
+              numberOfLinesBeforeScroll: 4,
+              bottomButtons: [
+                  OUDSChatInput.IconButton(image: OUDSImage(name: "functional-actions-attachment")) {
+                      addAttachment()
+                  }
+              ]) {
+    sendMessage(message)
+    message = ""
+}
+```
+
+Use ``OUDSTextArea`` when a form field is needed without a send button or chat-specific actions. See its documentation for helper text variants, character counts, and helper links.
+
 ### Checkboxes
 
 #### Checkbox (only)

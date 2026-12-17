@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-ios/compare/4.0.0...develop)
 
+### Added
+
+- `chat input` component (Orange-OpenSource/ouds-ios#1790)
+
 ### Changed
 
 - RubyGem `fastlane` from v2.241.2 to v2.243.0
@@ -16,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions `ruby/setup-ruby` action from v1.338.0 to v1.349.0 for `build-and-test` and `build-xcframework` workflows
 - GitHub Actions `dependency-review-action` action from v5.0.0 to v5.0.1
 - Swift Package `SwiftFormat` from v0.64.6 to v0.64.8
+
+### Fixed
+
+- When zoom is activated, label is truncated in `text area` and `chat input` (Orange-OpenSource/ouds-ios#1935)
 
 ## [4.0.0](https://github.com/Orange-OpenSource/ouds-ios/compare/3.3.0...4.0.0) - 2026-12-14
 

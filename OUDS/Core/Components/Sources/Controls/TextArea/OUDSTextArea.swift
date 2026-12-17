@@ -18,8 +18,6 @@ import OUDSTokensComponent
 import OUDSTokensSemantic
 import SwiftUI
 
-// swiftlint:disable file_length
-
 /// Text area is a UI element that allows to type, edit, or select longer blocks of textual data, such as comments, messages or descriptions;
 /// by expanding vertically and offering more space to input text.
 /// It provides a visual and interactive affordance for multiline text entry while supporting labels, placeholders, descriptions, and validation feedback.
@@ -214,8 +212,6 @@ public struct OUDSTextArea: View {
     let isOutlined: Bool
     let constrainedMaxWidth: Bool
     let constrainedMaxHeight: Bool
-
-    @Environment(\.theme) private var theme
 
     // MARK: - Status
 
@@ -449,92 +445,26 @@ public struct OUDSTextArea: View {
 
     // swiftlint:enable function_default_parameter_at_end
 
-    // MARK: - Over-limit helpers
-
-    /// `true` when `helperText` is `.charactersMaxCount` and the current text exceeds the limit.
-    private var isOverLimit: Bool {
-        Self.textDoesExceedLimit(text.wrappedValue, helperText: helperText)
-    }
-
-    @inlinable static func textDoesExceedLimit(_ text: String, helperText: HelperText?) -> Bool {
-        guard case let .charactersMaxCount(limit) = helperText else { return false }
-        return text.count > Int(limit)
-    }
-
-    /// The number of characters beyond the limit, or 0 when within bounds.
-    private var excessCount: Int {
-        Self.textExceedingCount(text.wrappedValue, helperText: helperText)
-    }
-
-    @inlinable static func textExceedingCount(_ text: String, helperText: HelperText?) -> Int {
-        guard case let .charactersMaxCount(limit) = helperText else { return 0 }
-        return max(0, text.count - Int(limit))
-    }
-
-    /// How many characters the user can still type before hitting the limit.
-    /// Returns 0 when at or beyond the limit.
-    private var remainingCount: Int {
-        Self.textRemainingCount(text.wrappedValue, helperText: helperText)
-    }
-
-    @inlinable static func textRemainingCount(_ text: String, helperText: HelperText?) -> Int {
-        guard case let .charactersMaxCount(maxLength) = helperText else { return 0 }
-        return max(0, Int(maxLength) - text.count)
-    }
-
     // MARK: Body
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-            VStack(alignment: .leading, spacing: theme.spaces.fixedNone) {
-                TextAreaContainer(label: label,
-                                  text: text,
-                                  placeholder: placeholder,
-                                  isOverLimit: isOverLimit,
-                                  excessCount: excessCount,
-                                  status: status,
-                                  isOutlined: isOutlined,
-                                  constrainedMaxHeight: constrainedMaxHeight,
-                                  accessibilityHint: helperText?.accessibilityDescription(remainingCount: remainingCount))
+        TextArea(label: label,
+                 text: text,
+                 placeholder: placeholder,
+                 helperText: helperText,
+                 helperLink: helperLink,
+                 helperLinkDensity: .default,
+                 isOutlined: isOutlined,
+                 constrainedMaxWidth: constrainedMaxWidth,
+                 initialNumberOfLines: 3,
+                 numberOfLinesBeforeScroll: numberOfLinesBeforeScroll,
+                 showExtraTrailingSpace: true,
+                 status: status)
+            .componentDebugOverlay()
+    }
 
-                TextAreaHelperErrorTextContainer(helperText: helperText,
-                                                 status: status,
-                                                 isOverLimit: isOverLimit,
-                                                 excessCount: excessCount,
-                                                 remainingCount: remainingCount)
-                    .accessibilityHidden(true)
-            }
-            .accessibilityElement(children: .contain)
-
-            if let helperLink, !helperLink.text.isEmpty {
-                OUDSLink(text: helperLink.text, size: .small, action: helperLink.action)
-                    .padding(.horizontal, theme.textInput.spacePaddingInlineDefault)
-            }
-        }
-        .frame(minWidth: theme.textInput.sizeMinWidth,
-               maxWidth: constrainedMaxWidth ? theme.textArea.sizeMaxWidth : .infinity,
-               minHeight: theme.textArea.sizeMinHeightInput,
-               alignment: .leading)
-        .skeleton()
-        .componentDebugOverlay()
+    private var numberOfLinesBeforeScroll: Int {
+        constrainedMaxHeight ? 3 : 1_000_000 // NOTE: #1790 - Why 1,000,000?
     }
 }
-
-// MARK: - Status helpers
-
-// swiftlint:disable no_grouping_extension
-@available(iOS 15, macOS 13, visionOS 1, *)
-extension OUDSTextArea.Status {
-
-    /// The error message as an ``OUDSTextualContent``, whatever the case used (`nil` if not an error status)
-    var errorMessage: OUDSTextualContent? {
-        switch self {
-        case let .error(message):
-            message
-        case .enabled, .loading, .readOnly, .disabled:
-            nil
-        }
-    }
-}
-// swiftlint:enable no_grouping_extension
 #endif

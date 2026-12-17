@@ -26,11 +26,15 @@ struct TextAreaInputText: View {
     let placeholder: String
     let text: Binding<String>
     let status: OUDSTextArea.Status
-    let constrainedMaxHeight: Bool
+    let initialNumberOfLines: Int
+    let numberOfLinesBeforeScroll: Int
 
     @Environment(\.theme) private var theme
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.additionalTraits) private var additionalTraits
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     // MARK: - Body
 
@@ -48,8 +52,6 @@ struct TextAreaInputText: View {
 
             // Native TextEditor.
             // - .padding cancels UITextView's 8pt top/bottom inset and 5pt leading/trailing lineFragmentPadding.
-            // - min/maxHeight come directly from the text area size tokens — no Dynamic Type scaling
-            //   arithmetic needed, keeping the frame stable across style and status changes.
             rawTextEditor
                 .labelModerateLarge(theme)
                 .foregroundColor(inputTextColor)
@@ -57,17 +59,36 @@ struct TextAreaInputText: View {
                 .clipped()
                 .padding(EdgeInsets(top: -8, leading: -5, bottom: -8, trailing: -5))
                 .clipped()
-                .frame(minHeight: theme.textArea.sizeMinHeightInput)
-                .frame(maxHeight: constrainedMaxHeight ? theme.textArea.sizeMinHeightInput : theme.textArea.sizeMaxHeightInput)
+                .frame(minHeight: minHeight)
+                .frame(maxHeight: maxHeight)
                 .accessibilityAddTraits(additionalTraits)
         }
     }
 
     // MARK: - Private helpers
 
+    private var lineHeight: CGFloat {
+        let token = if horizontalSizeClass == .compact || verticalSizeClass == .compact {
+            theme.fonts.labelModerateLarge.compact
+        } else {
+            theme.fonts.labelModerateLarge.regular
+        }
+
+        return token.lineHeight * dynamicTypeSize.percentageRate / 100
+    }
+
+    private var minHeight: CGFloat {
+        CGFloat(initialNumberOfLines) * lineHeight
+    }
+
+    private var maxHeight: CGFloat {
+        CGFloat(numberOfLinesBeforeScroll) * lineHeight
+    }
+
     @ViewBuilder
     private var rawTextEditor: some View {
-        let editor = TextEditor(text: status == .disabled || status == .readOnly ? .constant(text.wrappedValue) : text)
+        let usedText = status == .disabled || status == .readOnly ? .constant(text.wrappedValue) : text
+        let editor = TextEditor(text: usedText)
         if #available(iOS 16, macOS 13, *) {
             editor.scrollContentBackground(.hidden)
         } else {

@@ -31,12 +31,14 @@ struct TextAreaContainer: View {
     let excessCount: Int
     let status: OUDSTextArea.Status
     let isOutlined: Bool
-    let constrainedMaxHeight: Bool
+    let initialNumberOfLines: Int
+    let numberOfLinesBeforeScroll: Int
     let accessibilityHint: String?
+    let bottomContent: AnyView?
+    let showExtraTrailingSpace: Bool
 
     @State private var hover: Bool = false
     @FocusState private var focused: Bool
-
     @Environment(\.theme) private var theme
 
     // MARK: - Body
@@ -44,43 +46,52 @@ struct TextAreaContainer: View {
     // swiftlint:disable accessibility_trait_for_button
     // Not a button; a11y trait for text editor defined elsewhere
     var body: some View {
-        HStack(alignment: .top, spacing: theme.textInput.spaceColumnGapDefault) {
-            // Main content: label + text editor
-            VStack(alignment: .leading, spacing: theme.textInput.spaceRowGapLabelInput) {
-                // Label is always at the top in small typography — same pattern as OUDSTextInput.
-                TextAreaLabelContainer(label: label,
-                                       isSmallLabel: isSmallLabel,
-                                       status: status,
-                                       interactionState: interactionState,
-                                       isOverLimit: isOverLimit)
+        let trailing = TextAreaTrailingContainer(status: status,
+                                                 interactionState: interactionState,
+                                                 isOverLimit: isOverLimit,
+                                                 isSmallLabel: isSmallLabel,
+                                                 showExtraTrailingSpace: showExtraTrailingSpace,
+                                                 isChatInput: isChatInput)
+        VStack(spacing: 0) {
+            HStack(alignment: isChatInput ? .center : .top, spacing: theme.textInput.spaceColumnGapDefault) {
+                // Main content: label + text editor
+                VStack(alignment: .leading, spacing: isChatInput ? 0 : theme.textInput.spaceRowGapLabelInput) {
+                    // Label is always at the top in small typography — same pattern as OUDSTextInput.
+                    TextAreaLabelContainer(label: label,
+                                           isSmallLabel: isSmallLabel,
+                                           status: status,
+                                           interactionState: interactionState,
+                                           isOverLimit: isOverLimit)
 
-                TextAreaInputText(placeholder: placeholder ?? "",
-                                  text: text,
-                                  status: status,
-                                  constrainedMaxHeight: constrainedMaxHeight)
-                    .frame(minHeight: theme.textArea.sizeMinHeightInput)
-                    .focused($focused)
-                    .allowsHitTesting(status != .readOnly && status != .disabled)
-                    .onTapGesture {
-                        guard status != .readOnly, status != .disabled else { return }
-                        focused = true
-                    }
+                    TextAreaInputText(placeholder: placeholder ?? "",
+                                      text: text,
+                                      status: status,
+                                      initialNumberOfLines: initialNumberOfLines,
+                                      numberOfLinesBeforeScroll: numberOfLinesBeforeScroll)
+                        .focused($focused)
+                        .allowsHitTesting(status != .readOnly && status != .disabled)
+                        .onTapGesture {
+                            guard status != .readOnly, status != .disabled else { return }
+                            focused = true
+                        }
+                }
+                .accessibilityLabel(accessibilityLabel)
+                .accessibilityValue(accessibilityValue)
+                .accessibilityHint(accessibilityHint ?? "")
+
+                trailing
             }
-            .accessibilityLabel(accessibilityLabel)
-            .accessibilityValue(accessibilityValue)
-            .accessibilityHint(accessibilityHint ?? "")
+            .padding(.top, paddingTop)
+            .padding(.bottom, paddingBottom)
+            .padding(.leading, theme.textInput.spacePaddingInlineDefault)
+            .padding(.trailing, isChatInput && !trailing.hasIndicator
+                ? theme.textInput.spacePaddingInlineDefault
+                : theme.textInput.spacePaddingInlineLeadingTrailingAction)
 
-            // Trailing indicator: error icon or loading spinner.
-            // The top of the container is aligned with the top of the main content
-            TextAreaTrailingContainer(status: status,
-                                      interactionState: interactionState,
-                                      isOverLimit: isOverLimit,
-                                      isSmallLabel: isSmallLabel)
+            if let bottomContent {
+                bottomContent
+            }
         }
-        .padding(.top, paddingTop)
-        .padding(.bottom, paddingBottom)
-        .padding(.leading, theme.textInput.spacePaddingInlineDefault)
-        .padding(.trailing, theme.textInput.spacePaddingInlineLeadingTrailingAction)
         .modifier(TextAreaBackgroundModifier(status: status,
                                              interactionState: interactionState,
                                              isOverLimit: isOverLimit,
@@ -88,7 +99,8 @@ struct TextAreaContainer: View {
         .modifier(TextAreaBorderModifier(status: status,
                                          interactionState: interactionState,
                                          isOverLimit: isOverLimit,
-                                         isOutlined: isOutlined))
+                                         isOutlined: isOutlined,
+                                         isChatInput: isChatInput))
         #if !os(watchOS) && !os(tvOS)
             .onHover { hover = $0 }
         #endif
@@ -97,12 +109,16 @@ struct TextAreaContainer: View {
 
     // MARK: - Helpers
 
+    private var isChatInput: Bool {
+        bottomContent != nil
+    }
+
     private var paddingTop: CGFloat {
-        isSmallLabel ? theme.textArea.spacePaddingBlock : theme.textArea.spacePaddingBlockTopEmpty
+        isChatInput || isSmallLabel ? theme.textArea.spacePaddingBlock : theme.textArea.spacePaddingBlockTopEmpty
     }
 
     private var paddingBottom: CGFloat {
-        isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
+        isChatInput || isSmallLabel ? theme.textArea.spacePaddingBlock : theme.spaces.fixedNone
     }
 
     private var interactionState: TextAreaInteractionState {
@@ -110,7 +126,7 @@ struct TextAreaContainer: View {
     }
 
     private var isSmallLabel: Bool {
-        !text.wrappedValue.isEmpty || placeholder?.isEmpty == false || interactionState == .focused
+        isChatInput || !text.wrappedValue.isEmpty || placeholder?.isEmpty == false || interactionState == .focused
     }
 
     private var accessibilityLabel: String {
