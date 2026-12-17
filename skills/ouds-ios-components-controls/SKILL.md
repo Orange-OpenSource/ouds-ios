@@ -51,8 +51,7 @@ Use the `LocalizedStringKey` initializer for a localized label. Use `bottomButto
 ```swift
 OUDSChatInput(LocalizedStringKey("chat_message_label"), text: $draft,
               bottomButtons: [
-                  .init(image: OUDSImage(name: "functional-actions-attachment",
-                                         accessibilityLabel: "Add attachment"),
+                  .init(image: OUDSImage(asset: Image("functional-actions-attachment"), accessibilityLabel: "Add attachment"),
                         action: selectAttachment),
               ],
               bottomSlot: AnyView(Button("Add participant", action: addParticipant)),

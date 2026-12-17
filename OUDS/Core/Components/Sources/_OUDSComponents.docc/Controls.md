@@ -43,7 +43,7 @@ OUDSChatInput(label: "Message",
               placeholder: "Write a message",
               numberOfLinesBeforeScroll: 4,
               bottomButtons: [
-                  OUDSChatInput.BottomIconButton(image: OUDSImage(name: "functional-actions-attachment")) {
+                  OUDSChatInput.IconButton(image: OUDSImage(name: "functional-actions-attachment")) {
                       addAttachment()
                   }
               ]) {

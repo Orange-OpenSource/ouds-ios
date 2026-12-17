@@ -101,6 +101,10 @@ You cannot derivate the Sosh theme.
 
 ### Controls
 
+#### Chat input
+
+![A chat input component in light and dark modes with Orange theme](https://ios.unified-design-system.orange.com/images/OUDSComponents/component_chatInput_Orange.png)
+
 #### Checkboxes
 
 @TabNavigator {

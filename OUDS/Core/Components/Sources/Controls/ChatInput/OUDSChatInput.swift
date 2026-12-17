@@ -75,7 +75,7 @@ import SwiftUI
 /// OUDSChatInput(label: "Message",
 ///               text: $message,
 ///               bottomButtons: [
-///                   OUDSChatInput.IconButton(image: OUDSImage(name: "functional-actions-attachment")) {
+///                   OUDSChatInput.IconButton(image: OUDSImage(asset: Image("functional-actions-attachment"), accessibilityLabel: "Add attachment")) {
 ///                       selectAttachment()
 ///                   }
 ///               ],
@@ -282,7 +282,7 @@ public struct OUDSChatInput: View {
             .componentDebugOverlay()
     }
 
-    /// Build the bottom action area with customer buttons and the send button
+    /// Build the bottom action area with custom buttons and the send button
     private var bottomContent: AnyView {
         AnyView(ChatInputBottomActions(sendAction: sendAction,
                                        iconButtons: bottomButtons,

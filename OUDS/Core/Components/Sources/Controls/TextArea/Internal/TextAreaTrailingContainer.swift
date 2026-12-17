@@ -34,7 +34,7 @@ struct TextAreaTrailingContainer: View {
     let isOverLimit: Bool
     /// `true` if the associated `OUDSTextArea` component does not have a placeholder nor a value, i.e. the label is small
     let isSmallLabel: Bool
-    /// `true` if an extra space if reserved even if there is no error or progress indicator (OUDSTextArea)
+    /// `true` if an extra space is reserved even if there is no error or progress indicator (OUDSTextArea)
     let showExtraTrailingSpace: Bool
     let isChatInput: Bool
 
