@@ -9,6 +9,59 @@ Some components can be used for **navigation**.
 
 ## Overview
 
+### Tabs
+
+@TabNavigator {
+    @Tab("Orange") {
+        ![A line tabs component in light and dark modes with Orange theme](component_line_tabs_Orange)
+    }
+    @Tab("Orange Compact") {
+        ![A line tabs component in light and dark modes with Orange Compact theme](component_line_tabs_OrangeCompact)
+    }
+    @Tab("Sosh") {
+        ![A line tabs component in light and dark modes with Sosh theme](component_line_tabs_Sosh)
+    }
+    @Tab("Wireframe") {
+        ![A line tabs component in light and dark modes with Wireframe theme](component_line_tabs_Wireframe)
+    }
+}
+
+@TabNavigator {
+    @Tab("Orange") {
+        ![A contained tabs component in light and dark modes with Orange theme](component_contained_tabs_Orange)
+    }
+    @Tab("Orange Compact") {
+        ![A contained tabs component in light and dark modes with Orange Compact theme](component_contained_tabs_OrangeCompact)
+    }
+    @Tab("Sosh") {
+        ![A contained tabs component in light and dark modes with Sosh theme](component_contained_tabs_Sosh)
+    }
+    @Tab("Wireframe") {
+        ![A contained tabs component in light and dark modes with Wireframe theme](component_contained_tabs_Wireframe)
+    }
+}
+
+
+Use ``OUDSLineTabs`` or ``OUDSContainedTabs`` to switch between related sections inside a screen. 
+Both share ``OUDSTabItem`` and a typed selection binding.
+See <doc:Tabs> for illustrations, configuration, accessibility and examples.
+
+```swift
+@State private var section = 0
+
+OUDSLineTabs(selection: $section) {
+    OUDSTabItem(tag: 0, label: "Tab 1")
+    OUDSTabItem(tag: 1, label: "Tab 2")
+    OUDSTabItem(tag: 2, label: "Tab 3")
+}
+
+OUDSContainedTabs(selection: $section) {
+    OUDSTabItem(tag: 0, label: "Tab 1")
+    OUDSTabItem(tag: 1, label: "Tab 2")
+    OUDSTabItem(tag: 2, label: "Tab 3")
+}    
+```
+
 ### Links
 
 @TabNavigator {

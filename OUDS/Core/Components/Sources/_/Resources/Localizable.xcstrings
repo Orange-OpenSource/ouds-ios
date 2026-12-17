@@ -1258,6 +1258,54 @@
         }
       }
     },
+    "core_tabs_next_a11y" : {
+      "comment" : "Component - Tabs: scroll to the next tabs",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار علامات التبويب التالية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show next tabs"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les onglets suivants"
+          }
+        }
+      }
+    },
+    "core_tabs_previous_a11y" : {
+      "comment" : "Component - Tabs: scroll to the previous tabs",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار علامات التبويب السابقة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show previous tabs"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher les onglets précédents"
+          }
+        }
+      }
+    },
     "core_textArea_charactersRemaining" : {
       "comment" : "Component - Text Area",
       "extractionState" : "manual",
