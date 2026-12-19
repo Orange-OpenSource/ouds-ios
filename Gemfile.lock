@@ -44,7 +44,7 @@ GEM
     domain_name (0.7.20261117)
     dotenv (3.2.0)
     erb (6.1.0)
-    excon (1.13.0)
+    excon (1.15.0)
     faraday (2.16.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
@@ -276,7 +276,7 @@ PLATFORMS
 
 DEPENDENCIES
   abbrev (= 0.1.2)
-  excon (= 1.13.0)
+  excon (= 1.15.0)
   fastlane (= 2.243.0)
   json (= 2.21.2)
 
@@ -308,7 +308,7 @@ CHECKSUMS
   domain_name (0.7.20261117) sha256=13f6a6cc6190892a75041b606d90bfb358ecbd869c1099fdd57b83b11d79269e
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
-  excon (1.13.0) sha256=2f0d99765043659672290d677a1c6fa389599c9e702dd325f44cd8baef7e68b7
+  excon (1.15.0) sha256=1d77652cec8f6af22341eaed6745f80dd7dfccaae491b85f2bc7f33d246080af
   faraday (2.16.0) sha256=61129eff2d33a61d95d659de0abc553f53a9b9cca876495498a8b1ed711666a6
   faraday-cookie_jar (0.0.8) sha256=0140605823f8cc63c7028fccee486aaed8e54835c360cffc1f7c8c07c4299dbb
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
